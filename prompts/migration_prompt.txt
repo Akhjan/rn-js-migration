@@ -1,0 +1,6 @@
+The following {LANGUAGE} code uses the library {SOURCE_LIB}. Migrate this code so that it uses the library {TARGET_LIB} instead.
+First, briefly explain the changes you made. Then give the complete modified code in a single code block.
+Only make changes that are required for migrating between these two libraries. Do not refactor, reformat, optimize, or change the coding style of any other code.
+
+Code:
+{CODE}
