@@ -1,0 +1,49 @@
+{
+  "id": "request-axios-01",
+  "pair": "request-axios",
+  "source_lib": "request",
+  "target_lib": "axios",
+  "repo": "pfefferf/ui5-nwabap-deployer",
+  "repo_url": "https://github.com/pfefferf/ui5-nwabap-deployer",
+  "sha": "ca74ede46987a82869e5e479a882248575cf55fe",
+  "parent_sha": "c0cc1f5baa38219a09428e8834fb9ad876cee7bb",
+  "commit_url": "https://github.com/pfefferf/ui5-nwabap-deployer/commit/ca74ede46987a82869e5e479a882248575cf55fe",
+  "commit_date": "2020-03-17T10:09:30+01:00",
+  "author_date": "2020-03-17T10:09:30+01:00",
+  "author": "Florian Pfeffer",
+  "commit_subject": "[general] replace deprecated request module by axios",
+  "commit_message": "[general] replace deprecated request module by axios\n\n",
+  "files": [
+    {
+      "path": "packages/ui5-nwabap-deployer-core/lib/AdtClient.js",
+      "before_file": "before.js",
+      "after_file": "after.js",
+      "lines_before": 162,
+      "lines_after": 189,
+      "added": 88,
+      "removed": 61
+    }
+  ],
+  "package_json": "packages/ui5-nwabap-deployer-core/package.json",
+  "library_versions": {
+    "request": {
+      "before": "^2.88.0",
+      "after": null
+    },
+    "axios": {
+      "before": null,
+      "after": "^0.19.2"
+    },
+    "backoff": {
+      "before": "^2.5.0",
+      "after": null
+    },
+    "retry-axios": {
+      "before": null,
+      "after": "^2.1.2"
+    }
+  },
+  "description": "ADT HTTP client: request + backoff -> axios + retry-axios; option-object translation (qs->params, strictSSL->httpsAgent, proxy URL parsing)",
+  "reserve": false,
+  "ground_truth_notes": null
+}

@@ -1,0 +1,45 @@
+{
+  "id": "asyncstorage-mmkv-01",
+  "pair": "asyncstorage-mmkv",
+  "source_lib": "@react-native-async-storage/async-storage",
+  "target_lib": "react-native-mmkv",
+  "repo": "eyobassey/RapidCapsuleMobile-",
+  "repo_url": "https://github.com/eyobassey/RapidCapsuleMobile-",
+  "sha": "f7c480567ad22100a1964cd1398d6ed95b29ad14",
+  "parent_sha": "33b682e8141723b084a6b17a1a0124fd1720c7fa",
+  "commit_url": "https://github.com/eyobassey/RapidCapsuleMobile-/commit/f7c480567ad22100a1964cd1398d6ed95b29ad14",
+  "commit_date": "2026-03-04T06:23:06Z",
+  "author_date": "2026-03-04T06:23:06Z",
+  "author": "Bassey Eyo",
+  "commit_subject": "Replace AsyncStorage with react-native-mmkv to fix iOS 26 crash",
+  "commit_message": "Replace AsyncStorage with react-native-mmkv to fix iOS 26 crash\n\nAsyncStorage crashes with doesNotRecognizeSelector in _writeEntry:changedManifest:\non iOS 26 SDK / Xcode 26.3 across both v2.x and v3.x. MMKV is a C++ native\nmodule that avoids the broken Objective-C code path entirely.\n\n",
+  "files": [
+    {
+      "path": "src/utils/storage.ts",
+      "before_file": "before.ts",
+      "after_file": "after.ts",
+      "lines_before": 36,
+      "lines_after": 38,
+      "added": 14,
+      "removed": 12
+    }
+  ],
+  "package_json": "package.json",
+  "library_versions": {
+    "@react-native-async-storage/async-storage": {
+      "before": "^2.2.0",
+      "after": null
+    },
+    "react-native-mmkv": {
+      "before": null,
+      "after": "^4.1.2"
+    },
+    "react-native-nitro-modules": {
+      "before": null,
+      "after": null
+    }
+  },
+  "description": "Token/user storage helper; MMKV calls wrapped in still-async methods; developer also renamed keys (drops '@' prefix)",
+  "reserve": false,
+  "ground_truth_notes": "react-native-mmkv 4.x (declared in package.json at this commit) exports MMKV only as a TypeScript type and has remove() but no delete() (verified in react-native-mmkv@4.3.1 lib/index.d.ts and lib/specs/MMKV.nitro.d.ts). Developer used `new MMKV()` and `.delete()` (v3 API) -> does not type-check / would throw at runtime against v4. Later commits in the repo downgraded to v2.12.2 (27004dd) and then moved to createMMKV/remove (52552b4)."
+}

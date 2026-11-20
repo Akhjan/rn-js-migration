@@ -1,0 +1,45 @@
+{
+  "id": "asyncstorage-mmkv-02",
+  "pair": "asyncstorage-mmkv",
+  "source_lib": "@react-native-async-storage/async-storage",
+  "target_lib": "react-native-mmkv",
+  "repo": "zephyr128/sweat-drop",
+  "repo_url": "https://github.com/zephyr128/sweat-drop",
+  "sha": "51e7be13aa7ff127dcb0f219cfbb5602690bbb70",
+  "parent_sha": "b30cbd40f48cbeb57f6e8ea8909368f5d0ccbb31",
+  "commit_url": "https://github.com/zephyr128/sweat-drop/commit/51e7be13aa7ff127dcb0f219cfbb5602690bbb70",
+  "commit_date": "2026-04-27T16:08:59+02:00",
+  "author_date": "2026-04-27T16:08:59+02:00",
+  "author": "Nenad",
+  "commit_subject": "chore(mobile): switch Supabase auth storage from AsyncStorage to MMKV",
+  "commit_message": "chore(mobile): switch Supabase auth storage from AsyncStorage to MMKV\n\nWraps react-native-mmkv (v4 / Nitro Modules) as the storage adapter for\nthe Supabase auth client to remove a known cold-start hot path \u2014\nAsyncStorage sync round-trips were the largest single contributor to\nauth restore latency on app launch.\n\n- Adds react-native-mmkv ^4.3.1 and react-native-nitro-modules ^0.35.5\n  (mandatory peer in v4) to apps/mobile-app/package.json.\n- apps/mobile-app/lib/supabase.ts: instantiates an MMKV instance with\n  id 'supabase-auth' (isolated from other in-app storage), and exposes\n  it via an async getItem/setItem/removeItem adapter that matches the\n  Supabase storage interface contract. Other Zustand stores still use\n  AsyncStorage for now and are unaffected.\n\nUX impact: existing users will be force-logged-out on the first launch\nafter upgrading because their auth tokens live in AsyncStorage and the\nnew client only reads from MMKV. This is acceptable for the next App\nStore / Play submission cycle and does not affect demo / reviewer\naccounts (they sign in fresh).\n\nMade-with: Cursor\n\n",
+  "files": [
+    {
+      "path": "apps/mobile-app/lib/supabase.ts",
+      "before_file": "before.ts",
+      "after_file": "after.ts",
+      "lines_before": 47,
+      "lines_after": 65,
+      "added": 20,
+      "removed": 2
+    }
+  ],
+  "package_json": "apps/mobile-app/package.json",
+  "library_versions": {
+    "@react-native-async-storage/async-storage": {
+      "before": "^2.2.0",
+      "after": "^2.2.0"
+    },
+    "react-native-mmkv": {
+      "before": null,
+      "after": "^4.3.1"
+    },
+    "react-native-nitro-modules": {
+      "before": null,
+      "after": "^0.35.5"
+    }
+  },
+  "description": "Supabase auth storage: AsyncStorage passed directly -> hand-written async adapter over MMKV v4 (createMMKV/remove)",
+  "reserve": false,
+  "ground_truth_notes": "Uses the v4 API correctly (createMMKV, remove), matching declared react-native-mmkv ^4.3.1."
+}

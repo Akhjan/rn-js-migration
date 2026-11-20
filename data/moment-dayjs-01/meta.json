@@ -1,0 +1,45 @@
+{
+  "id": "moment-dayjs-01",
+  "pair": "moment-dayjs",
+  "source_lib": "moment",
+  "target_lib": "dayjs",
+  "repo": "ucfopen/Obojobo",
+  "repo_url": "https://github.com/ucfopen/Obojobo",
+  "sha": "9636151f16a8bfb0dd24d3e4ff8b24ca4159a4f1",
+  "parent_sha": "2d305ecba1e8270d0fb271b39445de84ec6e3b7d",
+  "commit_url": "https://github.com/ucfopen/Obojobo/commit/9636151f16a8bfb0dd24d3e4ff8b24ca4159a4f1",
+  "commit_date": "2020-03-12T19:41:24-04:00",
+  "author_date": "2020-03-12T19:41:24-04:00",
+  "author": "Ian Turgeon",
+  "commit_subject": "replaces momentjs with dayjs to reduce module-page js size",
+  "commit_message": "replaces momentjs with dayjs to reduce module-page js size\n\n",
+  "files": [
+    {
+      "path": "packages/app/obojobo-repository/shared/components/pages/page-module.jsx",
+      "before_file": "before.jsx",
+      "after_file": "after.jsx",
+      "lines_before": 118,
+      "lines_after": 121,
+      "added": 6,
+      "removed": 3
+    }
+  ],
+  "package_json": "packages/app/obojobo-repository/package.json",
+  "library_versions": {
+    "moment": {
+      "before": "2.24.0",
+      "after": null
+    },
+    "dayjs": {
+      "before": null,
+      "after": "1.8.22"
+    },
+    "moment-timezone": {
+      "before": null,
+      "after": null
+    }
+  },
+  "description": "JSX page: format('ll') -> format('MMM D, YYYY') and fromNow() needs relativeTime plugin",
+  "reserve": false,
+  "ground_truth_notes": null
+}

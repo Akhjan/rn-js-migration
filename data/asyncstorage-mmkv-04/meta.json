@@ -1,0 +1,45 @@
+{
+  "id": "asyncstorage-mmkv-04",
+  "pair": "asyncstorage-mmkv",
+  "source_lib": "@react-native-async-storage/async-storage",
+  "target_lib": "react-native-mmkv",
+  "repo": "IntegerAlex/muzix",
+  "repo_url": "https://github.com/IntegerAlex/muzix",
+  "sha": "f7367b885e97859164b57151d2f6c066c01f074c",
+  "parent_sha": "8cd94b9af6d92b39bd62d17e3e5426851a179679",
+  "commit_url": "https://github.com/IntegerAlex/muzix/commit/f7367b885e97859164b57151d2f6c066c01f074c",
+  "commit_date": "2026-07-31T18:08:46+05:30",
+  "author_date": "2026-07-31T18:08:46+05:30",
+  "author": "Akshat",
+  "commit_subject": "perf: replace AsyncStorage with MMKV for ~30x faster key-value storage on native",
+  "commit_message": "perf: replace AsyncStorage with MMKV for ~30x faster key-value storage on native\n\n",
+  "files": [
+    {
+      "path": "web/muzix/store/storage.ts",
+      "before_file": "before.ts",
+      "after_file": "after.ts",
+      "lines_before": 77,
+      "lines_after": 69,
+      "added": 20,
+      "removed": 28
+    }
+  ],
+  "package_json": "web/muzix/package.json",
+  "library_versions": {
+    "@react-native-async-storage/async-storage": {
+      "before": "^3.1.1",
+      "after": null
+    },
+    "react-native-mmkv": {
+      "before": null,
+      "after": "^4.3.2"
+    },
+    "react-native-nitro-modules": {
+      "before": null,
+      "after": "^0.36.4"
+    }
+  },
+  "description": "Cross-platform safeStorage: lazy require() of AsyncStorage -> lazy require() of MMKV singleton; web/memory fallbacks unchanged",
+  "reserve": false,
+  "ground_truth_notes": "react-native-mmkv 4.x (declared in package.json at this commit) exports MMKV only as a TypeScript type and has remove() but no delete() (verified in react-native-mmkv@4.3.1 lib/index.d.ts and lib/specs/MMKV.nitro.d.ts). Developer used `new MMKV()` and `.delete()` inside a try/catch around require(); against v4 this throws, is caught, and silently falls back to in-memory storage (no persistence). Fixed later in 753ecf9 ('MMKV v4')."
+}

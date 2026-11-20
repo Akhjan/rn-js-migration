@@ -1,0 +1,125 @@
+[
+ {
+  "id": "asyncstorage-mmkv-01",
+  "repo": "eyobassey/RapidCapsuleMobile-",
+  "sha": "f7c480567ad22100a1964cd1398d6ed95b29ad14",
+  "files": [
+   "src/utils/storage.ts"
+  ],
+  "desc": "Token/user storage helper; MMKV calls wrapped in still-async methods; developer also renamed keys (drops '@' prefix)",
+  "gt_note": "react-native-mmkv 4.x (declared in package.json at this commit) exports MMKV only as a TypeScript type and has remove() but no delete() (verified in react-native-mmkv@4.3.1 lib/index.d.ts and lib/specs/MMKV.nitro.d.ts). Developer used `new MMKV()` and `.delete()` (v3 API) -> does not type-check / would throw at runtime against v4. Later commits in the repo downgraded to v2.12.2 (27004dd) and then moved to createMMKV/remove (52552b4)."
+ },
+ {
+  "id": "asyncstorage-mmkv-02",
+  "repo": "zephyr128/sweat-drop",
+  "sha": "51e7be13aa7ff127dcb0f219cfbb5602690bbb70",
+  "files": [
+   "apps/mobile-app/lib/supabase.ts"
+  ],
+  "desc": "Supabase auth storage: AsyncStorage passed directly -> hand-written async adapter over MMKV v4 (createMMKV/remove)",
+  "gt_note": "Uses the v4 API correctly (createMMKV, remove), matching declared react-native-mmkv ^4.3.1."
+ },
+ {
+  "id": "asyncstorage-mmkv-03",
+  "repo": "sejarparvez/italian-bridge",
+  "sha": "3726c18f5f72fad21d6f2539c75062c473ef262b",
+  "files": [
+   "store/settings-store.ts"
+  ],
+  "desc": "Zustand persist: createJSONStorage(() => AsyncStorage) -> inline getItem/setItem/removeItem adapter over MMKV",
+  "gt_note": "react-native-mmkv 4.x (declared in package.json at this commit) exports MMKV only as a TypeScript type and has remove() but no delete() (verified in react-native-mmkv@4.3.1 lib/index.d.ts and lib/specs/MMKV.nitro.d.ts). Developer used `new MMKV()` and `.delete()` (v3 API). File at repo HEAD now uses createMMKV()/remove()."
+ },
+ {
+  "id": "asyncstorage-mmkv-04",
+  "repo": "IntegerAlex/muzix",
+  "sha": "f7367b885e97859164b57151d2f6c066c01f074c",
+  "files": [
+   "web/muzix/store/storage.ts"
+  ],
+  "desc": "Cross-platform safeStorage: lazy require() of AsyncStorage -> lazy require() of MMKV singleton; web/memory fallbacks unchanged",
+  "gt_note": "react-native-mmkv 4.x (declared in package.json at this commit) exports MMKV only as a TypeScript type and has remove() but no delete() (verified in react-native-mmkv@4.3.1 lib/index.d.ts and lib/specs/MMKV.nitro.d.ts). Developer used `new MMKV()` and `.delete()` inside a try/catch around require(); against v4 this throws, is caught, and silently falls back to in-memory storage (no persistence). Fixed later in 753ecf9 ('MMKV v4')."
+ },
+ {
+  "id": "asyncstorage-mmkv-05",
+  "repo": "damla-bortucen/trivia-app",
+  "sha": "b8d1300b44406a0a653c5a694c1fd138e22ee202",
+  "files": [
+   "src/game/storage.ts"
+  ],
+  "reserve": true,
+  "desc": "Save/load/clear game: async functions -> sync; uses createMMKV (v4) but storage.delete (v3 name); try/catch removed, key renamed",
+  "gt_note": "react-native-mmkv 4.x (declared in package.json at this commit) exports MMKV only as a TypeScript type and has remove() but no delete() (verified in react-native-mmkv@4.3.1 lib/index.d.ts and lib/specs/MMKV.nitro.d.ts). Developer used createMMKV() (v4) but `.delete()` (v3 name). File at repo HEAD uses .remove()."
+ },
+ {
+  "id": "moment-dayjs-01",
+  "repo": "ucfopen/Obojobo",
+  "sha": "9636151f16a8bfb0dd24d3e4ff8b24ca4159a4f1",
+  "files": [
+   "packages/app/obojobo-repository/shared/components/pages/page-module.jsx"
+  ],
+  "desc": "JSX page: format('ll') -> format('MMM D, YYYY') and fromNow() needs relativeTime plugin"
+ },
+ {
+  "id": "moment-dayjs-02",
+  "repo": "GladysAssistant/Gladys",
+  "sha": "8de2652c04b5c8d9c8ba34af741623f9ce5d17dd",
+  "files": [
+   "server/services/caldav/index.js",
+   "server/services/caldav/lib/calendar/calendar.formaters.js",
+   "server/services/caldav/lib/index.js"
+  ],
+  "desc": "CalDAV service: moment injected via constructor (this.moment) across 3 files; needs objectSupport/duration/advancedFormat/isBetween plugins; includes one unrelated fix (Object.keys(event.recurrences))",
+  "gt_note": "Includes one change unrelated to the library migration: event.recurrences.forEach -> Object.keys(event.recurrences).forEach. Exclude from code-change scoring (or mark as non-migration)."
+ },
+ {
+  "id": "moment-dayjs-03",
+  "repo": "fsp-world/FSP-exam-vue",
+  "sha": "fe32202c06910f835a68ea5433ed71b96bd32bba",
+  "files": [
+   "src/utils/date.ts"
+  ],
+  "desc": "Date formatting utils: moment.utc().local() and moment.duration -> dayjs utc + duration plugins (Chinese format strings)"
+ },
+ {
+  "id": "moment-dayjs-04",
+  "repo": "e-gautier/githunt",
+  "sha": "738589417982c997cd9ce3cacf6f65670eb33849",
+  "files": [
+   "src/components/app.js",
+   "src/components/date.js",
+   "src/reducers/repos.js"
+  ],
+  "desc": "React app: drop .clone() (dayjs immutable), plural->singular units, relativeTime plugin for fromNow()",
+  "gt_note": "Repo is not a GitHub fork, but appears to be an independent copy of kamranahmedse/githunt (same name and purpose)."
+ },
+ {
+  "id": "moment-dayjs-05",
+  "repo": "appium/appium-xcuitest-driver",
+  "sha": "58d573e9697f5af91153c8708a4fd0f59de35fbd",
+  "files": [
+   "lib/commands/general.ts"
+  ],
+  "reserve": true,
+  "desc": "Device time: moment-timezone (not plain moment) -> dayjs+utc; developer also extracted a helper (refactoring)"
+ },
+ {
+  "id": "request-axios-01",
+  "repo": "pfefferf/ui5-nwabap-deployer",
+  "sha": "ca74ede46987a82869e5e479a882248575cf55fe",
+  "files": [
+   "packages/ui5-nwabap-deployer-core/lib/AdtClient.js"
+  ],
+  "desc": "ADT HTTP client: request + backoff -> axios + retry-axios; option-object translation (qs->params, strictSSL->httpsAgent, proxy URL parsing)"
+ },
+ {
+  "id": "request-axios-02",
+  "repo": "Xzandro/sw-exporter",
+  "sha": "95bfbf9c6b80a80ae69af76f9b11e632c4c06132",
+  "files": [
+   "app/plugins/swag-logger.js",
+   "app/plugins/version-checker.js"
+  ],
+  "desc": "Electron plugins: request(options, callback) -> axios.get/post().then().catch(); status check via validateStatus. (app/main.js in same commit only tweaks existing axios code; excluded)",
+  "gt_note": "app/main.js was also changed in this commit (572 lines) but only adjusts existing axios calls; excluded from the migration."
+ }
+]

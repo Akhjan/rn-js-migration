@@ -1,0 +1,45 @@
+{
+  "id": "asyncstorage-mmkv-03",
+  "pair": "asyncstorage-mmkv",
+  "source_lib": "@react-native-async-storage/async-storage",
+  "target_lib": "react-native-mmkv",
+  "repo": "sejarparvez/italian-bridge",
+  "repo_url": "https://github.com/sejarparvez/italian-bridge",
+  "sha": "3726c18f5f72fad21d6f2539c75062c473ef262b",
+  "parent_sha": "c3ab8ae9a5e8b18b51b2f3fcface2536b8f9f98f",
+  "commit_url": "https://github.com/sejarparvez/italian-bridge/commit/3726c18f5f72fad21d6f2539c75062c473ef262b",
+  "commit_date": "2026-04-25T07:26:13+06:00",
+  "author_date": "2026-04-25T07:26:13+06:00",
+  "author": "Sejar Parvez",
+  "commit_subject": "fix: use MMKV for settings persistence instead of AsyncStorage",
+  "commit_message": "fix: use MMKV for settings persistence instead of AsyncStorage\n\nAsyncStorage native module not available in this environment. Switch to react-native-mmkv\nfor reliable persistence across app restarts.\n\n",
+  "files": [
+    {
+      "path": "store/settings-store.ts",
+      "before_file": "before.ts",
+      "after_file": "after.ts",
+      "lines_before": 36,
+      "lines_after": 49,
+      "added": 15,
+      "removed": 2
+    }
+  ],
+  "package_json": "package.json",
+  "library_versions": {
+    "@react-native-async-storage/async-storage": {
+      "before": "^3.0.2",
+      "after": null
+    },
+    "react-native-mmkv": {
+      "before": null,
+      "after": "^4.3.1"
+    },
+    "react-native-nitro-modules": {
+      "before": null,
+      "after": null
+    }
+  },
+  "description": "Zustand persist: createJSONStorage(() => AsyncStorage) -> inline getItem/setItem/removeItem adapter over MMKV",
+  "reserve": false,
+  "ground_truth_notes": "react-native-mmkv 4.x (declared in package.json at this commit) exports MMKV only as a TypeScript type and has remove() but no delete() (verified in react-native-mmkv@4.3.1 lib/index.d.ts and lib/specs/MMKV.nitro.d.ts). Developer used `new MMKV()` and `.delete()` (v3 API). File at repo HEAD now uses createMMKV()/remove()."
+}

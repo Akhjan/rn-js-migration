@@ -1,0 +1,45 @@
+{
+  "id": "moment-dayjs-03",
+  "pair": "moment-dayjs",
+  "source_lib": "moment",
+  "target_lib": "dayjs",
+  "repo": "fsp-world/FSP-exam-vue",
+  "repo_url": "https://github.com/fsp-world/FSP-exam-vue",
+  "sha": "fe32202c06910f835a68ea5433ed71b96bd32bba",
+  "parent_sha": "3ef1a78cd34de734a7944888cdb4de5a1a274a85",
+  "commit_url": "https://github.com/fsp-world/FSP-exam-vue/commit/fe32202c06910f835a68ea5433ed71b96bd32bba",
+  "commit_date": "2026-07-24T12:29:04+08:00",
+  "author_date": "2026-07-24T12:29:04+08:00",
+  "author": "BusyPacket",
+  "commit_subject": "chore: migrate from moment to dayjs",
+  "commit_message": "chore: migrate from moment to dayjs\n\n- Replace moment with dayjs (utc + duration plugins) in date utilities\n- Update package.json dependency\n\n",
+  "files": [
+    {
+      "path": "src/utils/date.ts",
+      "before_file": "before.ts",
+      "after_file": "after.ts",
+      "lines_before": 53,
+      "lines_after": 58,
+      "added": 19,
+      "removed": 14
+    }
+  ],
+  "package_json": "package.json",
+  "library_versions": {
+    "moment": {
+      "before": "^2.30.1",
+      "after": null
+    },
+    "dayjs": {
+      "before": null,
+      "after": "^1.11.21"
+    },
+    "moment-timezone": {
+      "before": null,
+      "after": null
+    }
+  },
+  "description": "Date formatting utils: moment.utc().local() and moment.duration -> dayjs utc + duration plugins (Chinese format strings)",
+  "reserve": false,
+  "ground_truth_notes": null
+}

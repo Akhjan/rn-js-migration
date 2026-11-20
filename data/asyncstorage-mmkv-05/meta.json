@@ -1,0 +1,45 @@
+{
+  "id": "asyncstorage-mmkv-05",
+  "pair": "asyncstorage-mmkv",
+  "source_lib": "@react-native-async-storage/async-storage",
+  "target_lib": "react-native-mmkv",
+  "repo": "damla-bortucen/trivia-app",
+  "repo_url": "https://github.com/damla-bortucen/trivia-app",
+  "sha": "b8d1300b44406a0a653c5a694c1fd138e22ee202",
+  "parent_sha": "7e23888c6cb2e4be18c21ec1ef2321d3beddfc7d",
+  "commit_url": "https://github.com/damla-bortucen/trivia-app/commit/b8d1300b44406a0a653c5a694c1fd138e22ee202",
+  "commit_date": "2026-07-25T16:13:31+02:00",
+  "author_date": "2026-07-25T16:13:31+02:00",
+  "author": "Damla Bortucen",
+  "commit_subject": "feat: switch to mmkv sync storage - update dependencies in package files to swap async-storage to mmkv - update storage.js functions to use mmkv Issue #10",
+  "commit_message": "feat: switch to mmkv sync storage\n- update dependencies in package files to swap async-storage to mmkv\n- update storage.js functions to use mmkv\nIssue #10\n\n",
+  "files": [
+    {
+      "path": "src/game/storage.ts",
+      "before_file": "before.ts",
+      "after_file": "after.ts",
+      "lines_before": 35,
+      "lines_after": 23,
+      "added": 10,
+      "removed": 22
+    }
+  ],
+  "package_json": "package.json",
+  "library_versions": {
+    "@react-native-async-storage/async-storage": {
+      "before": "^3.1.1",
+      "after": null
+    },
+    "react-native-mmkv": {
+      "before": null,
+      "after": "^4.3.2"
+    },
+    "react-native-nitro-modules": {
+      "before": null,
+      "after": null
+    }
+  },
+  "description": "Save/load/clear game: async functions -> sync; uses createMMKV (v4) but storage.delete (v3 name); try/catch removed, key renamed",
+  "reserve": true,
+  "ground_truth_notes": "react-native-mmkv 4.x (declared in package.json at this commit) exports MMKV only as a TypeScript type and has remove() but no delete() (verified in react-native-mmkv@4.3.1 lib/index.d.ts and lib/specs/MMKV.nitro.d.ts). Developer used createMMKV() (v4) but `.delete()` (v3 name). File at repo HEAD uses .remove()."
+}

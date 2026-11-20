@@ -1,0 +1,45 @@
+{
+  "id": "moment-dayjs-05",
+  "pair": "moment-dayjs",
+  "source_lib": "moment",
+  "target_lib": "dayjs",
+  "repo": "appium/appium-xcuitest-driver",
+  "repo_url": "https://github.com/appium/appium-xcuitest-driver",
+  "sha": "58d573e9697f5af91153c8708a4fd0f59de35fbd",
+  "parent_sha": "6367f3a1eede722898b0f153f846f17e50b74cca",
+  "commit_url": "https://github.com/appium/appium-xcuitest-driver/commit/58d573e9697f5af91153c8708a4fd0f59de35fbd",
+  "commit_date": "2026-07-08T09:40:19+02:00",
+  "author_date": "2026-07-08T09:40:19+02:00",
+  "author": "Mykola Mokhnach",
+  "commit_subject": "chore: Migrate moment to dayjs (#2902)",
+  "commit_message": "chore: Migrate moment to dayjs (#2902)\n",
+  "files": [
+    {
+      "path": "lib/commands/general.ts",
+      "before_file": "before.ts",
+      "after_file": "after.ts",
+      "lines_before": 286,
+      "lines_after": 294,
+      "added": 18,
+      "removed": 10
+    }
+  ],
+  "package_json": "package.json",
+  "library_versions": {
+    "moment": {
+      "before": "^2.29.4",
+      "after": null
+    },
+    "dayjs": {
+      "before": null,
+      "after": "^1.11.21"
+    },
+    "moment-timezone": {
+      "before": "^0.x",
+      "after": null
+    }
+  },
+  "description": "Device time: moment-timezone (not plain moment) -> dayjs+utc; developer also extracted a helper (refactoring)",
+  "reserve": true,
+  "ground_truth_notes": null
+}

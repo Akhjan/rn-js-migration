@@ -1,0 +1,63 @@
+{
+  "id": "moment-dayjs-02",
+  "pair": "moment-dayjs",
+  "source_lib": "moment",
+  "target_lib": "dayjs",
+  "repo": "GladysAssistant/Gladys",
+  "repo_url": "https://github.com/GladysAssistant/Gladys",
+  "sha": "8de2652c04b5c8d9c8ba34af741623f9ce5d17dd",
+  "parent_sha": "2c0c3c5d5f41e7620ead51c475dd0a941047f201",
+  "commit_url": "https://github.com/GladysAssistant/Gladys/commit/8de2652c04b5c8d9c8ba34af741623f9ce5d17dd",
+  "commit_date": "2021-05-03T16:12:15+08:00",
+  "author_date": "2021-05-03T10:12:15+02:00",
+  "author": "Bertrand d'Aure",
+  "commit_subject": "Replace moment by dayjs in caldav service (#1174)",
+  "commit_message": "Replace moment by dayjs in caldav service (#1174)\n\nCo-authored-by: Pierre-Gilles Leymarie <pierregilles.leymarie@gmail.com>\n",
+  "files": [
+    {
+      "path": "server/services/caldav/index.js",
+      "before_file": "before_caldav-index.js",
+      "after_file": "after_caldav-index.js",
+      "lines_before": 76,
+      "lines_after": 85,
+      "added": 11,
+      "removed": 2
+    },
+    {
+      "path": "server/services/caldav/lib/calendar/calendar.formaters.js",
+      "before_file": "before_calendar.formaters.js",
+      "after_file": "after_calendar.formaters.js",
+      "lines_before": 197,
+      "lines_after": 197,
+      "added": 15,
+      "removed": 15
+    },
+    {
+      "path": "server/services/caldav/lib/index.js",
+      "before_file": "before_lib-index.js",
+      "after_file": "after_lib-index.js",
+      "lines_before": 26,
+      "lines_after": 26,
+      "added": 2,
+      "removed": 2
+    }
+  ],
+  "package_json": "server/services/caldav/package.json",
+  "library_versions": {
+    "moment": {
+      "before": "^2.24.0",
+      "after": null
+    },
+    "dayjs": {
+      "before": null,
+      "after": "^1.10.4"
+    },
+    "moment-timezone": {
+      "before": null,
+      "after": null
+    }
+  },
+  "description": "CalDAV service: moment injected via constructor (this.moment) across 3 files; needs objectSupport/duration/advancedFormat/isBetween plugins; includes one unrelated fix (Object.keys(event.recurrences))",
+  "reserve": false,
+  "ground_truth_notes": "Includes one change unrelated to the library migration: event.recurrences.forEach -> Object.keys(event.recurrences).forEach. Exclude from code-change scoring (or mark as non-migration)."
+}

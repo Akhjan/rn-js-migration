@@ -1,0 +1,63 @@
+{
+  "id": "moment-dayjs-04",
+  "pair": "moment-dayjs",
+  "source_lib": "moment",
+  "target_lib": "dayjs",
+  "repo": "e-gautier/githunt",
+  "repo_url": "https://github.com/e-gautier/githunt",
+  "sha": "738589417982c997cd9ce3cacf6f65670eb33849",
+  "parent_sha": "6b1a6421d4bca7e0c00103c474525146178171ef",
+  "commit_url": "https://github.com/e-gautier/githunt/commit/738589417982c997cd9ce3cacf6f65670eb33849",
+  "commit_date": "2026-04-06T15:27:22+02:00",
+  "author_date": "2026-04-06T14:17:55+02:00",
+  "author": "Etienne G.",
+  "commit_subject": "replace moment.js with dayjs (-16 kB gzipped)",
+  "commit_message": "replace moment.js with dayjs (-16 kB gzipped)\n\n- migrate all moment usage to dayjs across app.js, date.js, repos.js\n- use dayjs relativeTime plugin for fromNow() in date component\n- remove .clone() calls (dayjs is immutable by default)\n- remove moment dependency, add dayjs\n\n",
+  "files": [
+    {
+      "path": "src/components/app.js",
+      "before_file": "before_app.js",
+      "after_file": "after_app.js",
+      "lines_before": 158,
+      "lines_after": 158,
+      "added": 9,
+      "removed": 9
+    },
+    {
+      "path": "src/components/date.js",
+      "before_file": "before_date.js",
+      "after_file": "after_date.js",
+      "lines_before": 12,
+      "lines_after": 15,
+      "added": 6,
+      "removed": 3
+    },
+    {
+      "path": "src/reducers/repos.js",
+      "before_file": "before_repos.js",
+      "after_file": "after_repos.js",
+      "lines_before": 38,
+      "lines_after": 38,
+      "added": 2,
+      "removed": 2
+    }
+  ],
+  "package_json": "package.json",
+  "library_versions": {
+    "moment": {
+      "before": "^2.29.4",
+      "after": null
+    },
+    "dayjs": {
+      "before": null,
+      "after": "^1.11.20"
+    },
+    "moment-timezone": {
+      "before": null,
+      "after": null
+    }
+  },
+  "description": "React app: drop .clone() (dayjs immutable), plural->singular units, relativeTime plugin for fromNow()",
+  "reserve": false,
+  "ground_truth_notes": "Repo is not a GitHub fork, but appears to be an independent copy of kamranahmedse/githunt (same name and purpose)."
+}
