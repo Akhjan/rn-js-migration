@@ -9,7 +9,7 @@ Reads scripts/selection.json. For each entry:
     at parent and commit
   - writes data/<id>/meta.json and rewrites migrations.csv
 """
-import csv, json, os, posixpath, subprocess, sys
+import csv, json, os, posixpath, re, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REPOS = os.path.join(ROOT, ".cache", "repos")
@@ -110,7 +110,8 @@ def main():
             "sha": sha, "parent_sha": parent,
             "commit_url": f"https://github.com/{m['repo']}/commit/{sha}",
             "commit_date": date, "author_date": author_date, "author": author,
-            "commit_subject": subject, "commit_message": body,
+            "commit_subject": subject,
+            "commit_message": re.sub(r"<?[\w.%+-]+@[\w.-]+\.[a-z]{2,}>?", "<email redacted>", body),
             "files": files_meta, "package_json": pkg_path, "library_versions": versions,
             "description": m["desc"], "reserve": bool(m.get("reserve")),
             "ground_truth_notes": m.get("gt_note"),

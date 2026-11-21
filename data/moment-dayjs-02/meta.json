@@ -12,7 +12,7 @@
   "author_date": "2021-05-03T10:12:15+02:00",
   "author": "Bertrand d'Aure",
   "commit_subject": "Replace moment by dayjs in caldav service (#1174)",
-  "commit_message": "Replace moment by dayjs in caldav service (#1174)\n\nCo-authored-by: Pierre-Gilles Leymarie <pierregilles.leymarie@gmail.com>\n",
+  "commit_message": "Replace moment by dayjs in caldav service (#1174)\n\nCo-authored-by: Pierre-Gilles Leymarie <email redacted>\n",
   "files": [
     {
       "path": "server/services/caldav/index.js",
