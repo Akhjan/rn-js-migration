@@ -72,3 +72,52 @@
 - `gh` CLI unavailable; GitHub PR search not used (commit search + SALMC only).
 - Vue SFC (.vue) migrations treated as out of scope (prompt says JS/TS).
 - request → axios: stopped at 2 (optional pair).
+
+## 2026-11-21: Reframing and Phase 3 preparation
+
+### New research question (from the PI brief)
+"With 2026 models, where do LLM library migrations in JS/TS and React Native still go wrong in ways
+that compile and look right?" The original paper used 2024 models (GPT-4o, Llama 3.1) on Python only;
+the lab has moved to LLM-based tools (MigrateLib, MigMate, Byam) and to detecting wrong LLM code. The
+pilot therefore focuses on **silent failures**, not just a success rate. README, SCORING.md, and the
+planned summary structure are updated accordingly.
+
+### Scoring change
+Added a silent-failure flag with types version-drift / async-semantics / mutability / error-handling /
+missing-plugin/config / other, in two tiers (parse-silent, typecheck-silent), applied to LLM outputs
+and, separately, to developer versions. This also settles the open MMKV ground-truth question from
+Phase 2: code-change labels stay relative to the developer version (as in the paper), and correctness
+against the pinned version goes in the silent-failure flag. See SCORING.md.
+
+### Models: frontier + small (mirrors GPT-4o vs GPT-4o-mini)
+Candidates and prices (checked 2026-11-21 on the providers' model pages), all in `scripts/models.json`:
+claude-opus-5-5 ($4/$20, cutoff Jun 2026), claude-haiku-5-5 ($0.10/$0.50, Jun 2026),
+gpt-6.2-astra ($8/$40, 2026-05-18), gpt-6.2-sol ($2/$10, 2026-06-01), gpt-6-luna ($0.10/$0.50,
+2026-05-18). Final pair awaiting the PI's choice.
+
+### Deviation: temperature 0 is not available on every current model
+- Claude: current models reject temperature/top_p/top_k (sampling parameters removed from the API);
+  Opus 5.5 thinking cannot be disabled. Source: Anthropic API docs / Claude API skill reference.
+- OpenAI: all current flagships are reasoning models. Their docs pages don't state temperature support;
+  community reports (GPT-5.x) say temperature is accepted only at reasoning effort `none`, which only
+  Terra and Luna offer. **Unverified for GPT-6.x**; `--smoke` will test it.
+- Handling: send temperature=0 wherever the API accepts it (1 run). Where it is not accepted: do not
+  send it, fix the effort level and record it, and run each file 3 times so output variance can be
+  reported. The run script never silently retries without temperature after a rejection.
+- Server-side refusal fallbacks (recommended in Anthropic docs for Opus 5.5) are **disabled**: they
+  could substitute a different model and break model attribution. A refusal is recorded as a
+  response failure.
+
+### Memorization split (for the threats section)
+All candidate models have training cutoffs of May–June 2026. Commits after every candidate's cutoff:
+asyncstorage-mmkv-04 (2026-07-31), moment-dayjs-03 (2026-07-24), request-axios-02 (2026-10-04);
+plus reserves asyncstorage-mmkv-05 (2026-07-25) and moment-dayjs-05 (2026-07-08). The other 7 kept
+commits predate the cutoffs and may be memorized. (This corrects an earlier assumption that the 2026
+commits were generally post-cutoff.) The MMKV v4 API (released 2025-10-20) predates every cutoff.
+
+### Phase 3 harness (no API calls made yet)
+`scripts/run_all.py` (`--dry-run`, `--smoke`, full; resumable), `scripts/models.json`,
+`requirements.txt`, `.env.example`. Logs per call to `results/runs.jsonl`: requested and returned
+model ID, UTC date, effort, temperature sent, input/output (and reasoning) tokens, cost, stop reason,
+response-failure flag. Offline checks: prompt filling and code-block extraction tested.
+**Blocked:** no `.env`, no API keys in the environment, SDKs not yet installed.

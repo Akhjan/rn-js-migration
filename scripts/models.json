@@ -1,0 +1,28 @@
+{
+  "_note": "Pricing USD per 1M tokens, from platform.claude.com/docs/en/models/overview and developers.openai.com/api/docs/models (checked 2026-11-21). Set enabled=true for the two models used. temperature=null means not sent; temperature_note says why.",
+  "models": [
+    {"name": "claude-opus-5-5", "provider": "anthropic", "model": "claude-opus-5-5", "role": "frontier",
+     "effort": "medium", "temperature": null,
+     "temperature_note": "Current Claude models reject temperature/top_p/top_k (sampling parameters removed); thinking cannot be disabled on Opus 5.5. Effort fixed at medium (the model's default).",
+     "price_in": 4.0, "price_out": 20.0, "knowledge_cutoff": "2026-06", "enabled": false},
+    {"name": "claude-haiku-5-5", "provider": "anthropic", "model": "claude-haiku-5-5", "role": "small",
+     "effort": "medium", "temperature": null,
+     "temperature_note": "Non-default temperature returns 400 on Claude Haiku 5.5. Effort fixed at medium (the model's default).",
+     "price_in": 0.10, "price_out": 0.50, "knowledge_cutoff": "2026-06", "enabled": false},
+    {"name": "gpt-6.2-astra", "provider": "openai", "model": "gpt-6.2-astra", "role": "frontier",
+     "effort": "medium", "temperature": null,
+     "temperature_note": "Reasoning model without effort 'none'; temperature reportedly unsupported on OpenAI reasoning models (to be confirmed by --smoke).",
+     "price_in": 8.0, "price_out": 40.0, "knowledge_cutoff": "2026-05-18", "enabled": false},
+    {"name": "gpt-6.2-sol", "provider": "openai", "model": "gpt-6.2-sol", "role": "frontier",
+     "effort": "medium", "temperature": null,
+     "temperature_note": "Reasoning model without effort 'none'; temperature reportedly unsupported (to be confirmed by --smoke).",
+     "price_in": 2.0, "price_out": 10.0, "knowledge_cutoff": "2026-06-01", "enabled": false},
+    {"name": "gpt-6-luna", "provider": "openai", "model": "gpt-6-luna", "role": "small",
+     "effort": "none", "temperature": 0,
+     "temperature_note": "Supports reasoning effort 'none'; forum reports for GPT-5.2 say temperature is accepted only at effort none. Sent as 0; --smoke verifies acceptance.",
+     "price_in": 0.10, "price_out": 0.50, "knowledge_cutoff": "2026-05-18", "enabled": false}
+  ],
+  "runs_without_temperature": 3,
+  "runs_with_temperature_0": 1,
+  "max_output_tokens": 16000
+}
