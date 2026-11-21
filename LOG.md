@@ -121,3 +121,13 @@ commits were generally post-cutoff.) The MMKV v4 API (released 2025-10-20) preda
 model ID, UTC date, effort, temperature sent, input/output (and reasoning) tokens, cost, stop reason,
 response-failure flag. Offline checks: prompt filling and code-block extraction tested.
 **Blocked:** no `.env`, no API keys in the environment, SDKs not yet installed.
+
+## 2026-11-21: Model choice and first API attempt
+- PI chose **gpt-6.2-astra** (frontier, effort medium, no temperature, 3 runs/file) and **gpt-6-luna**
+  (small, effort none, temperature 0, 1 run/file). Estimated cost ≈ $6.60 (approved over the $5 threshold).
+- OpenAI SDK installed in `.venv` (openai 3.57.0, pinned in requirements.txt).
+- Smoke test → HTTP 429 "You have no credits remaining": the OpenAI account needs prepaid API credits.
+  No tokens were billed. `run_all.py` now stops cleanly on 401/403/429 instead of crashing.
+- Email addresses are now redacted from extracted commit messages (one Co-authored-by address in
+  moment-dayjs-02). It remains in commit b333dc0 of this repo's history; it is already public in the
+  upstream Gladys repository.

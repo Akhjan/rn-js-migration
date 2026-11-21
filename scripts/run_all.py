@@ -75,6 +75,8 @@ def call_anthropic(m, prompt):
         )
     except anthropic.BadRequestError as e:
         return {"error": f"400: {e.message}"}
+    except anthropic.APIStatusError as e:  # 401 bad key, 403 model access, 429 credits / rate limit
+        return {"error": f"{e.status_code}: {e.message}", "fatal": True}
     text = "".join(b.text for b in r.content if b.type == "text")
     return {"text": text, "model_returned": r.model, "stop_reason": r.stop_reason,
             "input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens,
@@ -92,6 +94,8 @@ def call_openai(m, prompt):
         r = client.responses.create(**kw)
     except openai.BadRequestError as e:
         return {"error": f"400: {e.message}"}
+    except openai.APIStatusError as e:  # 401 bad key, 403 model access, 429 no credits / rate limit
+        return {"error": f"{e.status_code}: {e.message}", "fatal": True}
     u = r.usage
     details = getattr(u, "output_tokens_details", None)
     return {"text": r.output_text, "model_returned": r.model, "stop_reason": r.status,
@@ -151,6 +155,8 @@ def run(models, include_reserve, force, smoke):
                         fh.write(json.dumps(rec) + "\n")
                     if "temperature" in res["error"].lower():
                         print("  -> temperature rejected; not retrying without it. Update models.json and decide.")
+                    if res.get("fatal"):
+                        sys.exit(f"Stopping: {m['name']} cannot be called ({res['error']}).")
                     break
                 open(raw_path, "w").write(res["text"])
                 code_out, n_blocks = extract_code(res["text"])

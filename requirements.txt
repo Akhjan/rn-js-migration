@@ -1,2 +1,2 @@
-anthropic
-openai
+openai==3.57.0
+# anthropic  # only needed if a Claude model is enabled in scripts/models.json
