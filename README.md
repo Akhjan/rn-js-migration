@@ -60,18 +60,18 @@ See [LOG.md](LOG.md) for decisions and problems.
 
 ## Collected migrations
 
-| id | repo | commit date | files | lines changed | versions (src → tgt) |
-|---|---|---|---|---|---|
-| asyncstorage-mmkv-01 | eyobassey/RapidCapsuleMobile- | 2026-03-04 | 1 | 26 | async-storage ^2.2.0 → mmkv ^4.1.2 |
-| asyncstorage-mmkv-02 | zephyr128/sweat-drop | 2026-04-27 | 1 | 22 | ^2.2.0 → ^4.3.1 |
-| asyncstorage-mmkv-03 | sejarparvez/italian-bridge | 2026-04-25 | 1 | 17 | ^3.0.2 → ^4.3.1 |
-| asyncstorage-mmkv-04 | IntegerAlex/muzix | 2026-07-31 | 1 | 48 | ^3.1.1 → ^4.3.2 |
-| moment-dayjs-01 | ucfopen/Obojobo | 2020-03-12 | 1 | 9 | moment 2.24.0 → dayjs 1.8.22 |
-| moment-dayjs-02 | GladysAssistant/Gladys | 2021-05-03 | 3 | 47 | ^2.24.0 → ^1.10.4 |
-| moment-dayjs-03 | fsp-world/FSP-exam-vue | 2026-07-24 | 1 | 33 | ^2.30.1 → ^1.11.21 |
-| moment-dayjs-04 | e-gautier/githunt | 2026-04-06 | 3 | 31 | ^2.29.4 → ^1.11.20 |
-| request-axios-01 | pfefferf/ui5-nwabap-deployer | 2020-03-17 | 1 | 149 | request ^2.88.0 → axios ^0.19.2 |
-| request-axios-02 | Xzandro/sw-exporter | 2026-10-04 | 2 | 95 | ^2.88.2 → ^1.20.0 |
+| id | repo | platform (file lang) | commit date | files | lines changed | versions (src → tgt) | tests covering migrated code |
+|---|---|---|---|---|---|---|---|
+| asyncstorage-mmkv-01 | eyobassey/RapidCapsuleMobile- | React Native (TS) | 2026-03-04 | 1 | 26 | async-storage ^2.2.0 → mmkv ^4.1.2 | none (only App.test.tsx) |
+| asyncstorage-mmkv-02 | zephyr128/sweat-drop | React Native/Expo (TS) | 2026-04-27 | 1 | 22 | ^2.2.0 → ^4.3.1 | none |
+| asyncstorage-mmkv-03 | sejarparvez/italian-bridge | React Native/Expo (TS) | 2026-04-25 | 1 | 17 | ^3.0.2 → ^4.3.1 | none (no tests) |
+| asyncstorage-mmkv-04 | IntegerAlex/muzix | React Native/Expo (TS) | 2026-07-31 | 1 | 48 | ^3.1.1 → ^4.3.2 | none (tests mock other modules) |
+| moment-dayjs-01 | ucfopen/Obojobo | React JSX, server-rendered (JS) | 2020-03-12 | 1 | 9 | moment 2.24.0 → dayjs 1.8.22 | none |
+| moment-dayjs-02 | GladysAssistant/Gladys | Node.js server (JS) | 2021-05-03 | 3 | 47 | ^2.24.0 → ^1.10.4 | **yes**: caldav formaters/requests/sync tests, updated in the same commit |
+| moment-dayjs-03 | fsp-world/FSP-exam-vue | Vue app, plain TS util | 2026-07-24 | 1 | 33 | ^2.30.1 → ^1.11.21 | none (no tests) |
+| moment-dayjs-04 | e-gautier/githunt | React web (JS) | 2026-04-06 | 3 | 31 | ^2.29.4 → ^1.11.20 | weak: one render smoke test |
+| request-axios-01 | pfefferf/ui5-nwabap-deployer | Node.js CLI/library (JS) | 2020-03-17 | 1 | 149 | request ^2.88.0 → axios ^0.19.2 | none |
+| request-axios-02 | Xzandro/sw-exporter | Electron, Node side (JS) | 2026-10-04 | 2 | 95 | ^2.88.2 → ^1.20.0 | none |
 
 Reserves (in `data/`, marked `"reserve": true`): asyncstorage-mmkv-05 (damla-bortucen/trivia-app),
 moment-dayjs-05 (appium/appium-xcuitest-driver, source lib is moment-timezone).
@@ -94,7 +94,11 @@ cp .env.example .env            # add OPENAI_API_KEY (and ANTHROPIC_API_KEY if a
 
 ## Threats to validity (running list)
 
-- Small n (10 migrations, 2 for request→axios), single annotator.
+- Small n (10 migrations, 2 for request→axios), single annotator. Only pair 1 is React Native;
+  pairs 2–3 are web/Node JS/TS.
+- Test-based evaluation is mostly impossible: only moment-dayjs-02 (Gladys) has tests that exercise
+  the migrated code (0/4 React Native migrations do). Scoring relies on manual review plus
+  parse/type checks.
 - **Memorization:** commits dated before a model's training cutoff may be in its training data. Per
   model, results will be split into pre- and post-cutoff commits.
 - Temperature 0 is not available on every current model (see LOG.md); runs are repeated where it isn't.

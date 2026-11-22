@@ -131,3 +131,16 @@ response-failure flag. Offline checks: prompt filling and code-block extraction 
 - Email addresses are now redacted from extracted commit messages (one Co-authored-by address in
   moment-dayjs-02). It remains in commit b333dc0 of this repo's history; it is already public in the
   upstream Gladys repository.
+
+## 2026-11-22: Platform and test coverage of the kept migrations
+Checked each repo at the migration commit (package.json deps, test framework, test files).
+- Platform: all 4 MMKV migrations are React Native apps (3 Expo), TypeScript. moment/request
+  migrations are React web (Obojobo JSX, githunt), Node server (Gladys), a Vue app's plain TS util
+  (fsp-world), a Node CLI/library (ui5-nwabap-deployer) and an Electron app's Node side (sw-exporter).
+- Tests covering the migrated code: only moment-dayjs-02 (Gladys caldav formaters/requests/sync tests,
+  which inject moment and were updated in the migration commit). githunt has a single render smoke test.
+  Reserve moment-dayjs-05 (appium) has test/unit/commands/general-specs.ts. No React Native migration
+  has tests for its storage code.
+- Consequence: like the paper, only a subset is test-evaluable, here effectively 1/10. Scoring relies on
+  manual review plus parse/type checks; the lack of tests is itself an argument for the silent-failure
+  focus.
