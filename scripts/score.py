@@ -206,7 +206,9 @@ def silent_candidates(pair, meta, files_text, before_texts):
         if uses_mmkv and major and major >= 4:
             if re.search(r"new\s+(\w+\.)?MMKV\s*\(", allt):
                 c.append(("version-drift", f"`new MMKV()` (v3 API) but react-native-mmkv {ver} pinned; v4 exports MMKV only as a type, use createMMKV()"))
-            if re.search(r"\.delete\(", allt):
+            collections_ids = set(re.findall(r"(\w+)\s*(?::[^=\n]*)?=\s*new\s+(?:Map|Set|WeakMap|WeakSet)\b", allt))
+            mmkv_deletes = [m for m in re.finditer(r"([\w$]+)\.delete\(", allt) if m.group(1) not in collections_ids]
+            if mmkv_deletes:
                 c.append(("version-drift", f"`.delete()` (v3 name) but react-native-mmkv {ver} pinned; v4 instance has remove(), no delete()"))
         if uses_mmkv and major and major < 4 and re.search(r"createMMKV|\.remove\(", allt):
             c.append(("version-drift", f"v4 API used but react-native-mmkv {ver} pinned"))
@@ -247,6 +249,12 @@ def silent_candidates(pair, meta, files_text, before_texts):
                 c.append(("other", "`.statusCode` on an axios response/error is undefined (axios uses `.status`)"))
             if re.search(r"auth:\s*\{[^}]*\b(user|pass)\s*:", allt, re.S):
                 c.append(("other", "axios auth expects {username, password}, not {user, pass}"))
+            # error.response is undefined for network errors/timeouts; unguarded access throws inside the handler
+            for m in re.finditer(r"\b(\w+)\.response\.(status|data|headers|statusText)\b", allt):
+                v = m.group(1)
+                if not re.search(rf"if\s*\(\s*!?\s*{v}\.response\b|{v}\.response\s*&&|{v}\.response\?\.", allt):
+                    c.append(("error-handling", f"`{m.group()}` read without checking `{v}.response`; for network errors/timeouts axios sets no response, so the handler throws"))
+                    break
             bt = "\n".join(before_texts)
             if re.search(r"statusCode\s*[!=]==?\s*\d{3}|statusCode\s*[<>]", bt) and "validateStatus" not in allt:
                 c.append(("error-handling", "original code handled non-2xx responses in the success path; axios rejects them by default (no validateStatus) - check where they now go"))

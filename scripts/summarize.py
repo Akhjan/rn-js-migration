@@ -62,18 +62,22 @@ def main():
 
     # (a) code changes correct
     w("## (a) Code changes correct\n")
-    w("| model | code changes correct | of which auto (`exact`) | migrations fully correct* |\n|---|---|---|---|")
+    w("Confirmed = automatic `exact` match or a human `final_label`. Rows that still carry only a suggestion "
+      "are counted as *pending*, never as correct.\n")
+    w("| model | correct (confirmed) | incorrect (confirmed) | pending review | migrations fully correct (confirmed)* |\n|---|---|---|---|---|")
     mig_status = collections.defaultdict(collections.Counter)
     for m in models:
         cc = [r for r in R if r["model"] == m and r["item_type"] == "dev-change" and label(r)[0] != "excluded"]
         tot = sum(nruns(r) for r in cc)
-        ok = sum(nruns(r) for r in cc if label(r)[0] in CORRECT)
-        ok_auto = sum(nruns(r) for r in cc if r["label_status"] == "auto" and label(r)[0] == "exact")
+        conf = [r for r in cc if label(r)[1]]
+        ok = sum(nruns(r) for r in conf if label(r)[0] in CORRECT)
+        bad = sum(nruns(r) for r in conf if label(r)[0] in INCORRECT)
+        pend = sum(nruns(r) for r in cc if not label(r)[1])
         mr = [r for r in R if r["model"] == m and r["item_type"] == "migration"]
         for r in mr:
-            mig_status[m][label(r)[0]] += nruns(r)
-        full = sum(n for s, n in mig_status[m].items() if s in ("correct", "correct-with-extra-changes"))
-        w(f"| `{m}` | {pct(ok, tot)} | {pct(ok_auto, tot)} | {pct(full, sum(mig_status[m].values()))} |")
+            mig_status[m][label(r)[0] if label(r)[1] else "pending"] += nruns(r)
+        full = sum(n for st, n in mig_status[m].items() if st in ("correct", "correct-with-extra-changes"))
+        w(f"| `{m}` | {pct(ok, tot)} | {pct(bad, tot)} | {pct(pend, tot)} | {pct(full, sum(mig_status[m].values()))} |")
     w("\n\\* `correct` or `correct-with-extra-changes`. Paper reference (GPT-4o, Python, 2024 models): ~94% of code "
       "changes and ~57% of migrations correct.\n")
 
@@ -81,6 +85,10 @@ def main():
     w("## (b) Silent failures\n")
     w("An output is a silent failure if it parses (type check not run in project context, so these are "
       "*parse-silent*), yet is wrong for the project's pinned library versions. See SCORING.md.\n")
+    n_unconf = sum(1 for r in R if r["item_type"].startswith("silent-failure") and not r["final_silent_failure"].strip())
+    if n_unconf:
+        w(f"_{n_unconf} silent-failure rows are heuristic **candidates** not yet confirmed by the reviewer; "
+          "they are counted below until marked `no`._\n")
     sil = [r for r in R if r["item_type"] == "silent-failure"]
     w("| model | runs with ≥1 silent failure | silent failures (migration × type) | by type |\n|---|---|---|---|")
     for m in models:
@@ -119,7 +127,8 @@ def main():
     w("\n## (c) Silent-failure examples\n")
     w("_Auto-selected (one per type where possible); replace with the clearest cases after manual review._\n")
     picked, seen_types = [], set()
-    for r in sil:
+    dev_has = {(r["migration"], silent_final(r)[1]) for r in dev_sil if silent_final(r)[0]}
+    for r in sorted(sil, key=lambda r: ((r["migration"], silent_final(r)[1]) in dev_has, r["model"] != models[0])):
         t = silent_final(r)[1]
         if silent_final(r)[0] and t not in seen_types:
             seen_types.add(t); picked.append(r)
@@ -145,24 +154,25 @@ def main():
 
     # migration-level status
     w("## Migration-level status\n")
-    statuses = ["correct", "correct-with-extra-changes", "partially-correct", "incorrect", "syntax-error", "response-failure"]
+    statuses = ["correct", "correct-with-extra-changes", "partially-correct", "incorrect", "syntax-error", "response-failure", "pending"]
     w("| model | " + " | ".join(statuses) + " |\n|---|" + "---|" * len(statuses))
     for m in models:
         w(f"| `{m}` | " + " | ".join(str(mig_status[m].get(s, 0)) for s in statuses) + " |")
 
     # by pair
-    w("\n## Code changes correct by pair\n")
+    w("\n## Code changes correct by pair (confirmed only)\n")
     w("| pair | " + " | ".join(f"`{m}`" for m in models) + " |\n|---|" + "---|" * len(models))
     for p in PAIRS:
         cells = []
         for m in models:
             cc = [r for r in R if r["model"] == m and r["item_type"] == "dev-change" and r["migration"].startswith(p) and label(r)[0] != "excluded"]
-            cells.append(pct(sum(nruns(r) for r in cc if label(r)[0] in CORRECT), sum(nruns(r) for r in cc)))
+            cells.append(pct(sum(nruns(r) for r in cc if label(r)[1] and label(r)[0] in CORRECT), sum(nruns(r) for r in cc))
+                         + f", {sum(nruns(r) for r in cc if not label(r)[1])} pending")
         w(f"| {p} | " + " | ".join(cells) + " |")
 
     # by taxonomy
     dev = {d["change_id"]: d for d in csv.DictReader(open(os.path.join(RES, "dev_changes.csv")))}
-    w("\n## Code changes correct by PyMigTax-style category (suggested tags)\n")
+    w("\n## Code changes correct by PyMigTax-style category (suggested tags; confirmed-correct only)\n")
     for dim, col in [("program element", "tax_element"), ("cardinality", "tax_cardinality")]:
         w(f"\n**{dim}**\n\n| {dim} | n changes | " + " | ".join(f"`{m}`" for m in models) + " |\n|---|---|" + "---|" * len(models))
         cats = collections.Counter((dev[c].get("final_" + col.split("_")[1]) or dev[c][col]) for c in dev
@@ -172,7 +182,7 @@ def main():
             for m in models:
                 cc = [r for r in R if r["model"] == m and r["item_type"] == "dev-change" and r["change_id"] in dev
                       and (dev[r["change_id"]].get("final_" + col.split("_")[1]) or dev[r["change_id"]][col]) == cat and label(r)[0] != "excluded"]
-                cells.append(pct(sum(nruns(r) for r in cc if label(r)[0] in CORRECT), sum(nruns(r) for r in cc)))
+                cells.append(pct(sum(nruns(r) for r in cc if label(r)[1] and label(r)[0] in CORRECT), sum(nruns(r) for r in cc)))
             w(f"| {cat} | {n} | " + " | ".join(cells) + " |")
 
     # consistency
@@ -184,14 +194,14 @@ def main():
 
     # memorization split
     w("\n## Before vs after training cutoff\n")
-    w("| model | cutoff | code changes correct, commits before cutoff | after cutoff |\n|---|---|---|---|")
+    w("| model | cutoff | confirmed-correct code changes, commits before cutoff | after cutoff |\n|---|---|---|---|")
     for m in models:
         cut = cfg[m]["knowledge_cutoff"]
         pre, post = [], []
         for r in R:
             if r["model"] == m and r["item_type"] == "dev-change" and label(r)[0] != "excluded":
                 (pre if metas[r["migration"]]["commit_date"][:10] <= cut else post).append(r)
-        f = lambda xs: pct(sum(nruns(r) for r in xs if label(r)[0] in CORRECT), sum(nruns(r) for r in xs))
+        f = lambda xs: pct(sum(nruns(r) for r in xs if label(r)[1] and label(r)[0] in CORRECT), sum(nruns(r) for r in xs))
         w(f"| `{m}` | {cut} | {f(pre)} | {f(post)} |")
 
     # cost
