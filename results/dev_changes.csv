@@ -1,0 +1,328 @@
+change_id,migration,file,removed,added,excluded_non_migration,tax_element,tax_cardinality,tax_properties,label_status,final_element,final_cardinality,final_properties,fits_taxonomy,notes
+asyncstorage-mmkv-01#C1,asyncstorage-mmkv-01,src/utils/storage.ts,import AsyncStorage from '@react-native-async-storage/async-storage';,"import {MMKV} from 'react-native-mmkv';
+const mmkv = new MMKV({id: 'rc-storage'});",False,constructor call,1:n,element name change; async transformation,suggestion,,,,,
+asyncstorage-mmkv-01#C2,asyncstorage-mmkv-01,src/utils/storage.ts,"  TOKEN: '@rc_token',
+  USER: '@rc_user',
+  REMEMBER_ME: '@rc_remember',","  TOKEN: 'rc_token',
+  USER: 'rc_user',
+  REMEMBER_ME: 'rc_remember',",False,attribute/other,n:m,,suggestion,,,,,
+asyncstorage-mmkv-01#C3,asyncstorage-mmkv-01,src/utils/storage.ts,    return AsyncStorage.getItem(KEYS.TOKEN);,    return mmkv.getString(KEYS.TOKEN) ?? null;,False,function call,1:1,element name change; output transformation,suggestion,,,,,
+asyncstorage-mmkv-01#C4,asyncstorage-mmkv-01,src/utils/storage.ts,"    await AsyncStorage.setItem(KEYS.TOKEN, token);","    mmkv.set(KEYS.TOKEN, token);",False,function call,1:1,element name change; async transformation,suggestion,,,,,
+asyncstorage-mmkv-01#C5,asyncstorage-mmkv-01,src/utils/storage.ts,    await AsyncStorage.removeItem(KEYS.TOKEN);,    mmkv.delete(KEYS.TOKEN);,False,function call,1:1,element name change; async transformation,suggestion,,,,,
+asyncstorage-mmkv-01#C6,asyncstorage-mmkv-01,src/utils/storage.ts,    const data = await AsyncStorage.getItem(KEYS.USER);,    const data = mmkv.getString(KEYS.USER);,False,function call,1:1,element name change; async transformation,suggestion,,,,,
+asyncstorage-mmkv-01#C7,asyncstorage-mmkv-01,src/utils/storage.ts,"    await AsyncStorage.setItem(KEYS.USER, JSON.stringify(user));","    mmkv.set(KEYS.USER, JSON.stringify(user));",False,function call,1:1,element name change; async transformation; argument transformed,suggestion,,,,,
+asyncstorage-mmkv-01#C8,asyncstorage-mmkv-01,src/utils/storage.ts,"    await AsyncStorage.removeItem(KEYS.TOKEN);
+    await AsyncStorage.removeItem(KEYS.USER);
+    await AsyncStorage.removeItem(KEYS.REMEMBER_ME);","    mmkv.delete(KEYS.TOKEN);
+    mmkv.delete(KEYS.USER);
+    mmkv.delete(KEYS.REMEMBER_ME);",False,function call,n:m,element name change; async transformation,suggestion,,,,,
+asyncstorage-mmkv-02#C1,asyncstorage-mmkv-02,apps/mobile-app/lib/supabase.ts,import AsyncStorage from '@react-native-async-storage/async-storage';,,False,import,1:0,async transformation,suggestion,,,,,
+asyncstorage-mmkv-02#C2,asyncstorage-mmkv-02,apps/mobile-app/lib/supabase.ts,,import { createMMKV } from 'react-native-mmkv';,False,import,0:1,,suggestion,,,,,
+asyncstorage-mmkv-02#C3,asyncstorage-mmkv-02,apps/mobile-app/lib/supabase.ts,,"const supabaseStorage = createMMKV({ id: 'supabase-auth' });
+const supabaseMmkvStorage = {
+  getItem: async (key: string) => {
+    const value = supabaseStorage.getString(key);
+    return value ?? null;
+  },
+  setItem: async (key: string, value: string) => {
+    if (value == null) {
+      supabaseStorage.remove(key);
+      return;
+    }
+    supabaseStorage.set(key, value);
+  },
+  removeItem: async (key: string) => {
+    supabaseStorage.remove(key);
+  },
+};",False,function call,0:1,async transformation; output transformation,suggestion,,,,,
+asyncstorage-mmkv-02#C4,asyncstorage-mmkv-02,apps/mobile-app/lib/supabase.ts,"    storage: AsyncStorage,","    storage: supabaseMmkvStorage,",False,attribute/other,1:1,,suggestion,,,,,
+asyncstorage-mmkv-03#C1,asyncstorage-mmkv-03,store/settings-store.ts,import AsyncStorage from '@react-native-async-storage/async-storage';,import { MMKV } from 'react-native-mmkv';,False,import,1:1,async transformation,suggestion,,,,,
+asyncstorage-mmkv-03#C2,asyncstorage-mmkv-03,store/settings-store.ts,,const storage = new MMKV({ id: 'italian-bridge-settings' });,False,constructor call,0:1,,suggestion,,,,,
+asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,store/settings-store.ts,"      storage: createJSONStorage(() => AsyncStorage),","      storage: createJSONStorage(() => ({
+        getItem: (name) => {
+          const value = storage.getString(name);
+          return value ?? null;
+        },
+        setItem: (name, value) => {
+          storage.set(name, value);
+        },
+        removeItem: (name) => {
+          storage.delete(name);
+        },
+      })),",False,function call,1:n,element name change; argument transformed; output transformation,suggestion,,,,,
+asyncstorage-mmkv-04#C1,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"function getNativeStorage(): {
+  getItem: (key: string) => Promise<string | null>;
+  setItem: (key: string, value: string) => Promise<void>;
+  removeItem: (key: string) => Promise<void>;
+} | null {","let _mmkv: any = null;
+function getMMKV(): any {
+  if (_mmkv) return _mmkv;",False,JSX expression,n:m,element name change; async transformation,suggestion,,,,,
+asyncstorage-mmkv-04#C2,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"    const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+    if (AsyncStorage?.getItem) {
+      return AsyncStorage;","    const { MMKV } = require('react-native-mmkv');
+    _mmkv = new MMKV({ id: 'muzix' });
+    return _mmkv;
+  } catch {
+    return null;",False,constructor call,n:m,element name change; async transformation; argument transformed,suggestion,,,,,
+asyncstorage-mmkv-04#C3,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"  } catch {}
+  return null;",,False,attribute/other,1:0,,suggestion,,,,,
+asyncstorage-mmkv-04#C4,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"    const native = getNativeStorage();
+    if (native) {
+      try {
+        return await native.getItem(key);
+      } catch {}","    const mmkv = getMMKV();
+    if (mmkv) {
+      return mmkv.getString(key) ?? null;",False,function call,n:m,element name change; async transformation; argument transformed; output transformation,suggestion,,,,,
+asyncstorage-mmkv-04#C5,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"    const native = getNativeStorage();
+    if (native) {
+      try {
+        await native.setItem(key, value);","    const mmkv = getMMKV();
+    if (mmkv) {
+      mmkv.set(key, value);",False,function call,n:m,element name change; async transformation; argument transformed,suggestion,,,,,
+asyncstorage-mmkv-04#C6,asyncstorage-mmkv-04,web/muzix/store/storage.ts,      } catch {},,False,attribute/other,1:0,,suggestion,,,,,
+asyncstorage-mmkv-04#C7,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"    const native = getNativeStorage();
+    if (native) {
+      try {
+        await native.removeItem(key);","    const mmkv = getMMKV();
+    if (mmkv) {
+      mmkv.delete(key);",False,function call,n:m,element name change; async transformation; argument transformed,suggestion,,,,,
+asyncstorage-mmkv-04#C8,asyncstorage-mmkv-04,web/muzix/store/storage.ts,      } catch {},,False,attribute/other,1:0,,suggestion,,,,,
+moment-dayjs-01#C1,moment-dayjs-01,packages/app/obojobo-repository/shared/components/pages/page-module.jsx,const moment = require('moment'),,False,import,1:0,,suggestion,,,,,
+moment-dayjs-01#C2,moment-dayjs-01,packages/app/obojobo-repository/shared/components/pages/page-module.jsx,,"const dayjs = require('dayjs')
+const relativeTime = require('dayjs/plugin/relativeTime')
+dayjs.extend(relativeTime)",False,config/plugin registration,0:1,,suggestion,,,,,
+moment-dayjs-01#C3,moment-dayjs-01,packages/app/obojobo-repository/shared/components/pages/page-module.jsx,"				on <b>{moment(props.module.createdAt).format('ll')}</b> and updated{' '}
+				{moment(props.module.updatedAt).fromNow()}.","				on <b>{dayjs(props.module.createdAt).format('MMM D, YYYY')}</b> and updated{' '}
+				{dayjs(props.module.updatedAt).fromNow()}.",False,JSX expression,n:m,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-02#C1,moment-dayjs-02,server/services/caldav/index.js,  const moment = require('moment');,"  const dayjs = require('dayjs');
+  const objectSupport = require('dayjs/plugin/objectSupport');
+  const duration = require('dayjs/plugin/duration');
+  const advancedFormat = require('dayjs/plugin/advancedFormat');
+  const isBetween = require('dayjs/plugin/isBetween');",False,import,1:n,argument transformed,suggestion,,,,,
+moment-dayjs-02#C2,moment-dayjs-02,server/services/caldav/index.js,"  const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom);","  dayjs.extend(objectSupport);
+  dayjs.extend(duration);
+  dayjs.extend(advancedFormat);
+  dayjs.extend(isBetween);
+  const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom);",False,config/plugin registration,1:n,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-02#C3,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,  let startDate = this.moment(event.start);,  let startDate = this.dayjs(event.start);,False,function call,1:1,element name change,suggestion,,,,,
+moment-dayjs-02#C4,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,    endDate = this.moment(event.end);,    endDate = this.dayjs(event.end);,False,function call,1:1,element name change,suggestion,,,,,
+moment-dayjs-02#C5,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,    endDate = this.moment(event.start).add(this.moment.duration(event.duration));,    endDate = this.dayjs(event.start).add(this.dayjs.duration(event.duration));,False,function call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-02#C6,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,"    endDate = this.moment(event.start).add(1, 'days');","    endDate = this.dayjs(event.start).add(1, 'days');",False,function call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-02#C7,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,"  const rangeStart = this.moment().subtract(1, 'years');
+  const rangeEnd = this.moment().add(2, 'years');","  const rangeStart = this.dayjs().subtract(1, 'years');
+  const rangeEnd = this.dayjs().add(2, 'years');",False,function call,n:m,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-02#C8,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,    event.recurrences.forEach((r) => {,    Object.keys(event.recurrences).forEach((r) => {,True,function call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-02#C9,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,"      if (this.moment(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {","      if (this.dayjs(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {",False,constructor call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-02#C10,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,    startDate = this.moment(date);,    startDate = this.dayjs(date);,False,function call,1:1,element name change,suggestion,,,,,
+moment-dayjs-02#C11,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,"      startDate = this.moment(curEvent.start);
+      curDuration = parseInt(this.moment(curEvent.end).format('x'), 10) - parseInt(startDate.format('x'), 10);","      startDate = this.dayjs(curEvent.start);
+      curDuration = parseInt(this.dayjs(curEvent.end).format('x'), 10) - parseInt(startDate.format('x'), 10);",False,function call,n:m,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-02#C12,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,"    endDate = this.moment(parseInt(startDate.format('x'), 10) + curDuration, 'x');","    endDate = this.dayjs(parseInt(startDate.format('x'), 10) + curDuration, 'x');",False,function call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-02#C13,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,"        startDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
+        endDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });","        startDate = startDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
+        endDate = endDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });",False,function call,n:m,argument transformed,suggestion,,,,,
+moment-dayjs-02#C14,moment-dayjs-02,server/services/caldav/lib/calendar/calendar.formaters.js,"        Number.isInteger(this.moment(caldavEvent.end).diff(this.moment(caldavEvent.start), 'days', true))","        Number.isInteger(this.dayjs(caldavEvent.end).diff(this.dayjs(caldavEvent.start), 'days', true))",False,function call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-02#C15,moment-dayjs-02,server/services/caldav/lib/index.js,"const CalDAVHandler = function CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom) {","const CalDAVHandler = function CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom) {",False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-02#C16,moment-dayjs-02,server/services/caldav/lib/index.js,  this.moment = moment;,  this.dayjs = dayjs;,False,attribute/other,1:1,,suggestion,,,,,
+moment-dayjs-03#C1,moment-dayjs-03,src/utils/date.ts,import moment from 'moment';,"import dayjs from 'dayjs';
+import utc from 'dayjs/plugin/utc';
+import duration from 'dayjs/plugin/duration';
+dayjs.extend(utc);
+dayjs.extend(duration);",False,config/plugin registration,1:n,element name change,suggestion,,,,,
+moment-dayjs-03#C2,moment-dayjs-03,src/utils/date.ts,  moment.utc(date).local().format('YYYY年MM月DD日 HH:mm');,  dayjs.utc(date).local().format('YYYY年MM月DD日 HH:mm');,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C3,moment-dayjs-03,src/utils/date.ts,  moment.utc(date).local().format('YYYY年MM月DD日 HH时');,  dayjs.utc(date).local().format('YYYY年MM月DD日 HH时');,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C4,moment-dayjs-03,src/utils/date.ts,  moment.utc(date).local().format('YYYY年MM月DD日');,  dayjs.utc(date).local().format('YYYY年MM月DD日');,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C5,moment-dayjs-03,src/utils/date.ts,  moment.utc(date).local().format('HH时 mm分 ss秒');,  dayjs.utc(date).local().format('HH时 mm分 ss秒');,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C6,moment-dayjs-03,src/utils/date.ts,  moment.utc(date).local().format('MM月DD日 HH时mm分');,  dayjs.utc(date).local().format('MM月DD日 HH时mm分');,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C7,moment-dayjs-03,src/utils/date.ts,  moment.utc(date).local().format('HH时 mm分');,  dayjs.utc(date).local().format('HH时 mm分');,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C8,moment-dayjs-03,src/utils/date.ts,  moment.utc(date).local().format('DD日HH时mm分');,  dayjs.utc(date).local().format('DD日HH时mm分');,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C9,moment-dayjs-03,src/utils/date.ts,  const m = moment.utc(date).local();,  const d = dayjs.utc(date).local();,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C10,moment-dayjs-03,src/utils/date.ts,    return m.format('HH:mm');,    return d.format('HH:mm');,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C11,moment-dayjs-03,src/utils/date.ts,    return m.format('DD日 HH:mm');,    return d.format('DD日 HH:mm');,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C12,moment-dayjs-03,src/utils/date.ts,    return m.format('MM月DD日 HH时');,    return d.format('MM月DD日 HH时');,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C13,moment-dayjs-03,src/utils/date.ts,    return m.format('YYYY年MM月DD日');,    return d.format('YYYY年MM月DD日');,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-03#C14,moment-dayjs-03,src/utils/date.ts,  const dur = moment.duration(remainingTimeMs); // 把毫秒数转成一个时长对象,  const dur = dayjs.duration(remainingTimeMs); // 把毫秒数转成一个时长对象,False,function call,1:1,argument transformed,suggestion,,,,,
+moment-dayjs-04#C1,moment-dayjs-04,src/components/app.js,import moment from 'moment';,import dayjs from 'dayjs';,False,import,1:1,,suggestion,,,,,
+moment-dayjs-04#C2,moment-dayjs-04,src/components/app.js,"    if (moment(props.repos.cacheDate).diff(moment(), 'hours') < -12) {","    if (dayjs(props.repos.cacheDate).diff(dayjs(), 'hour') < -12) {",False,function call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-04#C3,moment-dayjs-04,src/components/app.js,      props.setToDate(moment());,      props.setToDate(dayjs());,False,function call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-04#C4,moment-dayjs-04,src/components/app.js,    const to = lastRepo ? moment(lastRepo.since) : moment();,    const to = lastRepo ? dayjs(lastRepo.since) : dayjs();,False,function call,1:1,element name change,suggestion,,,,,
+moment-dayjs-04#C5,moment-dayjs-04,src/components/app.js,"          return to.clone().subtract(1, 'days');","          return to.subtract(1, 'day');",False,function call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-04#C6,moment-dayjs-04,src/components/app.js,"          return to.clone().subtract(1, 'weeks');","          return to.subtract(1, 'week');",False,function call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-04#C7,moment-dayjs-04,src/components/app.js,"          return to.clone().subtract(1, 'months');","          return to.subtract(1, 'month');",False,function call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-04#C8,moment-dayjs-04,src/components/app.js,"          return to.clone().subtract(1, 'years');","          return to.subtract(1, 'year');",False,function call,1:1,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-04#C9,moment-dayjs-04,src/components/app.js,          return moment();,          return dayjs();,False,function call,1:1,element name change,suggestion,,,,,
+moment-dayjs-04#C10,moment-dayjs-04,src/components/date.js,import moment from 'moment';,"import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+dayjs.extend(relativeTime);",False,config/plugin registration,1:n,element name change,suggestion,,,,,
+moment-dayjs-04#C11,moment-dayjs-04,src/components/date.js,"      {moment(props.since).fromNow()} - {moment(props.since).format('MMM DD, YYYY')} –{' '}
+      {moment(props.to).format('MMM DD, YYYY')}","      {dayjs(props.since).fromNow()} - {dayjs(props.since).format('MMM DD, YYYY')} –{' '}
+      {dayjs(props.to).format('MMM DD, YYYY')}",False,function call,n:m,element name change; argument transformed,suggestion,,,,,
+moment-dayjs-04#C12,moment-dayjs-04,src/reducers/repos.js,import moment from 'moment';,import dayjs from 'dayjs';,False,import,1:1,,suggestion,,,,,
+moment-dayjs-04#C13,moment-dayjs-04,src/reducers/repos.js,"  cacheDate: moment(),","  cacheDate: dayjs(),",False,function call,1:1,element name change,suggestion,,,,,
+request-axios-01#C1,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"const request = require(""request"");","const axios = require(""axios"");
+const rax = require(""retry-axios"");
+const https = require(""https"");",False,import,1:n,argument transformed,suggestion,,,,,
+request-axios-01#C2,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"const backoff = require(""backoff"");",,False,import,1:0,,suggestion,,,,,
+request-axios-01#C3,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js," * @param {string} oConnection.server
+ * @param {string} oConnection.client
+ * @param {boolean} oConnection.useStrictSSL
+ * @param {string} oConnection.proxy"," * @param {string} oConnection.server NW server
+ * @param {string} oConnection.client NW Client
+ * @param {boolean} oConnection.useStrictSSL use strict SSL connection
+ * @param {string} oConnection.proxy proxy",False,attribute/other,n:m,,suggestion,,,,,
+request-axios-01#C4,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js," * @param {string} oAuth.user
+ * @param {string} oAuth.pwd
+ * @param {string} [sLanguage]
+ * @param {Logger} [oLogger]"," * @param {string} oAuth.user user
+ * @param {string} oAuth.pwd password
+ * @param {string} sLanguage language
+ * @param {Logger} oLogger logger",False,attribute/other,n:m,,suggestion,,,,,
+request-axios-01#C5,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"            this._sSAPCookie = oResponse.headers[""set-cookie""];","            this._sSAPCookie = """";
+            for (let i = 0; i < oResponse.headers[""set-cookie""].length; i++) {
+                this._sSAPCookie += oResponse.headers[""set-cookie""][i] + "";"";
+            }",False,attribute/other,1:n,element name change,suggestion,,,,,
+request-axios-01#C6,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
+    const me = this;
+    const oMutableRequestOptions = oRequestOptions;","AdtClient.prototype.sendRequest = async function(oRequestOptions, fnRequestCallback) {
+    const that = this;",False,function call,n:m,async transformation; argument transformed,suggestion,,,,,
+request-axios-01#C7,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    if (me._oOptions.auth) {
+        oMutableRequestOptions.auth = {
+            user: me._oOptions.auth.user,
+            pass: me._oOptions.auth.pwd,
+            sendImmediately: true","    const oAxiosReqOptions = {};
+    oAxiosReqOptions.url = oRequestOptions.url || """";
+    oAxiosReqOptions.method = oRequestOptions.method || ""GET"";
+    oAxiosReqOptions.headers = oRequestOptions.headers || {};
+    oAxiosReqOptions.data = oRequestOptions.body;
+    oAxiosReqOptions.httpsAgent = new https.Agent({
+        rejectUnauthorized: that._oOptions.useStrictSSL
+    });
+    if (that._oOptions.auth) {
+        oAxiosReqOptions.auth = {
+            username: that._oOptions.auth.user,
+            password: that._oOptions.auth.pwd",False,function call,n:m,element name change; argument transformed,suggestion,,,,,
+request-axios-01#C8,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,    oMutableRequestOptions.strictSSL = me._oOptions.conn.useStrictSSL;,"    if (that._oOptions.proxy) {
+        try {
+            const oProxyUrl = new URL(that._oOptions.proxy);",False,constructor call,1:n,element name change,suggestion,,,,,
+request-axios-01#C9,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    if (me._oOptions.conn.proxy) {
+        oMutableRequestOptions.proxy = me._oOptions.conn.proxy;","            oAxiosReqOptions.proxy = {
+                host: oProxyUrl.hostname,
+                port: oProxyUrl.port",False,attribute/other,n:m,element name change,suggestion,,,,,
+request-axios-01#C10,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    if (me._oOptions.conn.client) {
+        if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
+            oMutableRequestOptions.qs = {};","            if (oProxyUrl.username && oProxyUrl.password) {
+                oAxiosReqOptions.proxy.auth = {
+                    username: oProxyUrl.username,
+                    password: oProxyUrl.password",False,function call,n:m,element name change; argument transformed,suggestion,,,,,
+request-axios-01#C11,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"        oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);","            }
+        } catch (oError) {
+            fnRequestCallback(oError, null);
+        }",False,function call,1:n,element name change,suggestion,,,,,
+request-axios-01#C12,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    if (me._oOptions.lang) {
+        if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
+            oMutableRequestOptions.qs = {};
+        }
+        oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);","    const fnAddQueryParam = (oOptions, sParamName, sParamValue) => {
+        if (!sParamValue) {
+            return;",False,function call,n:m,element name change; argument transformed,suggestion,,,,,
+request-axios-01#C13,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    if (this._sCSRFToken) {
+        if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
+            oMutableRequestOptions.headers = {};","        if (!oOptions.hasOwnProperty(""params"")) {
+            oOptions.params = {};",False,function call,n:m,argument transformed,suggestion,,,,,
+request-axios-01#C14,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"        oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;",        oOptions.params[sParamName] = sParamValue;,False,attribute/other,1:1,,suggestion,,,,,
+request-axios-01#C15,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    if (this._sSAPCookie) {
+        if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
+            oMutableRequestOptions.headers = {};
+        }
+        oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;","    fnAddQueryParam(oAxiosReqOptions, ""sap-language"", that._oOptions.lang);
+    const fnAddHeader = (oOptions, sHeaderKey, sHeaderValue) => {
+        if (!sHeaderValue) {
+            return;",False,function call,n:m,element name change; argument transformed,suggestion,,,,,
+request-axios-01#C16,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    const call = backoff.call(request, oRequestOptions, function(oError, oResponse) {
+        fnRequestCallback(oError, oResponse);
+    });","        if (!oOptions.hasOwnProperty(""headers"")) {
+            oOptions.headers = {};
+        }
+        oOptions.headers[sHeaderKey] = sHeaderValue;
+    };",False,function call,n:m,element name change,suggestion,,,,,
+request-axios-01#C17,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    call.retryIf(function(oError, oResponse) {
+        if (oError !== undefined) {
+            me._oLogger.log(""Connection error has occurred, retrying ("" + call.getNumRetries() + ""): "" + JSON.stringify(oError));
+            return true;","    fnAddHeader(oAxiosReqOptions, ""x-csrf-token"", this._sCSRFToken);
+    fnAddHeader(oAxiosReqOptions, ""cookie"", this._sSAPCookie);
+    rax.attach();
+    oAxiosReqOptions.raxConfig = {
+       retry: 1,
+       retryDelay: 500,
+       onRetryAttempt: (oRaxError) => {
+            const oCfg = rax.getConfig(oRaxError);
+            that._oLogger.log(""Connection error has occurred, retrying ("" + oCfg.currentRetryAttempt + ""): "" + JSON.stringify(oRaxError));",False,function call,n:m,element name change; argument transformed,suggestion,,,,,
+request-axios-01#C18,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"        return false;
+    });",    };,False,attribute/other,1:0,,suggestion,,,,,
+request-axios-01#C19,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    call.setStrategy(new backoff.ExponentialStrategy({
+        initialDelay: 500,
+        maxDelay: 5000
+    }));","    oAxiosReqOptions.validateStatus = (status) => {
+        return status < 999; // request must always return a response
+    };",False,function call,n:m,element name change,suggestion,,,,,
+request-axios-01#C20,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    call.failAfter(10);
+    call.start();","    try {
+        const oResponse = await axios(oAxiosReqOptions);
+        oResponse.statusCode = oResponse.status;
+        oResponse.body = oResponse.data;
+        fnRequestCallback(null, oResponse);
+    } catch (oRequestError) {
+        fnRequestCallback(oRequestError.message + ""\n\rError message body: "" + oRequestError.response.data, null);
+    }",False,function call,n:m,element name change; async transformation,suggestion,,,,,
+request-axios-02#C1,request-axios-02,app/plugins/swag-logger.js,const request = require('request');,const axios = require('axios');,False,import,1:1,argument transformed,suggestion,,,,,
+request-axios-02#C2,request-axios-02,app/plugins/swag-logger.js,"    let options = {
+      method: 'post',
+      uri: this.log_url,
+      json: true,
+      body: resp,","    const options = {
+      validateStatus: (status) => status === 200,
+      maxRedirects: 0,",False,attribute/other,n:m,,suggestion,,,,,
+request-axios-02#C3,request-axios-02,app/plugins/swag-logger.js,"    request(options, (error, response) => {
+      if (error) {","    axios
+      .post(this.log_url, resp, options)
+      .then(() => {
+        proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
+      })
+      .catch((error) => {",False,function call,n:m,element name change,suggestion,,,,,
+request-axios-02#C4,request-axios-02,app/plugins/swag-logger.js,"        return;
+      }
+      if (response.statusCode === 200) {
+        proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
+      } else {
+        proxy.log({
+          type: 'error',
+          source: 'plugin',
+          name: this.pluginName,
+          message: `Request failed: Server responded with code: ${response.statusCode}`,
+        });
+      }",,False,function call,1:0,,suggestion,,,,,
+request-axios-02#C5,request-axios-02,app/plugins/version-checker.js,const request = require('request');,const axios = require('axios');,False,import,1:1,argument transformed,suggestion,,,,,
+request-axios-02#C6,request-axios-02,app/plugins/version-checker.js,"      let options = {
+        method: 'get',
+        uri: `${RELEASES_URL}`,",      const options = {,False,attribute/other,n:1,,suggestion,,,,,
+request-axios-02#C7,request-axios-02,app/plugins/version-checker.js,,"        validateStatus: (status) => status === 200,",False,attribute/other,0:1,,suggestion,,,,,
+request-axios-02#C8,request-axios-02,app/plugins/version-checker.js,"      try {
+        request(options, (error, response, body) => {
+          if (!error && response.statusCode === 200) {
+            let json_body = JSON.parse(body);","      axios
+        .get(RELEASES_URL, options)
+        .then(({ data: json_body }) => {",False,function call,n:m,element name change,suggestion,,,,,
+request-axios-02#C9,request-axios-02,app/plugins/version-checker.js,          } else {,"        })
+        .catch((error) => {",False,function call,1:1,element name change,suggestion,,,,,
+request-axios-02#C10,request-axios-02,app/plugins/version-checker.js,"              message: `${errorMessage}`,","            message: `${errorMessage} (${error.message})`,",False,attribute/other,1:1,,suggestion,,,,,
+request-axios-02#C11,request-axios-02,app/plugins/version-checker.js,          },"        })
+        .finally(() => {",False,function call,0:1,,suggestion,,,,,
+request-axios-02#C12,request-axios-02,app/plugins/version-checker.js,"      } catch (error) {
+        proxy.log({
+          type: 'error',
+          source: 'plugin',
+          name: this.pluginName,
+          message: `Got this error: ${error.message}`,
+        });
+        config.Config.Plugins[this.pluginName].enabled = false;",,False,function call,1:0,,suggestion,,,,,
+request-axios-02#C13,request-axios-02,app/plugins/version-checker.js,};,,False,attribute/other,1:0,,suggestion,,,,,

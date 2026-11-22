@@ -144,3 +144,39 @@ Checked each repo at the migration commit (package.json deps, test framework, te
 - Consequence: like the paper, only a subset is test-evaluable, here effectively 1/10. Scoring relies on
   manual review plus parse/type checks; the lack of tests is itself an argument for the silent-failure
   focus.
+
+## 2026-11-22: Phase 3 run and Phase 4 automatic scoring
+### Run
+- 60 calls (gpt-6.2-astra 3×15 files, gpt-6-luna 1×15 files at temperature 0), all `completed`, all with
+  exactly one code block; returned model IDs equal the requested IDs. Cost $1.51 (estimate was $6.60:
+  the estimate assumed ~2.5k reasoning tokens/call; Astra used 614 reasoning tokens in total).
+- Smoke test: Luna accepted temperature=0 at effort none. Astra outputs differ across runs in 4/10 migrations.
+- All 45+15 outputs parse (@babel/parser): **no syntax errors**.
+
+### Automatic scoring (suggestions only)
+- 102 developer changes (diff hunks); 69 change×output rows matched verbatim (`exact`, auto); 202 rows,
+  8 extra LLM changes, 27 migration-level rows and 16 silent-failure candidates await manual labels.
+- Heuristic fixes made after inspecting real outputs (each verified by hand):
+  1. MMKV `.delete()` flag fired on a JS `Map` (`memoryStorage.delete`) in Astra's muzix output → now
+     ignores receivers created with `new Map/Set`. Astra's muzix output uses `.remove()` on MMKV: no flag.
+  2. Added axios check: `error.response.*` read without guarding `error.response` (throws on network
+     errors). Flags the developer's request-axios-01 catch block (`oRequestError.response.data`).
+     Luna's swag-logger *does* guard it (checked), so no flag there.
+- Analyst verification of every candidate (summary for the reviewer, not final labels):
+  - Astra: 0 candidates. It used the correct v4 API (`createMMKV`, `.remove`) in all 4 MMKV migrations,
+    including -01 and -03 where the developer used v3. In Obojobo it kept `format('ll')` and added
+    `localizedFormat` (equivalent; the developer instead rewrote the format string). In Gladys it replaced
+    `format('x')` with `.valueOf()` and registered duration/isBetween; note it calls module-level `dayjs(...)`
+    in places where the original used the injected `this.moment` (check whether that counts as refactoring).
+    In request-axios-02 it used `validateStatus: () => true` to keep request's "resolve on any status".
+  - Luna: v3 API in MMKV-01 and -04 (same as developer); MMKV-02 mixes `createMMKV()` (v4) with `.delete()`
+    (v3) where the developer was correct; MMKV-03 correct v4. Gladys: no dayjs plugins registered in any file
+    → `this.dayjs.duration`/`.isBetween` throw at runtime and `format('x')` returns the literal "x"
+    (`parseInt` → NaN), the clearest silent failure found. request-axios-02 flag is **weak**: success now
+    means any 2xx instead of exactly 200.
+- Reviewer hint: several developer hunks are not migration edits (e.g. MMKV-01 key renames dropping `@`,
+  moment-03 variable rename `m`→`d`, trivia/MMKV try/catch removal); mark them `excluded` rather than counting
+  an LLM that leaves them alone as wrong.
+- summary.md fix: the first draft counted *suggested* `alternative` labels as correct (showing 100%). Now
+  unreviewed rows are reported as **pending**, silent failures as **candidates**, and the report is marked
+  PRELIMINARY until all suggestion rows have final labels.

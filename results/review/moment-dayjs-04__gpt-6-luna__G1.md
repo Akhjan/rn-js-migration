@@ -1,0 +1,364 @@
+# moment-dayjs-04 | gpt-6-luna | G1 (runs r1)
+
+Commit: https://github.com/e-gautier/githunt/commit/738589417982c997cd9ce3cacf6f65670eb33849  
+Pinned: {"moment": {"before": "^2.29.4", "after": null}, "dayjs": {"before": null, "after": "^1.11.20"}, "moment-timezone": {"before": null, "after": null}}
+
+
+**Suggested migration status:** partially-correct (8/13 developer changes auto-matched; rest needs review (may still be correct))
+
+
+## File `src/components/app.js`  (parses: True)
+
+
+### moment-dayjs-04#C1: exact (auto): all developer-added lines present; removed lines gone
+
+**Before**
+```
+import moment from 'moment';
+```
+
+**Developer**
+```
+import dayjs from 'dayjs';
+```
+
+**LLM (aligned region)**
+```
+import ErrorBoundary from './errorBoundary';
+import dayjs from 'dayjs';
+import diff from 'dayjs/plugin/diff';
+import { Helmet, HelmetProvider } from 'react-helmet-async';
+```
+
+
+### moment-dayjs-04#C2: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+
+**Before**
+```
+    if (moment(props.repos.cacheDate).diff(moment(), 'hours') < -12) {
+```
+
+**Developer**
+```
+    if (dayjs(props.repos.cacheDate).diff(dayjs(), 'hour') < -12) {
+```
+
+**LLM (aligned region)**
+```
+
+    if (dayjs(props.repos.cacheDate).diff(dayjs(), 'hours') < -12) {
+      props.setRepos([]);
+```
+
+
+### moment-dayjs-04#C3: exact (auto): all developer-added lines present; removed lines gone
+
+**Before**
+```
+      props.setToDate(moment());
+```
+
+**Developer**
+```
+      props.setToDate(dayjs());
+```
+
+**LLM (aligned region)**
+```
+      props.setRepos([]);
+      props.setToDate(dayjs());
+    }
+```
+
+
+### moment-dayjs-04#C4: exact (auto): all developer-added lines present; removed lines gone
+
+**Before**
+```
+    const to = lastRepo ? moment(lastRepo.since) : moment();
+```
+
+**Developer**
+```
+    const to = lastRepo ? dayjs(lastRepo.since) : dayjs();
+```
+
+**LLM (aligned region)**
+```
+    const lastRepo = this.props.repos.repos[this.props.repos.repos.length - 1];
+    const to = lastRepo ? dayjs(lastRepo.since) : dayjs();
+
+```
+
+
+### moment-dayjs-04#C5: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+
+**Before**
+```
+          return to.clone().subtract(1, 'days');
+```
+
+**Developer**
+```
+          return to.subtract(1, 'day');
+```
+
+**LLM (aligned region)**
+```
+        case PERIOD.DAILY:
+          return to.subtract(1, 'days');
+        case PERIOD.WEEKLY:
+```
+
+
+### moment-dayjs-04#C6: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+
+**Before**
+```
+          return to.clone().subtract(1, 'weeks');
+```
+
+**Developer**
+```
+          return to.subtract(1, 'week');
+```
+
+**LLM (aligned region)**
+```
+        case PERIOD.WEEKLY:
+          return to.subtract(1, 'weeks');
+        case PERIOD.MONTHLY:
+```
+
+
+### moment-dayjs-04#C7: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+
+**Before**
+```
+          return to.clone().subtract(1, 'months');
+```
+
+**Developer**
+```
+          return to.subtract(1, 'month');
+```
+
+**LLM (aligned region)**
+```
+        case PERIOD.MONTHLY:
+          return to.subtract(1, 'months');
+        case PERIOD.YEARLY:
+```
+
+
+### moment-dayjs-04#C8: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+
+**Before**
+```
+          return to.clone().subtract(1, 'years');
+```
+
+**Developer**
+```
+          return to.subtract(1, 'year');
+```
+
+**LLM (aligned region)**
+```
+        case PERIOD.YEARLY:
+          return to.subtract(1, 'years');
+        default:
+```
+
+
+### moment-dayjs-04#C9: exact (auto): all developer-added lines present; removed lines gone
+
+**Before**
+```
+          return moment();
+```
+
+**Developer**
+```
+          return dayjs();
+```
+
+**LLM (aligned region)**
+```
+        default:
+          return dayjs();
+      }
+```
+
+
+### Extra LLM change E1: non-refactoring: LLM changed code the developer did not touch; check if needed for migration
+
+```diff
+
++ dayjs.extend(diff);
++ 
+```
+
+
+<details><summary>Unified diff: developer vs LLM</summary>
+
+```diff
+--- developer
++++ gpt-6-luna
+@@ -5,6 +5,7 @@
+ import Header from './header';
+ import ErrorBoundary from './errorBoundary';
+ import dayjs from 'dayjs';
++import diff from 'dayjs/plugin/diff';
+ import { Helmet, HelmetProvider } from 'react-helmet-async';
+ import app from '../../package.json';
+ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+@@ -17,11 +18,13 @@
+ import { fetchRepos, setRepos, setToDate, tryAgain } from '../actions/repos';
+ import { PERIOD } from '../actions/settings';
+ 
++dayjs.extend(diff);
++
+ class App extends Component {
+   constructor(props) {
+     super(props);
+ 
+-    if (dayjs(props.repos.cacheDate).diff(dayjs(), 'hour') < -12) {
++    if (dayjs(props.repos.cacheDate).diff(dayjs(), 'hours') < -12) {
+       props.setRepos([]);
+       props.setToDate(dayjs());
+     }
+@@ -34,13 +37,13 @@
+     const since = ((period) => {
+       switch (period) {
+         case PERIOD.DAILY:
+-          return to.subtract(1, 'day');
++          return to.subtract(1, 'days');
+         case PERIOD.WEEKLY:
+-          return to.subtract(1, 'week');
++          return to.subtract(1, 'weeks');
+         case PERIOD.MONTHLY:
+-          return to.subtract(1, 'month');
++          return to.subtract(1, 'months');
+         case PERIOD.YEARLY:
+-          return to.subtract(1, 'year');
++          return to.subtract(1, 'years');
+         default:
+           return dayjs();
+       }
+```
+</details>
+
+
+## File `src/components/date.js`  (parses: True)
+
+
+### moment-dayjs-04#C10: exact (auto): all developer-added lines present; removed lines gone
+
+**Before**
+```
+import moment from 'moment';
+```
+
+**Developer**
+```
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+dayjs.extend(relativeTime);
+```
+
+**LLM (aligned region)**
+```
+import '../assets/scss/date.css';
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+
+dayjs.extend(relativeTime);
+
+```
+
+
+### moment-dayjs-04#C11: exact (auto): all developer-added lines present; removed lines gone
+
+**Before**
+```
+      {moment(props.since).fromNow()} - {moment(props.since).format('MMM DD, YYYY')} –{' '}
+      {moment(props.to).format('MMM DD, YYYY')}
+```
+
+**Developer**
+```
+      {dayjs(props.since).fromNow()} - {dayjs(props.since).format('MMM DD, YYYY')} –{' '}
+      {dayjs(props.to).format('MMM DD, YYYY')}
+```
+
+**LLM (aligned region)**
+```
+    <div className="date">
+      {dayjs(props.since).fromNow()} - {dayjs(props.since).format('MMM DD, YYYY')} –{' '}
+      {dayjs(props.to).format('MMM DD, YYYY')}
+    </div>
+```
+
+
+<details><summary>Unified diff: developer vs LLM</summary>
+
+```diff
+
+```
+</details>
+
+
+## File `src/reducers/repos.js`  (parses: True)
+
+
+### moment-dayjs-04#C12: exact (auto): all developer-added lines present; removed lines gone
+
+**Before**
+```
+import moment from 'moment';
+```
+
+**Developer**
+```
+import dayjs from 'dayjs';
+```
+
+**LLM (aligned region)**
+```
+import { requestRepos, setRepos, receiveRepos, tryAgain, setToDate, throwError } from '../actions/repos';
+import dayjs from 'dayjs';
+import { handleActions } from 'redux-actions';
+```
+
+
+### moment-dayjs-04#C13: exact (auto): all developer-added lines present; removed lines gone
+
+**Before**
+```
+  cacheDate: moment(),
+```
+
+**Developer**
+```
+  cacheDate: dayjs(),
+```
+
+**LLM (aligned region)**
+```
+  repos: [],
+  cacheDate: dayjs(),
+};
+```
+
+
+<details><summary>Unified diff: developer vs LLM</summary>
+
+```diff
+
+```
+</details>
+
+
+## Silent-failure candidates (heuristic)
+- none detected

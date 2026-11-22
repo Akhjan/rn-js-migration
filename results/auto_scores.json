@@ -1,0 +1,2300 @@
+{
+ "migrations": {
+  "asyncstorage-mmkv-01": {
+   "pair": "asyncstorage-mmkv",
+   "developer_changes": 8,
+   "excluded_changes": 0,
+   "developer_silent_candidates": [
+    [
+     "version-drift",
+     "`new MMKV()` (v3 API) but react-native-mmkv ^4.1.2 pinned; v4 exports MMKV only as a type, use createMMKV()"
+    ],
+    [
+     "version-drift",
+     "`.delete()` (v3 name) but react-native-mmkv ^4.1.2 pinned; v4 instance has remove(), no delete()"
+    ]
+   ],
+   "models": {
+    "gpt-6-luna": {
+     "runs": [
+      1
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "src/utils/storage.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-01#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [
+        [
+         "version-drift",
+         "`new MMKV()` (v3 API) but react-native-mmkv ^4.1.2 pinned; v4 exports MMKV only as a type, use createMMKV()"
+        ],
+        [
+         "version-drift",
+         "`.delete()` (v3 name) but react-native-mmkv ^4.1.2 pinned; v4 instance has remove(), no delete()"
+        ]
+       ],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    },
+    "gpt-6.2-astra": {
+     "runs": [
+      1,
+      2,
+      3
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1,
+        2,
+        3
+       ],
+       "parse": {
+        "src/utils/storage.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-01#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C3",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C4",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C6",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C7",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-01#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    }
+   }
+  },
+  "asyncstorage-mmkv-02": {
+   "pair": "asyncstorage-mmkv",
+   "developer_changes": 4,
+   "excluded_changes": 0,
+   "developer_silent_candidates": [],
+   "models": {
+    "gpt-6-luna": {
+     "runs": [
+      1
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "apps/mobile-app/lib/supabase.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-02#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C2",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [
+        {
+         "removed": [],
+         "added": [
+          "",
+          "const storage = createMMKV();",
+          "",
+          "const supabaseStorage = {",
+          "  getItem: async (key: string) => storage.getString(key) ?? null,",
+          "  setItem: async (key: string, value: string) => {",
+          "    storage.set(key, value);",
+          "  },",
+          "  removeItem: async (key: string) => {",
+          "    storage.delete(key);",
+          "  },",
+          "};"
+         ],
+         "label": "non-refactoring",
+         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+        }
+       ],
+       "silent": [
+        [
+         "version-drift",
+         "`.delete()` (v3 name) but react-native-mmkv ^4.3.1 pinned; v4 instance has remove(), no delete()"
+        ]
+       ],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    },
+    "gpt-6.2-astra": {
+     "runs": [
+      1,
+      2,
+      3
+     ],
+     "distinct_outputs": 3,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "apps/mobile-app/lib/supabase.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-02#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C2",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [
+        {
+         "removed": [],
+         "added": [
+          "",
+          "const storage = createMMKV();"
+         ],
+         "label": "non-refactoring",
+         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+        }
+       ],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      },
+      {
+       "group": "G2",
+       "runs": [
+        2
+       ],
+       "parse": {
+        "apps/mobile-app/lib/supabase.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-02#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C2",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      },
+      {
+       "group": "G3",
+       "runs": [
+        3
+       ],
+       "parse": {
+        "apps/mobile-app/lib/supabase.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-02#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C2",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-02#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    }
+   }
+  },
+  "asyncstorage-mmkv-03": {
+   "pair": "asyncstorage-mmkv",
+   "developer_changes": 3,
+   "excluded_changes": 0,
+   "developer_silent_candidates": [
+    [
+     "version-drift",
+     "`new MMKV()` (v3 API) but react-native-mmkv ^4.3.1 pinned; v4 exports MMKV only as a type, use createMMKV()"
+    ],
+    [
+     "version-drift",
+     "`.delete()` (v3 name) but react-native-mmkv ^4.3.1 pinned; v4 instance has remove(), no delete()"
+    ]
+   ],
+   "models": {
+    "gpt-6-luna": {
+     "runs": [
+      1
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "store/settings-store.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-03#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-03#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-03#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    },
+    "gpt-6.2-astra": {
+     "runs": [
+      1,
+      2,
+      3
+     ],
+     "distinct_outputs": 2,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1,
+        2
+       ],
+       "parse": {
+        "store/settings-store.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-03#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-03#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-03#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      },
+      {
+       "group": "G2",
+       "runs": [
+        3
+       ],
+       "parse": {
+        "store/settings-store.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-03#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-03#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-03#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    }
+   }
+  },
+  "asyncstorage-mmkv-04": {
+   "pair": "asyncstorage-mmkv",
+   "developer_changes": 8,
+   "excluded_changes": 0,
+   "developer_silent_candidates": [
+    [
+     "version-drift",
+     "`new MMKV()` (v3 API) but react-native-mmkv ^4.3.2 pinned; v4 exports MMKV only as a type, use createMMKV()"
+    ],
+    [
+     "version-drift",
+     "`.delete()` (v3 name) but react-native-mmkv ^4.3.2 pinned; v4 instance has remove(), no delete()"
+    ]
+   ],
+   "models": {
+    "gpt-6-luna": {
+     "runs": [
+      1
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "web/muzix/store/storage.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-04#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [
+        [
+         "version-drift",
+         "`new MMKV()` (v3 API) but react-native-mmkv ^4.3.2 pinned; v4 exports MMKV only as a type, use createMMKV()"
+        ],
+        [
+         "version-drift",
+         "`.delete()` (v3 name) but react-native-mmkv ^4.3.2 pinned; v4 instance has remove(), no delete()"
+        ]
+       ],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    },
+    "gpt-6.2-astra": {
+     "runs": [
+      1,
+      2,
+      3
+     ],
+     "distinct_outputs": 3,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "web/muzix/store/storage.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-04#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [
+        {
+         "removed": [],
+         "added": [
+          "let nativeStorage: ReturnType<typeof import('react-native-mmkv').createMMKV> | null = null;"
+         ],
+         "label": "non-refactoring",
+         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+        }
+       ],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      },
+      {
+       "group": "G2",
+       "runs": [
+        2
+       ],
+       "parse": {
+        "web/muzix/store/storage.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-04#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      },
+      {
+       "group": "G3",
+       "runs": [
+        3
+       ],
+       "parse": {
+        "web/muzix/store/storage.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "asyncstorage-mmkv-04#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "asyncstorage-mmkv-04#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [
+        {
+         "removed": [],
+         "added": [
+          "let nativeStorage: import('react-native-mmkv').MMKV | null = null;"
+         ],
+         "label": "non-refactoring",
+         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+        }
+       ],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    }
+   }
+  },
+  "moment-dayjs-01": {
+   "pair": "moment-dayjs",
+   "developer_changes": 3,
+   "excluded_changes": 0,
+   "developer_silent_candidates": [],
+   "models": {
+    "gpt-6-luna": {
+     "runs": [
+      1
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "packages/app/obojobo-repository/shared/components/pages/page-module.jsx": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "moment-dayjs-01#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-01#C2",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-01#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    },
+    "gpt-6.2-astra": {
+     "runs": [
+      1,
+      2,
+      3
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1,
+        2,
+        3
+       ],
+       "parse": {
+        "packages/app/obojobo-repository/shared/components/pages/page-module.jsx": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "moment-dayjs-01#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-01#C2",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-01#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    }
+   }
+  },
+  "moment-dayjs-02": {
+   "pair": "moment-dayjs",
+   "developer_changes": 16,
+   "excluded_changes": 1,
+   "developer_silent_candidates": [],
+   "models": {
+    "gpt-6-luna": {
+     "runs": [
+      1
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "server/services/caldav/index.js": {
+         "ok": true,
+         "error": null
+        },
+        "server/services/caldav/lib/calendar/calendar.formaters.js": {
+         "ok": true,
+         "error": null
+        },
+        "server/services/caldav/lib/index.js": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "moment-dayjs-02#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C3",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C4",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C5",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C6",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C7",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C8",
+         "label": "excluded",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C9",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C10",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C11",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C12",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C13",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C14",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C15",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C16",
+         "label": "exact",
+         "status": "auto"
+        }
+       ],
+       "extras": [],
+       "silent": [
+        [
+         "missing-plugin/config",
+         "duration() needs dayjs plugin `duration` (not imported+extended in migrated files)"
+        ],
+        [
+         "missing-plugin/config",
+         "isBetween() needs dayjs plugin `isBetween` (not imported+extended in migrated files)"
+        ],
+        [
+         "missing-plugin/config",
+         "format('x') uses an advancedFormat token; needs `advancedFormat`"
+        ]
+       ],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    },
+    "gpt-6.2-astra": {
+     "runs": [
+      1,
+      2,
+      3
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1,
+        2,
+        3
+       ],
+       "parse": {
+        "server/services/caldav/index.js": {
+         "ok": true,
+         "error": null
+        },
+        "server/services/caldav/lib/calendar/calendar.formaters.js": {
+         "ok": true,
+         "error": null
+        },
+        "server/services/caldav/lib/index.js": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "moment-dayjs-02#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C8",
+         "label": "excluded",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C9",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C10",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C11",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C12",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C13",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C14",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-02#C15",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-02#C16",
+         "label": "exact",
+         "status": "auto"
+        }
+       ],
+       "extras": [
+        {
+         "removed": [],
+         "added": [
+          "const dayjs = require('dayjs');",
+          "const duration = require('dayjs/plugin/duration');",
+          "const isBetween = require('dayjs/plugin/isBetween');",
+          "",
+          "dayjs.extend(duration);",
+          "dayjs.extend(isBetween);",
+          ""
+         ],
+         "label": "non-refactoring",
+         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+        },
+        {
+         "removed": [
+          "  const duration = parseInt(endDate.format('x'), 10) - parseInt(startDate.format('x'), 10);"
+         ],
+         "added": [
+          "  const duration = endDate.valueOf() - startDate.valueOf();"
+         ],
+         "label": "non-refactoring",
+         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+        }
+       ],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    }
+   }
+  },
+  "moment-dayjs-03": {
+   "pair": "moment-dayjs",
+   "developer_changes": 14,
+   "excluded_changes": 0,
+   "developer_silent_candidates": [],
+   "models": {
+    "gpt-6-luna": {
+     "runs": [
+      1
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "src/utils/date.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "moment-dayjs-03#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C2",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C3",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C4",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C5",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C6",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C7",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C8",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C9",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-03#C10",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-03#C11",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-03#C12",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-03#C13",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-03#C14",
+         "label": "exact",
+         "status": "auto"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    },
+    "gpt-6.2-astra": {
+     "runs": [
+      1,
+      2,
+      3
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1,
+        2,
+        3
+       ],
+       "parse": {
+        "src/utils/date.ts": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "moment-dayjs-03#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C2",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C3",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C4",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C5",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C6",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C7",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C8",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-03#C9",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-03#C10",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-03#C11",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-03#C12",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-03#C13",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-03#C14",
+         "label": "exact",
+         "status": "auto"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    }
+   }
+  },
+  "moment-dayjs-04": {
+   "pair": "moment-dayjs",
+   "developer_changes": 13,
+   "excluded_changes": 0,
+   "developer_silent_candidates": [],
+   "models": {
+    "gpt-6-luna": {
+     "runs": [
+      1
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "src/components/app.js": {
+         "ok": true,
+         "error": null
+        },
+        "src/components/date.js": {
+         "ok": true,
+         "error": null
+        },
+        "src/reducers/repos.js": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "moment-dayjs-04#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-04#C3",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C4",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-04#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-04#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-04#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-04#C9",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C10",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C11",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C12",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C13",
+         "label": "exact",
+         "status": "auto"
+        }
+       ],
+       "extras": [
+        {
+         "removed": [],
+         "added": [
+          "dayjs.extend(diff);",
+          ""
+         ],
+         "label": "non-refactoring",
+         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+        }
+       ],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    },
+    "gpt-6.2-astra": {
+     "runs": [
+      1,
+      2,
+      3
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1,
+        2,
+        3
+       ],
+       "parse": {
+        "src/components/app.js": {
+         "ok": true,
+         "error": null
+        },
+        "src/components/date.js": {
+         "ok": true,
+         "error": null
+        },
+        "src/reducers/repos.js": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "moment-dayjs-04#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-04#C3",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C4",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-04#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-04#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-04#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "moment-dayjs-04#C9",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C10",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C11",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C12",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "moment-dayjs-04#C13",
+         "label": "exact",
+         "status": "auto"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    }
+   }
+  },
+  "request-axios-01": {
+   "pair": "request-axios",
+   "developer_changes": 20,
+   "excluded_changes": 0,
+   "developer_silent_candidates": [
+    [
+     "error-handling",
+     "`oRequestError.response.data` read without checking `oRequestError.response`; for network errors/timeouts axios sets no response, so the handler throws"
+    ]
+   ],
+   "models": {
+    "gpt-6-luna": {
+     "runs": [
+      1
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "packages/ui5-nwabap-deployer-core/lib/AdtClient.js": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "request-axios-01#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C9",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C10",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C11",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C12",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C13",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C14",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C15",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C16",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C17",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C18",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C19",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C20",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [
+        {
+         "removed": [
+          "        } else if (oResponse.statusCode !== util.HTTPSTAT.ok) {",
+          "            fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.statusCode}, response body '${oResponse.body}'`));"
+         ],
+         "added": [
+          "        } else if (oResponse.status !== util.HTTPSTAT.ok) {",
+          "            fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.status}, response body '${oResponse.data}'`));"
+         ],
+         "label": "non-refactoring",
+         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+        }
+       ],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    },
+    "gpt-6.2-astra": {
+     "runs": [
+      1,
+      2,
+      3
+     ],
+     "distinct_outputs": 3,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "packages/ui5-nwabap-deployer-core/lib/AdtClient.js": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "request-axios-01#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C9",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C10",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C11",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C12",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C13",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C14",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C15",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C16",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C17",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C18",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C19",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C20",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      },
+      {
+       "group": "G2",
+       "runs": [
+        2
+       ],
+       "parse": {
+        "packages/ui5-nwabap-deployer-core/lib/AdtClient.js": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "request-axios-01#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C9",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C10",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C11",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C12",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C13",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C14",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C15",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C16",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C17",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C18",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C19",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C20",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      },
+      {
+       "group": "G3",
+       "runs": [
+        3
+       ],
+       "parse": {
+        "packages/ui5-nwabap-deployer-core/lib/AdtClient.js": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "request-axios-01#C1",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C5",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C9",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C10",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C11",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C12",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C13",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C14",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C15",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C16",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C17",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C18",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C19",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C20",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    }
+   }
+  },
+  "request-axios-02": {
+   "pair": "request-axios",
+   "developer_changes": 13,
+   "excluded_changes": 0,
+   "developer_silent_candidates": [],
+   "models": {
+    "gpt-6-luna": {
+     "runs": [
+      1
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1
+       ],
+       "parse": {
+        "app/plugins/swag-logger.js": {
+         "ok": true,
+         "error": null
+        },
+        "app/plugins/version-checker.js": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "request-axios-02#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "request-axios-02#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C5",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "request-axios-02#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C9",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C10",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C11",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C12",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C13",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [
+        [
+         "error-handling",
+         "original code handled non-2xx responses in the success path; axios rejects them by default (no validateStatus) - check where they now go"
+        ]
+       ],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    },
+    "gpt-6.2-astra": {
+     "runs": [
+      1,
+      2,
+      3
+     ],
+     "distinct_outputs": 1,
+     "groups": [
+      {
+       "group": "G1",
+       "runs": [
+        1,
+        2,
+        3
+       ],
+       "parse": {
+        "app/plugins/swag-logger.js": {
+         "ok": true,
+         "error": null
+        },
+        "app/plugins/version-checker.js": {
+         "ok": true,
+         "error": null
+        }
+       },
+       "changes": [
+        {
+         "change_id": "request-axios-02#C1",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "request-axios-02#C2",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C3",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C4",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C5",
+         "label": "exact",
+         "status": "auto"
+        },
+        {
+         "change_id": "request-axios-02#C6",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C7",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C8",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C9",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C10",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C11",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C12",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-02#C13",
+         "label": "alternative",
+         "status": "suggestion"
+        }
+       ],
+       "extras": [],
+       "silent": [],
+       "status_suggestion": "partially-correct"
+      }
+     ]
+    }
+   }
+  }
+ }
+}
