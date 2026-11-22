@@ -80,3 +80,32 @@ failures"), since the MMKV ground truth already contains version drift.
 - **request → axios:** non-2xx handling; `json: true`/`body` → `data`; `qs` → `params`;
   `auth.user/pass` → `auth.username/password`; `strictSSL` → `httpsAgent`; proxy string → object;
   `response.statusCode` → `response.status`; callback → promise and where errors surface.
+
+## 4. How to do the manual review
+
+Files (regenerate with `npm run score` after any data change; this **overwrites** them, so do it
+before you start labelling):
+
+| File | What it is |
+|---|---|
+| `results/manual_review.csv` | one row per item; fill the `final_*` columns |
+| `results/review/<id>__<model>__G<k>.md` | readable 3-way view (before / developer / LLM) for one distinct output; `G1`, `G2`… group identical runs |
+| `results/dev_changes.csv` | developer changes with suggested taxonomy tags; fill `final_element`, `final_cardinality`, `final_properties`, `fits_taxonomy` |
+
+Row types in `manual_review.csv` (`item_type`):
+
+- `dev-change`: does this LLM output contain an equivalent of developer change `change_id`?
+  `label_status=auto` rows were matched verbatim (`exact`), so spot-check a few. For `suggestion` rows set
+  `final_label` to one of `exact`, `alternative`, `refactored`, `wrong-api`, `not-attempted`,
+  `removed-incorrectly` (or `excluded` for non-migration developer edits).
+- `extra-change`: an LLM edit the developer didn't make. `final_label` = `refactoring-only` or
+  `non-refactoring`.
+- `silent-failure`: a heuristic candidate. Set `final_silent_failure` = `yes`/`no`, and
+  `final_silent_type` if the type should differ. Add rows yourself for silent failures the heuristics missed
+  (copy an existing row, change `item_id`, `suggested_label` = type).
+- `silent-failure (developer)`: same, for the developer's own version.
+- `migration`: `final_label` = `correct` / `correct-with-extra-changes` / `partially-correct` /
+  `incorrect` / `syntax-error` / `response-failure`, decided after the rows above.
+
+Then run `npm run summarize`. Final labels override suggestions, and the PRELIMINARY banner disappears
+once every suggestion row has a final label.

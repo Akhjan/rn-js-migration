@@ -1,0 +1,42 @@
+Replaced AsyncStorage with a shared `react-native-mmkv` v4 instance. The exported methods remain async to preserve their Promise-based API, but the MMKV calls are synchronous. Missing tokens still return `null`, user data is still stored as JSON, and `clear()` removes only the three listed keys.
+
+```typescript
+import { createMMKV } from 'react-native-mmkv';
+
+const mmkv = createMMKV();
+
+const KEYS = {
+  TOKEN: '@rc_token',
+  USER: '@rc_user',
+  REMEMBER_ME: '@rc_remember',
+} as const;
+
+export const storage = {
+  async getToken(): Promise<string | null> {
+    return mmkv.getString(KEYS.TOKEN) ?? null;
+  },
+
+  async setToken(token: string): Promise<void> {
+    mmkv.set(KEYS.TOKEN, token);
+  },
+
+  async removeToken(): Promise<void> {
+    mmkv.remove(KEYS.TOKEN);
+  },
+
+  async getUser(): Promise<any | null> {
+    const data = mmkv.getString(KEYS.USER);
+    return data ? JSON.parse(data) : null;
+  },
+
+  async setUser(user: any): Promise<void> {
+    mmkv.set(KEYS.USER, JSON.stringify(user));
+  },
+
+  async clear(): Promise<void> {
+    mmkv.remove(KEYS.TOKEN);
+    mmkv.remove(KEYS.USER);
+    mmkv.remove(KEYS.REMEMBER_ME);
+  },
+};
+```

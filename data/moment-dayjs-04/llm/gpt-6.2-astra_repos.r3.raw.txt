@@ -1,0 +1,42 @@
+Replaced the `moment` import with `dayjs` and changed `moment()` to `dayjs()` so `cacheDate` still initializes to the current date and time. No other code changed.
+
+```javascript
+import { requestRepos, setRepos, receiveRepos, tryAgain, setToDate, throwError } from '../actions/repos';
+import dayjs from 'dayjs';
+import { handleActions } from 'redux-actions';
+
+const init = {
+  fetching: false,
+  error: null,
+  repos: [],
+  cacheDate: dayjs(),
+};
+
+export default handleActions(
+  {
+    [throwError]: (state, action) => {
+      return { ...state, error: action.payload };
+    },
+    [tryAgain]: (state) => {
+      return { ...state, fetching: false, error: null };
+    },
+    [setRepos]: (state, action) => {
+      return { ...state, repos: action.payload };
+    },
+    [setToDate]: (state, action) => {
+      return { ...state, cacheDate: action.payload };
+    },
+    [requestRepos]: (state) => {
+      return { ...state, fetching: true };
+    },
+    [receiveRepos]: (state, action) => {
+      return {
+        ...state,
+        repos: [...state.repos, action.payload],
+        fetching: false,
+      };
+    },
+  },
+  init
+);
+```
