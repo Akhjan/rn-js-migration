@@ -237,3 +237,27 @@ Checked each repo at the migration commit (package.json deps, test framework, te
   developer's hand-written format in English. Both models import and extend localizedFormat → `alternative`
   (locale-aware like moment; the developer's choice avoids the plugin, matching the commit's bundle-size goal).
   Removed noisy "defined by the LLM" notes for import/require lines.
+
+## 2026-11-23: Test-based check for moment-dayjs-02 (Gladys) — `scripts/run_gladys_tests.sh`
+PI questions: why did the developer import and extend four plugins when the LLM didn't, and why `this.dayjs` vs
+`dayjs`? Does it matter at runtime?
+- Plugins: the developer's four extends each serve a call they kept: duration (`this.dayjs.duration`),
+  advancedFormat (`format('x')`), isBetween, objectSupport (`.set({hour: 0, …})`). Astra registered only duration and
+  isBetween (in formaters.js) and rewrote the other two calls so no plugin is needed: `format('x')` → `.valueOf()`,
+  `.set({hour:0,…})` → `.startOf('day')`. Luna kept `this.dayjs.duration`, `.isBetween`, `format('x')` and
+  registered **no plugin anywhere**.
+- `this.dayjs`: Gladys injects dayjs into the handler (`new CalDAVHandler(…, dayjs, …)` → `this.dayjs`). Astra
+  requires dayjs itself in formaters.js and ignores the injected one; Luna keeps the injection.
+- Ran the project's formatter tests (migration commit; dayjs 1.10.4, chai 4.2.0, sinon 7.2.4, mocha 8.3.2), with
+  the developer's unrelated `Object.keys(event.recurrences)` fix applied to LLM outputs (otherwise 2 tests fail for
+  every model for a non-migration reason) and a utc shim for the test's own UTC helper:
+  - developer: 6/6 everywhere.
+  - Astra (r1–r3 identical): 6/6 in production wiring and in the suite at TZ=UTC; **1/6 in the suite at
+    TZ=America/New_York**, because the tests inject a UTC dayjs through `this.dayjs` and Astra bypasses it. Under
+    production wiring its recorded output is **byte-identical to the developer's** in UTC, New York and Tokyo:
+    no runtime difference; it breaks the tests' injection seam (tests become timezone-dependent).
+  - Luna: **6/6 in the project's test suite** (the test file registers duration/advancedFormat/isBetween globally,
+    masking the missing registrations), but **1/6 under production wiring**: `this.dayjs.duration is not a function`,
+    `isBetween is not a function`, `RangeError: Invalid time value` (from `format('x')` → "x" → NaN).
+- Finding: the existing tests would pass Luna's broken migration. A silent failure that type-checks *and* passes
+  the project's tests, caught only by running with production wiring.

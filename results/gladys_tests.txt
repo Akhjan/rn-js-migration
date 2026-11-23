@@ -1,0 +1,25 @@
+Gladys CalDAV formatter tests (commit 8de2652c04b5c8d9c8ba34af741623f9ce5d17dd), run 2026-11-23T12:39Z
+developer | suite | TZ=UTC |  6 passing (6ms) 
+developer | suite | TZ=America/New_York |  6 passing (5ms) 
+developer | production (index.js registers 4 plugins) | TZ=UTC |  6 passing (6ms) 
+gpt-6.2-astra.r1 | suite | TZ=UTC |  6 passing (5ms) 
+gpt-6.2-astra.r1 | suite | TZ=America/New_York |  1 passing (7ms)  5 failing 
+gpt-6.2-astra.r1 | production (index.js registers 0 plugins) | TZ=UTC |  6 passing (5ms) 
+gpt-6.2-astra.r2 | suite | TZ=UTC |  6 passing (5ms) 
+gpt-6.2-astra.r2 | suite | TZ=America/New_York |  1 passing (6ms)  5 failing 
+gpt-6.2-astra.r2 | production (index.js registers 0 plugins) | TZ=UTC |  6 passing (5ms) 
+gpt-6.2-astra.r3 | suite | TZ=UTC |  6 passing (5ms) 
+gpt-6.2-astra.r3 | suite | TZ=America/New_York |  1 passing (7ms)  5 failing 
+gpt-6.2-astra.r3 | production (index.js registers 0 plugins) | TZ=UTC |  6 passing (4ms) 
+gpt-6-luna.r1 | suite | TZ=UTC |  6 passing (5ms) 
+gpt-6-luna.r1 | suite | TZ=America/New_York |  6 passing (5ms) 
+gpt-6-luna.r1 | production (index.js registers 0 plugins) | TZ=UTC |  1 passing (6ms)  5 failing 
+   2     RangeError: Invalid time value
+   2     TypeError: this.dayjs(...).isBetween is not a function
+   1     TypeError: this.dayjs.duration is not a function
+gpt-6.2-astra.r1 | compare (production wiring) | TZ=UTC | identical to developer
+gpt-6.2-astra.r1 | compare (production wiring) | TZ=America/New_York | identical to developer
+gpt-6.2-astra.r1 | compare (production wiring) | TZ=Asia/Tokyo | identical to developer
+gpt-6-luna.r1 | compare (production wiring) | TZ=UTC | differs from developer (or throws)
+gpt-6-luna.r1 | compare (production wiring) | TZ=America/New_York | differs from developer (or throws)
+gpt-6-luna.r1 | compare (production wiring) | TZ=Asia/Tokyo | differs from developer (or throws)

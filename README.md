@@ -96,7 +96,8 @@ cp .env.example .env            # add OPENAI_API_KEY (and ANTHROPIC_API_KEY if a
 - Small n (10 migrations, 2 for request→axios), single annotator. Only pair 1 is React Native;
   pairs 2–3 are web/Node JS/TS.
 - Test-based evaluation is mostly impossible: only moment-dayjs-02 (Gladys) has tests that exercise
-  the migrated code (0/4 React Native migrations do). Scoring relies on manual review plus
+  the migrated code (0/4 React Native migrations do). For Gladys, `scripts/run_gladys_tests.sh` runs them
+  (results in `results/gladys_tests.txt`); its tests pass a migration that fails with production wiring. Scoring relies on manual review plus
   parse/type checks.
 - **Memorization:** commits dated before a model's training cutoff may be in its training data. Per
   model, results will be split into pre- and post-cutoff commits.
