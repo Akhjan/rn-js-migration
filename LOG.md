@@ -188,3 +188,24 @@ Checked each repo at the migration commit (package.json deps, test framework, te
 - score.py: item_ids are now unique (6 ids were duplicated, e.g. two version-drift candidates on one output,
   now suffixed `|1`, `|2`), and re-running scoring keeps existing final labels (tested by round trip).
 - Storage check: wrote, listed and deleted one probe document in the page's `labels` collection.
+
+## 2026-11-23: Version-corrected reference, matching diffs, label reset
+- PI question: why does the LLM use `.remove()` where the developer used `.delete()`; is the 1:1 comparison
+  broken? Checked: the lockfile at every MMKV commit resolves **v4** (4.1.2, 4.3.1, 4.3.1, 4.3.2; reserve 4.3.2).
+  Published types: 3.3.3 has `class MMKV` + `delete(key)`; 4.1.2 exports `MMKV` as a type only, `createMMKV()`
+  and `remove(key)`. The developers wrote v3 code against v4; RapidCapsule's same-day history shows
+  migration → add nitro-modules → downgrade to v2.12.2 → "Use MMKV v4" (new MMKV→createMMKV, delete→remove);
+  muzix's fix 753ecf9 comments "v4 renamed delete(key) to remove(key)". So the LLM was not using another
+  version; the developer was. The prompt (as in the paper) gives no version, so each model guesses.
+- Consequence: scoring against the committed code auto-labelled Luna's `.delete()` as `exact` and could only
+  label Astra's `.remove()` `alternative`. Fix: version-corrected reference files (scripts/make_corrected_refs.py,
+  data/<id>/after_ref.ts + reference.json) for MMKV -01/-03/-04/-05; 23 review rows are `version_corrected`.
+  Summary adds "% correct excluding version-corrected changes" and a v4-vs-v3 count per model.
+- Review UI: LLM side now shown as the same `-`/`+` diff over the same before-lines as the developer side
+  (PI feedback: "aligned region" was hard to compare). Notes where developer-added lines appear elsewhere.
+- Suggestions: `excluded` only for pure renames (identifier/string-literal changes that name neither library),
+  e.g. moment-03 `m`→`d`, MMKV-01 key renames. A first broader rule ("names neither library") wrongly suggested
+  `excluded` for Gladys C13 (`startDate = startDate.set(...)`, an immutability fix) and was replaced.
+  `not-attempted` when the LLM left the lines unchanged.
+- Labels reset at the PI's request: 2 saved labels deleted from the page database (copy kept outside the repo);
+  page backup key bumped to v2 so older browser backups are ignored.

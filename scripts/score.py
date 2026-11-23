@@ -9,7 +9,10 @@ Reads data/*/ (before/after/meta) and results/runs.jsonl, writes:
   results/auto_scores.json     everything above in machine-readable form
 
 Method (see SCORING.md):
-  * A developer change = one difflib hunk of normalised lines (before -> after).
+  * A developer change = one difflib hunk of normalised lines (before -> reference). The reference is the
+    developer's after-file, or a version-corrected copy where data/<id>/reference.json exists (MMKV v3
+    calls against an installed v4; see scripts/make_corrected_refs.py).
+  * Developer and LLM changes are shown in the same form: a -/+ diff of the same before-lines.
   * Auto label `exact` only when every non-trivial added line of the hunk appears in the LLM file and
     no removed (non-re-added) line survives in the aligned LLM region. Everything else is a suggestion.
   * Identical outputs across repeated runs are grouped (G1, G2, ...) and reviewed once.
@@ -25,6 +28,8 @@ SRC_USE = {
     "moment-dayjs": re.compile(r"""require\(['"]moment['"]\)|from ['"]moment['"]|\bmoment\(|\bmoment\."""),
     "request-axios": re.compile(r"""require\(['"]request['"]\)|\brequest\("""),
 }
+TGT_USE = {"asyncstorage-mmkv": r"mmkv|MMKV|getString|\.remove\(|\.delete\(|clearAll", "moment-dayjs": r"dayjs|\.extend\(",
+           "request-axios": r"axios|validateStatus|\.then\(|\.catch\("}
 # Developer edits that are not part of the library migration (excluded from scoring).
 NON_MIGRATION = {"moment-dayjs-02": ["Object.keys(event.recurrences)"]}
 DAYJS_FEATURES = [  # (regex on code, plugin, description)
@@ -71,11 +76,34 @@ def parse_check(paths):
 
 
 # ---------------------------------------------------------------- developer changes
+def reference_files(mdir):
+    """{before_file: reference after-file} for migrations with a version-corrected reference."""
+    p = os.path.join(mdir, "reference.json")
+    return json.load(open(p))["files"] if os.path.exists(p) else {}
+
+
+def mini_diff(a, b):
+    """Line diff of two short windows: ' ' unchanged, '-' only in a, '+' only in b."""
+    out = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [norm(x) for x in a], [norm(x) for x in b], autojunk=False).get_opcodes():
+        if tag == "equal":
+            out += ["  " + x for x in a[i1:i2]]
+        else:
+            out += ["- " + x for x in a[i1:i2]] + ["+ " + x for x in b[j1:j2]]
+    return "\n".join(out)
+
+
 def dev_hunks(meta, mdir):
+    """Developer changes = diff hunks of before -> reference (the version-corrected reference where one exists,
+    else the developer's after-file). For hunks the correction touches, `committed` holds what the developer
+    actually wrote for the same lines."""
     hunks = []
+    refs = reference_files(mdir)
     for f in meta["files"]:
         b = read(os.path.join(mdir, f["before_file"])).splitlines()
-        a = read(os.path.join(mdir, f["after_file"])).splitlines()
+        a = read(os.path.join(mdir, refs.get(f["before_file"], f["after_file"]))).splitlines()
+        orig = read(os.path.join(mdir, f["after_file"])).splitlines()
+        orig_ops = align(b, orig)
         nb, na = [norm(x) for x in b], [norm(x) for x in a]
         sm = difflib.SequenceMatcher(None, nb, na, autojunk=False)
         for tag, i1, i2, j1, j2 in sm.get_opcodes():
@@ -87,8 +115,15 @@ def dev_hunks(meta, mdir):
                 continue
             excluded = any(all(p in x for x in add) and add for p in NON_MIGRATION.get(meta["id"], [])) \
                 if add else False
-            hunks.append({"file": f["path"], "before_file": f["before_file"], "i1": i1, "i2": i2,
-                          "removed": rem, "added": add, "excluded": excluded})
+            committed = []
+            if f["before_file"] in refs:
+                oj1, oj2 = mapped_region(orig_ops, i1, i2)
+                c = [x for x in orig[oj1:oj2] if norm(x)]
+                if [norm(x) for x in c] != [norm(x) for x in add]:
+                    committed = c
+            hunks.append({"file": f["path"], "before_file": f["before_file"], "i1": i1, "i2": i2, "j1": j1, "j2": j2,
+                          "removed": rem, "added": add, "excluded": excluded, "committed": committed,
+                          "dev_diff": mini_diff(b[max(0, i1 - 1):i2 + 1], a[max(0, j1 - 1):j2 + 1])})
     for k, h in enumerate(hunks, 1):
         h["change_id"] = f"{meta['id']}#C{k}"
         h.update(taxonomy(h, meta["pair"]))
@@ -151,6 +186,21 @@ def mapped_region(ops, i1, i2):
     return min(j for j, _ in js), max(j for _, j in js)
 
 
+TOKEN = re.compile(r"'[^']*'|\"[^\"]*\"|`[^`]*`|\w+|[^\s\w]")
+KEYWORDS = {"const", "let", "var", "return", "await", "async", "function", "new", "if", "else", "for", "import",
+            "from", "export", "require", "this", "null", "undefined", "true", "false"}
+
+
+def pure_rename(removed, added):
+    """True when removed and added lines differ only in identifiers or string literals (same structure)."""
+    a = TOKEN.findall(" ".join(removed)); b = TOKEN.findall(" ".join(added))
+    if not a or len(a) != len(b):
+        return False
+    diffs = [(x, y) for x, y in zip(a, b) if x != y]
+    ok = lambda t: (t[0] in "'\"`") or (re.fullmatch(r"[A-Za-z_$][\w$]*", t) and t not in KEYWORDS)
+    return bool(diffs) and all(ok(x) and ok(y) for x, y in diffs)
+
+
 def match_hunk(h, before_lines, llm_lines, ops, pair):
     llm_norm = collections.Counter(norm(x) for x in llm_lines)
     j1, j2 = mapped_region(ops, h["i1"], h["i2"])
@@ -167,7 +217,17 @@ def match_hunk(h, before_lines, llm_lines, ops, pair):
         return "not-attempted", "suggestion", "source-library line(s) still present in aligned LLM region", snippet
     if removed and j1 == j2:
         return "removed-incorrectly", "suggestion", "aligned LLM region is empty (code deleted?)", snippet
-    return "alternative", "suggestion", "developer lines not found verbatim; check whether LLM code is equivalent", snippet
+    lib_lines = SRC_USE[pair].pattern + "|" + TGT_USE[pair]
+    touches_lib = re.search(lib_lines, "\n".join(h["removed"] + h["added"]))
+    if not touches_lib and pure_rename(h["removed"], h["added"]):
+        return "excluded", "suggestion", "developer only renamed an identifier or changed a string literal, unrelated to either library; probably not part of the migration", snippet
+    unchanged = [norm(x) for x in before_lines[max(0, h["i1"] - 1):h["i2"] + 1]] == region
+    if unchanged:
+        why = "LLM left these lines exactly as in the original file"
+        if not touches_lib:
+            why += "; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)"
+        return "not-attempted", "suggestion", why, snippet
+    return "alternative", "suggestion", "LLM changed these lines differently from the reference; check whether it is equivalent", snippet
 
 
 def extra_changes(before_lines, llm_lines, ops, hunks, fname):
@@ -297,7 +357,8 @@ def main():
         for h in hunks:
             dev_rows.append({"change_id": h["change_id"], "migration": mid, "file": h["file"],
                              "removed": "\n".join(h["removed"]), "added": "\n".join(h["added"]),
-                             "excluded_non_migration": h["excluded"], "tax_element": h["tax_element"],
+                             "excluded_non_migration": h["excluded"], "version_corrected": bool(h["committed"]),
+                             "developer_committed": "\n".join(h["committed"]), "tax_element": h["tax_element"],
                              "tax_cardinality": h["tax_cardinality"], "tax_properties": h["tax_properties"],
                              "label_status": "suggestion", "final_element": "", "final_cardinality": "",
                              "final_properties": "", "fits_taxonomy": "", "notes": ""})
@@ -363,6 +424,13 @@ def main():
                     md.append(f"\n## File `{f['path']}`  (parses: {grp['parse'][f['path']]['ok']})\n")
                     for h in [h for h in hunks if h["before_file"] == f["before_file"]]:
                         lab, status, why, snip = match_hunk(h, bl, ll, ops, pair)
+                        lj1, lj2 = mapped_region(ops, h["i1"], h["i2"])
+                        llm_diff = mini_diff(bl[max(0, h["i1"] - 1):h["i2"] + 1], ll[max(0, lj1 - 1):lj2 + 1])
+                        window = {norm(x) for x in ll[max(0, lj1 - 1):lj2 + 1]}
+                        elsewhere = sorted({n + 1 for n, x in enumerate(ll) for a in h["added"]
+                                            if not trivial(norm(a)) and norm(a) not in window and norm(x) == norm(a)})
+                        if elsewhere:
+                            llm_diff += "\n\u2026 developer-added line(s) also appear elsewhere in the LLM file, line " + ", ".join(map(str, elsewhere[:6]))
                         if h["excluded"]:
                             lab, status, why = "excluded", "auto", "non-migration developer change (meta.json ground_truth_notes)"
                         grp["changes"].append({"change_id": h["change_id"], "label": lab, "status": status})
@@ -370,19 +438,22 @@ def main():
                         n_corr_auto += status == "auto" and lab == "exact"
                         review.append({**base, "item_id": f"{mid}|{model}|{gid}|{h['change_id']}", "file": f["path"],
                                        "item_type": "dev-change", "change_id": h["change_id"],
-                                       "developer_code": "- " + "\n- ".join(h["removed"]) + "\n+ " + "\n+ ".join(h["added"]),
-                                       "llm_code": snip, "suggested_label": lab, "suggested_reason": why,
+                                       "developer_code": h["dev_diff"], "llm_code": llm_diff,
+                                       "developer_committed": "\n".join(h["committed"]),
+                                       "version_corrected": "yes" if h["committed"] else "",
+                                       "suggested_label": lab, "suggested_reason": why,
                                        "label_status": status})
                         md += [f"\n### {h['change_id']}: {lab} ({status}): {why}\n",
                                "**Before**\n```\n" + "\n".join(h["removed"]) + "\n```\n",
-                               "**Developer**\n```\n" + "\n".join(h["added"]) + "\n```\n",
-                               "**LLM (aligned region)**\n```\n" + snip + "\n```\n"]
+                               "**Developer / reference** (- before, + after)\n```diff\n" + h["dev_diff"] + "\n```\n",
+                               ("**Developer actually committed** (wrong for the installed version)\n```\n" + "\n".join(h["committed"]) + "\n```\n") if h["committed"] else "",
+                               "**LLM** (- before, + LLM)\n```diff\n" + llm_diff + "\n```\n"]
                     for x, ex in enumerate(extra_changes(bl, ll, ops, hunks, f["before_file"]), 1):
                         grp["extras"].append(ex)
                         review.append({**base, "item_id": f"{mid}|{model}|{gid}|{f['before_file']}|E{x}", "file": f["path"],
                                        "item_type": "extra-change", "change_id": "",
-                                       "developer_code": "(unchanged)\n" + "\n".join(ex["removed"]),
-                                       "llm_code": "\n".join(ex["added"]), "suggested_label": ex["label"],
+                                       "developer_code": "  (developer left these lines unchanged)\n" + "\n".join("  " + x for x in ex["removed"]),
+                                       "llm_code": mini_diff(ex["removed"], ex["added"]), "suggested_label": ex["label"],
                                        "suggested_reason": ex["reason"], "label_status": "suggestion"})
                         md += [f"\n### Extra LLM change E{x}: {ex['label']}: {ex['reason']}\n",
                                "```diff\n" + "\n".join("- " + r for r in ex["removed"]) + "\n" + "\n".join("+ " + a for a in ex["added"]) + "\n```\n"]
@@ -414,8 +485,8 @@ def main():
                 auto["migrations"][mid]["models"][model]["groups"].append(grp)
 
     cols = ["item_id", "migration", "model", "runs", "output_group", "file", "item_type", "change_id",
-            "developer_code", "llm_code", "suggested_label", "suggested_reason", "label_status",
-            "final_label", "final_silent_failure", "final_silent_type", "reviewer_notes"]
+            "developer_code", "llm_code", "developer_committed", "version_corrected", "suggested_label",
+            "suggested_reason", "label_status", "final_label", "final_silent_failure", "final_silent_type", "reviewer_notes"]
     # unique item ids: number repeated ids (e.g. two version-drift candidates on one output)
     seen_ids = collections.Counter()
     for r in review:

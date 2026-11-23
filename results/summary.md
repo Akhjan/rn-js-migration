@@ -1,6 +1,6 @@
 # Results: silent failures in LLM library migrations (JS/TS, React Native)
 
-> **PRELIMINARY: 253 of 253 items still carry automatic suggestions, not human labels.** Numbers below will change after manual review of `results/manual_review.csv`. Only `exact` matches (identical normalised code) are automatic; every other label is a suggestion.
+> **PRELIMINARY: 248 of 248 items still carry automatic suggestions, not human labels.** Numbers below will change after manual review of `results/manual_review.csv`. Only `exact` matches (identical normalised code) are automatic; every other label is a suggestion.
 
 Models: `gpt-6.2-astra` (frontier, effort medium, temperature not supported), `gpt-6-luna` (small, effort none, temperature 0)
   
@@ -10,10 +10,19 @@ Run dates: 2026-11-22 to 2026-11-22. Migrations: 10 (10 main). Counting unit: on
 
 Confirmed = automatic `exact` match or a human `final_label`. Rows that still carry only a suggestion are counted as *pending*, never as correct.
 
-| model | correct (confirmed) | incorrect (confirmed) | pending review | migrations fully correct (confirmed)* |
-|---|---|---|---|---|
-| `gpt-6.2-astra` | 29% (87/303) | 0% (0/303) | 71% (216/303) | 0% (0/30) |
-| `gpt-6-luna` | 34% (34/101) | 0% (0/101) | 66% (67/101) | 0% (0/10) |
+For MMKV -01/-03/-04 the reference is version-corrected (the developer's v3 calls replaced by the v4 API installed at the commit; see SCORING.md). The last column leaves those changes out, which keeps the number comparable to a developer-only protocol.
+
+| model | correct (confirmed) | incorrect (confirmed) | pending review | migrations fully correct (confirmed)* | correct, excluding version-corrected changes |
+|---|---|---|---|---|---|
+| `gpt-6.2-astra` | 34% (96/285) | 0% (0/285) | 66% (189/285) | 0% (0/30) | 33% (87/261) |
+| `gpt-6-luna` | 37% (35/95) | 0% (0/95) | 63% (60/95) | 0% (0/10) | 39% (34/87) |
+
+**Version-corrected changes** (where the developer's committed code would not run on the installed library):
+
+| model | confirmed correct vs the corrected (v4) reference | LLM wrote a v3-only call | other / pending |
+|---|---|---|---|
+| `gpt-6.2-astra` | 9 | 0 | 15 |
+| `gpt-6-luna` | 1 | 5 | 2 |
 
 \* `correct` or `correct-with-extra-changes`. Paper reference (GPT-4o, Python, 2024 models): ~94% of code changes and ~57% of migrations correct.
 
@@ -26,7 +35,7 @@ _16 silent-failure rows are heuristic **candidates** not yet confirmed by the re
 | model | runs with ≥1 silent failure | silent failures (migration × type) | by type |
 |---|---|---|---|
 | `gpt-6.2-astra` | 0% (0/30) | 0 |  |
-| `gpt-6-luna` | 50% (5/10) | 5 | version-drift: 3, missing-plugin/config: 1, error-handling: 1 |
+| `gpt-6-luna` | 50% (5/10) | 5 | version-drift: 3, error-handling: 1, missing-plugin/config: 1 |
 
 **By pair** (migration × type, counted once per model):
 
@@ -253,9 +262,9 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | pair | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|
-| asyncstorage-mmkv | 26% (18/69), 51 pending | 9% (2/23), 21 pending |
-| moment-dayjs | 47% (63/135), 72 pending | 67% (30/45), 15 pending |
-| request-axios | 6% (6/99), 93 pending | 6% (2/33), 31 pending |
+| asyncstorage-mmkv | 41% (27/66), 39 pending | 14% (3/22), 19 pending |
+| moment-dayjs | 51% (63/123), 60 pending | 73% (30/41), 11 pending |
+| request-axios | 6% (6/96), 90 pending | 6% (2/32), 30 pending |
 
 ## Code changes correct by PyMigTax-style category (suggested tags; confirmed-correct only)
 
@@ -264,19 +273,19 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | program element | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
-| function call | 62 | 29% (54/186) | 35% (22/62) |
-| attribute/other | 17 | 6% (3/51) | 6% (1/17) |
-| import | 11 | 64% (21/33) | 64% (7/11) |
-| constructor call | 5 | 0% (0/15) | 20% (1/5) |
+| function call | 65 | 33% (60/183) | 36% (22/61) |
+| attribute/other | 17 | 7% (3/45) | 7% (1/15) |
+| import | 11 | 73% (24/33) | 73% (8/11) |
 | config/plugin registration | 4 | 75% (9/12) | 75% (3/4) |
 | JSX expression | 2 | 0% (0/6) | 0% (0/2) |
+| constructor call | 2 | 0% (0/6) | 50% (1/2) |
 
 **cardinality**
 
 | cardinality | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
-| 1:1 | 46 | 48% (66/138) | 54% (25/46) |
-| n:m | 28 | 4% (3/84) | 11% (3/28) |
+| 1:1 | 46 | 59% (72/123) | 63% (26/41) |
+| n:m | 28 | 7% (6/81) | 11% (3/27) |
 | 1:n | 10 | 20% (6/30) | 20% (2/10) |
 | 1:0 | 10 | 20% (6/30) | 20% (2/10) |
 | 0:1 | 6 | 33% (6/18) | 33% (2/6) |
@@ -291,8 +300,8 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | model | cutoff | confirmed-correct code changes, commits before cutoff | after cutoff |
 |---|---|---|---|
-| `gpt-6.2-astra` | 2026-05-18 | 27% (54/198) | 31% (33/105) |
-| `gpt-6-luna` | 2026-05-18 | 35% (23/66) | 31% (11/35) |
+| `gpt-6.2-astra` | 2026-05-18 | 32% (63/195) | 37% (33/90) |
+| `gpt-6-luna` | 2026-05-18 | 37% (24/65) | 37% (11/30) |
 
 ## API usage and cost
 

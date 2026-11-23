@@ -64,7 +64,10 @@ def main():
     w("## (a) Code changes correct\n")
     w("Confirmed = automatic `exact` match or a human `final_label`. Rows that still carry only a suggestion "
       "are counted as *pending*, never as correct.\n")
-    w("| model | correct (confirmed) | incorrect (confirmed) | pending review | migrations fully correct (confirmed)* |\n|---|---|---|---|---|")
+    w("For MMKV -01/-03/-04 the reference is version-corrected (the developer's v3 calls replaced by the v4 API "
+      "installed at the commit; see SCORING.md). The last column leaves those changes out, which keeps the number "
+      "comparable to a developer-only protocol.\n")
+    w("| model | correct (confirmed) | incorrect (confirmed) | pending review | migrations fully correct (confirmed)* | correct, excluding version-corrected changes |\n|---|---|---|---|---|---|")
     mig_status = collections.defaultdict(collections.Counter)
     for m in models:
         cc = [r for r in R if r["model"] == m and r["item_type"] == "dev-change" and label(r)[0] != "excluded"]
@@ -77,7 +80,20 @@ def main():
         for r in mr:
             mig_status[m][label(r)[0] if label(r)[1] else "pending"] += nruns(r)
         full = sum(n for st, n in mig_status[m].items() if st in ("correct", "correct-with-extra-changes"))
-        w(f"| `{m}` | {pct(ok, tot)} | {pct(bad, tot)} | {pct(pend, tot)} | {pct(full, sum(mig_status[m].values()))} |")
+        nv = [r for r in cc if r.get("version_corrected") != "yes"]
+        okv = sum(nruns(r) for r in nv if label(r)[1] and label(r)[0] in CORRECT)
+        w(f"| `{m}` | {pct(ok, tot)} | {pct(bad, tot)} | {pct(pend, tot)} | {pct(full, sum(mig_status[m].values()))} | {pct(okv, sum(nruns(r) for r in nv))} |")
+    w("")
+    w("**Version-corrected changes** (where the developer's committed code would not run on the installed library):\n")
+    w("| model | confirmed correct vs the corrected (v4) reference | LLM wrote a v3-only call | other / pending |\n|---|---|---|---|")
+    for m in models:
+        vc = [r for r in R if r["model"] == m and r["item_type"] == "dev-change" and r.get("version_corrected") == "yes"]
+        v4 = sum(nruns(r) for r in vc if label(r)[1] and label(r)[0] in CORRECT)
+        # an LLM-added line with a v3-only construct (new MMKV, MMKV import/require, .delete on an MMKV instance)
+        v3call = re.compile(r"new\s*(\w+\.)?MMKV\(|\b(mmkv|storage|storageInstance|native|_mmkv|instance)\.delete\(|import\s*\{\s*MMKV\s*\}|\{\s*MMKV\s*\}\s*=\s*require")
+        v3 = sum(nruns(r) for r in vc if not (label(r)[1] and label(r)[0] in CORRECT) and
+                 v3call.search("\n".join(l[2:] for l in r["llm_code"].splitlines() if l.startswith("+ "))))
+        w(f"| `{m}` | {v4} | {v3} | {sum(nruns(r) for r in vc) - v4 - v3} |")
     w("\n\\* `correct` or `correct-with-extra-changes`. Paper reference (GPT-4o, Python, 2024 models): ~94% of code "
       "changes and ~57% of migrations correct.\n")
 

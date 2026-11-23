@@ -17,16 +17,20 @@ Pinned: {"@react-native-async-storage/async-storage": {"before": "^2.2.0", "afte
 import AsyncStorage from '@react-native-async-storage/async-storage';
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+  import { createClient } from '@supabase/supabase-js';
+- import AsyncStorage from '@react-native-async-storage/async-storage';
+  import Constants from 'expo-constants';
 ```
 
-```
 
-**LLM (aligned region)**
-```
-import { createClient } from '@supabase/supabase-js';
-import { createMMKV } from 'react-native-mmkv';
-import Constants from 'expo-constants';
+**LLM** (- before, + LLM)
+```diff
+  import { createClient } from '@supabase/supabase-js';
+- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import { createMMKV } from 'react-native-mmkv';
+  import Constants from 'expo-constants';
 ```
 
 
@@ -37,77 +41,90 @@ import Constants from 'expo-constants';
 
 ```
 
-**Developer**
-```
-import { createMMKV } from 'react-native-mmkv';
-```
-
-**LLM (aligned region)**
-```
-import Constants from 'expo-constants';
-import { getDeviceFingerprintHash } from '@/lib/security/deviceFingerprint';
+**Developer / reference** (- before, + after)
+```diff
+  import Constants from 'expo-constants';
++ import { createMMKV } from 'react-native-mmkv';
+  import { getDeviceFingerprintHash } from '@/lib/security/deviceFingerprint';
 ```
 
 
-### asyncstorage-mmkv-02#C3: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+  import Constants from 'expo-constants';
+  import { getDeviceFingerprintHash } from '@/lib/security/deviceFingerprint';
+… developer-added line(s) also appear elsewhere in the LLM file, line 3
+```
+
+
+### asyncstorage-mmkv-02#C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
 
 ```
 
-**Developer**
-```
-const supabaseStorage = createMMKV({ id: 'supabase-auth' });
-const supabaseMmkvStorage = {
-  getItem: async (key: string) => {
-    const value = supabaseStorage.getString(key);
-    return value ?? null;
-  },
-  setItem: async (key: string, value: string) => {
-    if (value == null) {
-      supabaseStorage.remove(key);
-      return;
-    }
-    supabaseStorage.set(key, value);
-  },
-  removeItem: async (key: string) => {
-    supabaseStorage.remove(key);
-  },
-};
-```
-
-**LLM (aligned region)**
-```
-const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
-const storage = createMMKV();
-
+**Developer / reference** (- before, + after)
+```diff
+  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
++ const supabaseStorage = createMMKV({ id: 'supabase-auth' });
+  
++ const supabaseMmkvStorage = {
++   getItem: async (key: string) => {
++     const value = supabaseStorage.getString(key);
++     return value ?? null;
++   },
++   setItem: async (key: string, value: string) => {
++     if (value == null) {
++       supabaseStorage.remove(key);
++       return;
++     }
++     supabaseStorage.set(key, value);
++   },
++   removeItem: async (key: string) => {
++     supabaseStorage.remove(key);
++   },
++ };
++ 
 ```
 
 
-### asyncstorage-mmkv-02#C4: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
++ const storage = createMMKV();
+  
+```
+
+
+### asyncstorage-mmkv-02#C4: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     storage: AsyncStorage,
 ```
 
-**Developer**
-```
-    storage: supabaseMmkvStorage,
+**Developer / reference** (- before, + after)
+```diff
+    auth: {
+-     storage: AsyncStorage,
++     storage: supabaseMmkvStorage,
+      autoRefreshToken: true,
 ```
 
-**LLM (aligned region)**
-```
-  auth: {
-    storage: {
-      getItem: (key) => storage.getString(key) ?? null,
-      setItem: (key, value) => storage.set(key, value),
-      removeItem: (key) => {
-        storage.remove(key);
-      },
-    },
-    autoRefreshToken: true,
+
+**LLM** (- before, + LLM)
+```diff
+    auth: {
+-     storage: AsyncStorage,
++     storage: {
++       getItem: (key) => storage.getString(key) ?? null,
++       setItem: (key, value) => storage.set(key, value),
++       removeItem: (key) => {
++         storage.remove(key);
++       },
++     },
+      autoRefreshToken: true,
 ```
 
 

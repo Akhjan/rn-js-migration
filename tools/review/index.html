@@ -98,6 +98,8 @@ pre.code { margin: 0; padding: 8px; overflow-x: auto; font-size: 12px; line-heig
 pre.code .a { background: var(--add); color: var(--add-ink); display: block }
 pre.code .d { background: var(--del); color: var(--del-ink); display: block }
 pre.code .h { background: var(--hunk); color: var(--muted); display: block }
+pre.code .x { color: var(--muted); font-style: italic; display: block }
+.committed > div { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--warn); background: var(--warn-bg); padding: 4px 8px; border-top: 1px solid var(--line) }
 .opts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
 .opt { border: 1px solid var(--line); background: var(--panel); border-radius: 99px; padding: 4px 11px; font-size: 13px; display: inline-flex; gap: 6px; align-items: center }
 .opt kbd { font-family: var(--font-code); font-size: 11px; color: var(--muted) }
@@ -161,7 +163,7 @@ details.diff pre.code { max-height: 520px; border-top: 1px solid var(--line) }
   const SILENT_TYPES = ["version-drift","async-semantics","mutability","error-handling","missing-plugin/config","other"];
   const TYPE_TITLES = {"dev-change":"Developer change","extra-change":"Extra LLM change","silent-failure":"Silent-failure candidate","silent-failure (developer)":"Developer silent-failure candidate","migration":"Migration status"};
   const ORDER = {"dev-change":0,"extra-change":1,"silent-failure":2,"silent-failure (developer)":2,"migration":3};
-  const STORE_KEY = "migration-review-backup-v1";
+  const STORE_KEY = "migration-review-backup-v2";  // v2: labels reset 2026-11-23; v1 backups are ignored
 
   let DATA = null, groups = [], items = [], byGroup = {}, labels = {}, current = null, focusIdx = 0, db = null;
   const status = {}; const chains = {};
@@ -207,7 +209,7 @@ details.diff pre.code { max-height: 520px; border-top: 1px solid var(--line) }
     const lines = String(text || "").split("\n");
     return `<pre class="code">${lines.map(l => {
       if (!diffish) return esc(l);
-      const c = l.startsWith("+++") || l.startsWith("---") ? "h" : l.startsWith("@@") ? "h" : l.startsWith("+") ? "a" : l.startsWith("-") ? "d" : "";
+      const c = l.startsWith("+++") || l.startsWith("---") ? "h" : l.startsWith("@@") ? "h" : l.startsWith("+") ? "a" : l.startsWith("-") ? "d" : l.startsWith("\u2026") ? "x" : "";
       return c ? `<span class="${c}">${esc(l) || " "}</span>` : esc(l);
     }).join("\n")}</pre>`;
   }
@@ -238,8 +240,12 @@ details.diff pre.code { max-height: 520px; border-top: 1px solid var(--line) }
     const head = `<div class="card-head"><b>${esc(TYPE_TITLES[it.item_type] || it.item_type)}</b>${it.change_id ? `<span class="chip">${esc(it.change_id.split("#")[1])}</span>` : ""}${it.file ? `<span class="file">${esc(it.file)}</span>` : ""}<span class="tag${it.label_status === "auto" ? " auto" : ""}">${it.label_status === "auto" ? "auto-matched" : "suggestion"}</span></div>`;
     const why = `<div class="sugg">${isSilent(it) ? `Heuristic: <strong>${esc(it.suggested_label)}</strong>. ` : `Suggested: <strong>${esc(it.suggested_label)}</strong>. `}${esc(it.suggested_reason)}</div>`;
     let panes = "";
-    if (it.item_type === "dev-change") panes = `<div class="panes"><div class="pane"><div>Developer change (− before, + developer)</div>${codeBlock(it.developer_code, true)}</div><div class="pane"><div>LLM, aligned region</div>${codeBlock(it.llm_code || "(empty)")}</div></div>`;
-    else if (it.item_type === "extra-change") panes = `<div class="panes"><div class="pane"><div>Original (developer left unchanged)</div>${codeBlock(it.developer_code.replace(/^\(unchanged\)\n?/, ""))}</div><div class="pane"><div>LLM</div>${codeBlock(it.llm_code || "(deleted)")}</div></div>`;
+    if (it.item_type === "dev-change") {
+      const devTitle = it.version_corrected === "yes" ? "Reference, version-corrected (− original, + reference)" : "Developer (− original, + developer)";
+      const committed = it.version_corrected === "yes" ? `<div class="committed"><div>Developer actually committed (v3 API, missing in the installed v4)</div>${codeBlock(it.developer_committed)}</div>` : "";
+      panes = `<div class="panes"><div class="pane"><div>${devTitle}</div>${codeBlock(it.developer_code, true)}${committed}</div><div class="pane"><div>LLM (− original, + LLM)</div>${codeBlock(it.llm_code || "(no lines)", true)}</div></div>`;
+    }
+    else if (it.item_type === "extra-change") panes = `<div class="panes"><div class="pane"><div>Developer (left unchanged)</div>${codeBlock(it.developer_code, true)}</div><div class="pane"><div>LLM (− original, + LLM)</div>${codeBlock(it.llm_code || "(no lines)", true)}</div></div>`;
     const buttons = opts.map((o, i) => `<button class="opt ${o[1]}${o[0] === sugg ? " sugg-opt" : ""}" data-v="${esc(o[0])}" aria-pressed="false" title="${o[0] === sugg ? "Suggested" : ""}"><kbd>${i + 1}</kbd>${esc(o[0])}</button>`).join("");
     const typeSel = isSilent(it) ? `<label for="t-${idx}">Type</label><select class="type" id="t-${idx}" data-type>${SILENT_TYPES.map(t => `<option${(l.final_silent_type || it.suggested_label) === t ? " selected" : ""}>${t}</option>`).join("")}</select>` : "";
     return `<article class="card" data-id="${esc(it.item_id)}" data-idx="${idx}">${head}${why}${panes}
@@ -265,7 +271,7 @@ details.diff pre.code { max-height: 520px; border-top: 1px solid var(--line) }
     const vers = Object.entries(g.versions).map(([k, v]) => `${esc(k)} ${esc(v.before || "–")} → ${esc(v.after || "–")}`).join(" · ");
     let html = `<section class="head"><h2>${esc(g.migration)} <span class="chip model">${esc(groupLabel(g))}</span>${g.parse_ok === false ? `<span class="chip" style="color:var(--bad)">syntax error</span>` : ""}</h2>
       <div class="meta"><a href="${esc(g.commit_url)}" target="_blank" rel="noopener">${esc(g.repo)} @ ${esc(g.commit_url.split("/").pop().slice(0, 8))}</a><span>${esc(g.commit_date)}</span><span>${vers}</span></div>
-      <div>${esc(g.description)}</div>${g.ground_truth_notes ? `<div class="gt">${esc(g.ground_truth_notes)}</div>` : ""}</section>`;
+      <div>${esc(g.description)}</div>${g.reference ? `<div class="gt">${esc(g.reference)}</div>` : g.ground_truth_notes ? `<div class="gt">${esc(g.ground_truth_notes)}</div>` : ""}</section>`;
     if ($("hideAuto").checked && autos) html += `<div class="autos"><span>${autos} developer change${autos > 1 ? "s" : ""} matched verbatim (exact) and hidden.</span><button class="btn" data-showauto>Show to spot-check</button></div>`;
     let lastType = "";
     its.forEach((it, i) => {

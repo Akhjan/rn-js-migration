@@ -4,61 +4,97 @@ Commit: https://github.com/sejarparvez/italian-bridge/commit/3726c18f5f72fad21d6
 Pinned: {"@react-native-async-storage/async-storage": {"before": "^3.0.2", "after": null}, "react-native-mmkv": {"before": null, "after": "^4.3.1"}, "react-native-nitro-modules": {"before": null, "after": null}}
 
 
-**Suggested migration status:** partially-correct (0/3 developer changes auto-matched; rest needs review (may still be correct))
+**Suggested migration status:** partially-correct (1/3 developer changes auto-matched; rest needs review (may still be correct))
 
 
 ## File `store/settings-store.ts`  (parses: True)
 
 
-### asyncstorage-mmkv-03#C1: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### asyncstorage-mmkv-03#C1: exact (auto): all developer-added lines present; removed lines gone
 
 **Before**
 ```
 import AsyncStorage from '@react-native-async-storage/async-storage';
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+  import { persist, createJSONStorage } from 'zustand/middleware';
+- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import { createMMKV } from 'react-native-mmkv';
+  import type { Difficulty } from '@/types/game-type';
+```
+
+**Developer actually committed** (wrong for the installed version)
 ```
 import { MMKV } from 'react-native-mmkv';
 ```
 
-**LLM (aligned region)**
-```
-import { persist, createJSONStorage } from 'zustand/middleware';
-import { createMMKV } from 'react-native-mmkv';
-import type { Difficulty } from '@/types/game-type';
+**LLM** (- before, + LLM)
+```diff
+  import { persist, createJSONStorage } from 'zustand/middleware';
+- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import { createMMKV } from 'react-native-mmkv';
+  import type { Difficulty } from '@/types/game-type';
 ```
 
 
-### asyncstorage-mmkv-03#C2: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### asyncstorage-mmkv-03#C2: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
 
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+  import type { Difficulty } from '@/types/game-type';
+  
++ const storage = createMMKV({ id: 'italian-bridge-settings' });
++ 
+```
+
+**Developer actually committed** (wrong for the installed version)
 ```
 const storage = new MMKV({ id: 'italian-bridge-settings' });
 ```
 
-**LLM (aligned region)**
+**LLM** (- before, + LLM)
+```diff
+  import type { Difficulty } from '@/types/game-type';
+  
++ const storage = createMMKV();
++ 
 ```
-import type { Difficulty } from '@/types/game-type';
-
-const storage = createMMKV();
-
-```
 
 
-### asyncstorage-mmkv-03#C3: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### asyncstorage-mmkv-03#C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
       storage: createJSONStorage(() => AsyncStorage),
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+        name: 'italian-bridge-settings',
+-       storage: createJSONStorage(() => AsyncStorage),
++       storage: createJSONStorage(() => ({
++         getItem: (name) => {
++           const value = storage.getString(name);
++           return value ?? null;
+      },
++         setItem: (name, value) => {
++           storage.set(name, value);
++         },
++         removeItem: (name) => {
++           storage.remove(name);
++         },
++       })),
++     },
+```
+
+**Developer actually committed** (wrong for the installed version)
 ```
       storage: createJSONStorage(() => ({
         getItem: (name) => {
@@ -74,17 +110,18 @@ const storage = createMMKV();
       })),
 ```
 
-**LLM (aligned region)**
-```
-      name: 'italian-bridge-settings',
-      storage: createJSONStorage(() => ({
-        getItem: (key) => storage.getString(key) ?? null,
-        setItem: (key, value) => storage.set(key, value),
-        removeItem: (key) => {
-          storage.remove(key);
-        },
-      })),
-    },
+**LLM** (- before, + LLM)
+```diff
+        name: 'italian-bridge-settings',
+-       storage: createJSONStorage(() => AsyncStorage),
++       storage: createJSONStorage(() => ({
++         getItem: (key) => storage.getString(key) ?? null,
++         setItem: (key, value) => storage.set(key, value),
++         removeItem: (key) => {
++           storage.remove(key);
+      },
++       })),
++     },
 ```
 
 

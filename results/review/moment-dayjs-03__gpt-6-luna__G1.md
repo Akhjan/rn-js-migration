@@ -17,26 +17,31 @@ Pinned: {"moment": {"before": "^2.30.1", "after": null}, "dayjs": {"before": nul
 import moment from 'moment';
 ```
 
-**Developer**
-```
-import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
-import duration from 'dayjs/plugin/duration';
-dayjs.extend(utc);
-dayjs.extend(duration);
+**Developer / reference** (- before, + after)
+```diff
+- import moment from 'moment';
++ import dayjs from 'dayjs';
++ import utc from 'dayjs/plugin/utc';
++ import duration from 'dayjs/plugin/duration';
+  
++ dayjs.extend(utc);
++ dayjs.extend(duration);
++ 
 ```
 
-**LLM (aligned region)**
-```
-import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
-import duration from 'dayjs/plugin/duration';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
 
-dayjs.extend(utc);
-dayjs.extend(duration);
-dayjs.extend(customParseFormat);
-
+**LLM** (- before, + LLM)
+```diff
+- import moment from 'moment';
++ import dayjs from 'dayjs';
++ import utc from 'dayjs/plugin/utc';
++ import duration from 'dayjs/plugin/duration';
++ import customParseFormat from 'dayjs/plugin/customParseFormat';
+  
++ dayjs.extend(utc);
++ dayjs.extend(duration);
++ dayjs.extend(customParseFormat);
++ 
 ```
 
 
@@ -47,16 +52,21 @@ dayjs.extend(customParseFormat);
   moment.utc(date).local().format('YYYY年MM月DD日 HH:mm');
 ```
 
-**Developer**
-```
-  dayjs.utc(date).local().format('YYYY年MM月DD日 HH:mm');
+**Developer / reference** (- before, + after)
+```diff
+  export const dateFormatYYYYMMDDHHmm = (date: string) =>
+-   moment.utc(date).local().format('YYYY年MM月DD日 HH:mm');
++   dayjs.utc(date).local().format('YYYY年MM月DD日 HH:mm');
+  export const dateFormatYYYYMMDDHH = (date: string) =>
 ```
 
-**LLM (aligned region)**
-```
-export const dateFormatYYYYMMDDHHmm = (date: string) =>
-  dayjs.utc(date).local().format('YYYY年MM月DD日 HH:mm');
-export const dateFormatYYYYMMDDHH = (date: string) =>
+
+**LLM** (- before, + LLM)
+```diff
+  export const dateFormatYYYYMMDDHHmm = (date: string) =>
+-   moment.utc(date).local().format('YYYY年MM月DD日 HH:mm');
++   dayjs.utc(date).local().format('YYYY年MM月DD日 HH:mm');
+  export const dateFormatYYYYMMDDHH = (date: string) =>
 ```
 
 
@@ -67,16 +77,21 @@ export const dateFormatYYYYMMDDHH = (date: string) =>
   moment.utc(date).local().format('YYYY年MM月DD日 HH时');
 ```
 
-**Developer**
-```
-  dayjs.utc(date).local().format('YYYY年MM月DD日 HH时');
+**Developer / reference** (- before, + after)
+```diff
+  export const dateFormatYYYYMMDDHH = (date: string) =>
+-   moment.utc(date).local().format('YYYY年MM月DD日 HH时');
++   dayjs.utc(date).local().format('YYYY年MM月DD日 HH时');
+  export const dateFormatYYYYMMDD = (date: string) =>
 ```
 
-**LLM (aligned region)**
-```
-export const dateFormatYYYYMMDDHH = (date: string) =>
-  dayjs.utc(date).local().format('YYYY年MM月DD日 HH时');
-export const dateFormatYYYYMMDD = (date: string) =>
+
+**LLM** (- before, + LLM)
+```diff
+  export const dateFormatYYYYMMDDHH = (date: string) =>
+-   moment.utc(date).local().format('YYYY年MM月DD日 HH时');
++   dayjs.utc(date).local().format('YYYY年MM月DD日 HH时');
+  export const dateFormatYYYYMMDD = (date: string) =>
 ```
 
 
@@ -87,16 +102,21 @@ export const dateFormatYYYYMMDD = (date: string) =>
   moment.utc(date).local().format('YYYY年MM月DD日');
 ```
 
-**Developer**
-```
-  dayjs.utc(date).local().format('YYYY年MM月DD日');
+**Developer / reference** (- before, + after)
+```diff
+  export const dateFormatYYYYMMDD = (date: string) =>
+-   moment.utc(date).local().format('YYYY年MM月DD日');
++   dayjs.utc(date).local().format('YYYY年MM月DD日');
+  export const dateFormatHHMMSS = (date: string) =>
 ```
 
-**LLM (aligned region)**
-```
-export const dateFormatYYYYMMDD = (date: string) =>
-  dayjs.utc(date).local().format('YYYY年MM月DD日');
-export const dateFormatHHMMSS = (date: string) =>
+
+**LLM** (- before, + LLM)
+```diff
+  export const dateFormatYYYYMMDD = (date: string) =>
+-   moment.utc(date).local().format('YYYY年MM月DD日');
++   dayjs.utc(date).local().format('YYYY年MM月DD日');
+  export const dateFormatHHMMSS = (date: string) =>
 ```
 
 
@@ -107,16 +127,21 @@ export const dateFormatHHMMSS = (date: string) =>
   moment.utc(date).local().format('HH时 mm分 ss秒');
 ```
 
-**Developer**
-```
-  dayjs.utc(date).local().format('HH时 mm分 ss秒');
+**Developer / reference** (- before, + after)
+```diff
+  export const dateFormatHHMMSS = (date: string) =>
+-   moment.utc(date).local().format('HH时 mm分 ss秒');
++   dayjs.utc(date).local().format('HH时 mm分 ss秒');
+  export const dateFormatMMDDHHmm = (date: string) =>
 ```
 
-**LLM (aligned region)**
-```
-export const dateFormatHHMMSS = (date: string) =>
-  dayjs.utc(date).local().format('HH时 mm分 ss秒');
-export const dateFormatMMDDHHmm = (date: string) =>
+
+**LLM** (- before, + LLM)
+```diff
+  export const dateFormatHHMMSS = (date: string) =>
+-   moment.utc(date).local().format('HH时 mm分 ss秒');
++   dayjs.utc(date).local().format('HH时 mm分 ss秒');
+  export const dateFormatMMDDHHmm = (date: string) =>
 ```
 
 
@@ -127,16 +152,21 @@ export const dateFormatMMDDHHmm = (date: string) =>
   moment.utc(date).local().format('MM月DD日 HH时mm分');
 ```
 
-**Developer**
-```
-  dayjs.utc(date).local().format('MM月DD日 HH时mm分');
+**Developer / reference** (- before, + after)
+```diff
+  export const dateFormatMMDDHHmm = (date: string) =>
+-   moment.utc(date).local().format('MM月DD日 HH时mm分');
++   dayjs.utc(date).local().format('MM月DD日 HH时mm分');
+  export const dateFormatHHmm = (date: string) =>
 ```
 
-**LLM (aligned region)**
-```
-export const dateFormatMMDDHHmm = (date: string) =>
-  dayjs.utc(date).local().format('MM月DD日 HH时mm分');
-export const dateFormatHHmm = (date: string) =>
+
+**LLM** (- before, + LLM)
+```diff
+  export const dateFormatMMDDHHmm = (date: string) =>
+-   moment.utc(date).local().format('MM月DD日 HH时mm分');
++   dayjs.utc(date).local().format('MM月DD日 HH时mm分');
+  export const dateFormatHHmm = (date: string) =>
 ```
 
 
@@ -147,16 +177,21 @@ export const dateFormatHHmm = (date: string) =>
   moment.utc(date).local().format('HH时 mm分');
 ```
 
-**Developer**
-```
-  dayjs.utc(date).local().format('HH时 mm分');
+**Developer / reference** (- before, + after)
+```diff
+  export const dateFormatHHmm = (date: string) =>
+-   moment.utc(date).local().format('HH时 mm分');
++   dayjs.utc(date).local().format('HH时 mm分');
+  export const dateFormatDDHHmm = (date: string) =>
 ```
 
-**LLM (aligned region)**
-```
-export const dateFormatHHmm = (date: string) =>
-  dayjs.utc(date).local().format('HH时 mm分');
-export const dateFormatDDHHmm = (date: string) =>
+
+**LLM** (- before, + LLM)
+```diff
+  export const dateFormatHHmm = (date: string) =>
+-   moment.utc(date).local().format('HH时 mm分');
++   dayjs.utc(date).local().format('HH时 mm分');
+  export const dateFormatDDHHmm = (date: string) =>
 ```
 
 
@@ -167,116 +202,142 @@ export const dateFormatDDHHmm = (date: string) =>
   moment.utc(date).local().format('DD日HH时mm分');
 ```
 
-**Developer**
-```
-  dayjs.utc(date).local().format('DD日HH时mm分');
-```
-
-**LLM (aligned region)**
-```
-export const dateFormatDDHHmm = (date: string) =>
-  dayjs.utc(date).local().format('DD日HH时mm分');
-
+**Developer / reference** (- before, + after)
+```diff
+  export const dateFormatDDHHmm = (date: string) =>
+-   moment.utc(date).local().format('DD日HH时mm分');
++   dayjs.utc(date).local().format('DD日HH时mm分');
+  
 ```
 
 
-### moment-dayjs-03#C9: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+  export const dateFormatDDHHmm = (date: string) =>
+-   moment.utc(date).local().format('DD日HH时mm分');
++   dayjs.utc(date).local().format('DD日HH时mm分');
+  
+```
+
+
+### moment-dayjs-03#C9: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
   const m = moment.utc(date).local();
 ```
 
-**Developer**
-```
-  const d = dayjs.utc(date).local();
-```
-
-**LLM (aligned region)**
-```
-export const dateFormatBySpan = (date: string, spanMs: number) => {
-  const m = dayjs.utc(date).local();
-  const spanHours = spanMs / (1000 * 60 * 60);
+**Developer / reference** (- before, + after)
+```diff
+  export const dateFormatBySpan = (date: string, spanMs: number) => {
+-   const m = moment.utc(date).local();
++   const d = dayjs.utc(date).local();
+    const spanHours = spanMs / (1000 * 60 * 60);
 ```
 
 
-### moment-dayjs-03#C10: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+  export const dateFormatBySpan = (date: string, spanMs: number) => {
+-   const m = moment.utc(date).local();
++   const m = dayjs.utc(date).local();
+    const spanHours = spanMs / (1000 * 60 * 60);
+```
+
+
+### moment-dayjs-03#C10: excluded (suggestion): developer only renamed an identifier or changed a string literal, unrelated to either library; probably not part of the migration
 
 **Before**
 ```
     return m.format('HH:mm');
 ```
 
-**Developer**
-```
-    return d.format('HH:mm');
-```
-
-**LLM (aligned region)**
-```
-    // 最近1小时
-    return m.format('HH:mm');
-  } else if (spanHours <= 24) {
+**Developer / reference** (- before, + after)
+```diff
+      // 最近1小时
+-     return m.format('HH:mm');
++     return d.format('HH:mm');
+    } else if (spanHours <= 24) {
 ```
 
 
-### moment-dayjs-03#C11: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+      // 最近1小时
+      return m.format('HH:mm');
+    } else if (spanHours <= 24) {
+```
+
+
+### moment-dayjs-03#C11: excluded (suggestion): developer only renamed an identifier or changed a string literal, unrelated to either library; probably not part of the migration
 
 **Before**
 ```
     return m.format('DD日 HH:mm');
 ```
 
-**Developer**
-```
-    return d.format('DD日 HH:mm');
-```
-
-**LLM (aligned region)**
-```
-    // 最近24小时
-    return m.format('DD日 HH:mm');
-  } else if (spanHours <= 24 * 7) {
+**Developer / reference** (- before, + after)
+```diff
+      // 最近24小时
+-     return m.format('DD日 HH:mm');
++     return d.format('DD日 HH:mm');
+    } else if (spanHours <= 24 * 7) {
 ```
 
 
-### moment-dayjs-03#C12: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+      // 最近24小时
+      return m.format('DD日 HH:mm');
+    } else if (spanHours <= 24 * 7) {
+```
+
+
+### moment-dayjs-03#C12: excluded (suggestion): developer only renamed an identifier or changed a string literal, unrelated to either library; probably not part of the migration
 
 **Before**
 ```
     return m.format('MM月DD日 HH时');
 ```
 
-**Developer**
-```
-    return d.format('MM月DD日 HH时');
-```
-
-**LLM (aligned region)**
-```
-    // 最近7天
-    return m.format('MM月DD日 HH时');
-  } else {
+**Developer / reference** (- before, + after)
+```diff
+      // 最近7天
+-     return m.format('MM月DD日 HH时');
++     return d.format('MM月DD日 HH时');
+    } else {
 ```
 
 
-### moment-dayjs-03#C13: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+      // 最近7天
+      return m.format('MM月DD日 HH时');
+    } else {
+```
+
+
+### moment-dayjs-03#C13: excluded (suggestion): developer only renamed an identifier or changed a string literal, unrelated to either library; probably not part of the migration
 
 **Before**
 ```
     return m.format('YYYY年MM月DD日');
 ```
 
-**Developer**
-```
-    return d.format('YYYY年MM月DD日');
+**Developer / reference** (- before, + after)
+```diff
+      // 更久
+-     return m.format('YYYY年MM月DD日');
++     return d.format('YYYY年MM月DD日');
+    }
 ```
 
-**LLM (aligned region)**
-```
-    // 更久
-    return m.format('YYYY年MM月DD日');
-  }
+
+**LLM** (- before, + LLM)
+```diff
+      // 更久
+      return m.format('YYYY年MM月DD日');
+    }
 ```
 
 
@@ -287,16 +348,21 @@ export const dateFormatBySpan = (date: string, spanMs: number) => {
   const dur = moment.duration(remainingTimeMs); // 把毫秒数转成一个时长对象
 ```
 
-**Developer**
-```
-  const dur = dayjs.duration(remainingTimeMs); // 把毫秒数转成一个时长对象
+**Developer / reference** (- before, + after)
+```diff
+  export const formatRemainingTimeToHHmmss = (remainingTimeMs: number) => {
+-   const dur = moment.duration(remainingTimeMs); // 把毫秒数转成一个时长对象
++   const dur = dayjs.duration(remainingTimeMs); // 把毫秒数转成一个时长对象
+    const hours = String(Math.floor(dur.asHours())).padStart(2, '0');
 ```
 
-**LLM (aligned region)**
-```
-export const formatRemainingTimeToHHmmss = (remainingTimeMs: number) => {
-  const dur = dayjs.duration(remainingTimeMs); // 把毫秒数转成一个时长对象
-  const hours = String(Math.floor(dur.asHours())).padStart(2, '0');
+
+**LLM** (- before, + LLM)
+```diff
+  export const formatRemainingTimeToHHmmss = (remainingTimeMs: number) => {
+-   const dur = moment.duration(remainingTimeMs); // 把毫秒数转成一个时长对象
++   const dur = dayjs.duration(remainingTimeMs); // 把毫秒数转成一个时长对象
+    const hours = String(Math.floor(dur.asHours())).padStart(2, '0');
 ```
 
 

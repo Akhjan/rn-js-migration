@@ -17,37 +17,47 @@ Pinned: {"moment": {"before": "^2.29.4", "after": null}, "dayjs": {"before": nul
 import moment from 'moment';
 ```
 
-**Developer**
-```
-import dayjs from 'dayjs';
-```
-
-**LLM (aligned region)**
-```
-import ErrorBoundary from './errorBoundary';
-import dayjs from 'dayjs';
-import diff from 'dayjs/plugin/diff';
-import { Helmet, HelmetProvider } from 'react-helmet-async';
+**Developer / reference** (- before, + after)
+```diff
+  import ErrorBoundary from './errorBoundary';
+- import moment from 'moment';
++ import dayjs from 'dayjs';
+  import { Helmet, HelmetProvider } from 'react-helmet-async';
 ```
 
 
-### moment-dayjs-04#C2: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+  import ErrorBoundary from './errorBoundary';
+- import moment from 'moment';
++ import dayjs from 'dayjs';
++ import diff from 'dayjs/plugin/diff';
+  import { Helmet, HelmetProvider } from 'react-helmet-async';
+```
+
+
+### moment-dayjs-04#C2: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     if (moment(props.repos.cacheDate).diff(moment(), 'hours') < -12) {
 ```
 
-**Developer**
-```
-    if (dayjs(props.repos.cacheDate).diff(dayjs(), 'hour') < -12) {
+**Developer / reference** (- before, + after)
+```diff
+  
+-     if (moment(props.repos.cacheDate).diff(moment(), 'hours') < -12) {
++     if (dayjs(props.repos.cacheDate).diff(dayjs(), 'hour') < -12) {
+        props.setRepos([]);
 ```
 
-**LLM (aligned region)**
-```
 
-    if (dayjs(props.repos.cacheDate).diff(dayjs(), 'hours') < -12) {
-      props.setRepos([]);
+**LLM** (- before, + LLM)
+```diff
+  
+-     if (moment(props.repos.cacheDate).diff(moment(), 'hours') < -12) {
++     if (dayjs(props.repos.cacheDate).diff(dayjs(), 'hours') < -12) {
+        props.setRepos([]);
 ```
 
 
@@ -58,16 +68,21 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
       props.setToDate(moment());
 ```
 
-**Developer**
-```
-      props.setToDate(dayjs());
+**Developer / reference** (- before, + after)
+```diff
+        props.setRepos([]);
+-       props.setToDate(moment());
++       props.setToDate(dayjs());
+      }
 ```
 
-**LLM (aligned region)**
-```
-      props.setRepos([]);
-      props.setToDate(dayjs());
-    }
+
+**LLM** (- before, + LLM)
+```diff
+        props.setRepos([]);
+-       props.setToDate(moment());
++       props.setToDate(dayjs());
+      }
 ```
 
 
@@ -78,96 +93,121 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
     const to = lastRepo ? moment(lastRepo.since) : moment();
 ```
 
-**Developer**
-```
-    const to = lastRepo ? dayjs(lastRepo.since) : dayjs();
-```
-
-**LLM (aligned region)**
-```
-    const lastRepo = this.props.repos.repos[this.props.repos.repos.length - 1];
-    const to = lastRepo ? dayjs(lastRepo.since) : dayjs();
-
+**Developer / reference** (- before, + after)
+```diff
+      const lastRepo = this.props.repos.repos[this.props.repos.repos.length - 1];
+-     const to = lastRepo ? moment(lastRepo.since) : moment();
++     const to = lastRepo ? dayjs(lastRepo.since) : dayjs();
+  
 ```
 
 
-### moment-dayjs-04#C5: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+      const lastRepo = this.props.repos.repos[this.props.repos.repos.length - 1];
+-     const to = lastRepo ? moment(lastRepo.since) : moment();
++     const to = lastRepo ? dayjs(lastRepo.since) : dayjs();
+  
+```
+
+
+### moment-dayjs-04#C5: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
           return to.clone().subtract(1, 'days');
 ```
 
-**Developer**
-```
-          return to.subtract(1, 'day');
-```
-
-**LLM (aligned region)**
-```
-        case PERIOD.DAILY:
-          return to.subtract(1, 'days');
-        case PERIOD.WEEKLY:
+**Developer / reference** (- before, + after)
+```diff
+          case PERIOD.DAILY:
+-           return to.clone().subtract(1, 'days');
++           return to.subtract(1, 'day');
+          case PERIOD.WEEKLY:
 ```
 
 
-### moment-dayjs-04#C6: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+          case PERIOD.DAILY:
+-           return to.clone().subtract(1, 'days');
++           return to.subtract(1, 'days');
+          case PERIOD.WEEKLY:
+```
+
+
+### moment-dayjs-04#C6: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
           return to.clone().subtract(1, 'weeks');
 ```
 
-**Developer**
-```
-          return to.subtract(1, 'week');
-```
-
-**LLM (aligned region)**
-```
-        case PERIOD.WEEKLY:
-          return to.subtract(1, 'weeks');
-        case PERIOD.MONTHLY:
+**Developer / reference** (- before, + after)
+```diff
+          case PERIOD.WEEKLY:
+-           return to.clone().subtract(1, 'weeks');
++           return to.subtract(1, 'week');
+          case PERIOD.MONTHLY:
 ```
 
 
-### moment-dayjs-04#C7: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+          case PERIOD.WEEKLY:
+-           return to.clone().subtract(1, 'weeks');
++           return to.subtract(1, 'weeks');
+          case PERIOD.MONTHLY:
+```
+
+
+### moment-dayjs-04#C7: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
           return to.clone().subtract(1, 'months');
 ```
 
-**Developer**
-```
-          return to.subtract(1, 'month');
-```
-
-**LLM (aligned region)**
-```
-        case PERIOD.MONTHLY:
-          return to.subtract(1, 'months');
-        case PERIOD.YEARLY:
+**Developer / reference** (- before, + after)
+```diff
+          case PERIOD.MONTHLY:
+-           return to.clone().subtract(1, 'months');
++           return to.subtract(1, 'month');
+          case PERIOD.YEARLY:
 ```
 
 
-### moment-dayjs-04#C8: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+          case PERIOD.MONTHLY:
+-           return to.clone().subtract(1, 'months');
++           return to.subtract(1, 'months');
+          case PERIOD.YEARLY:
+```
+
+
+### moment-dayjs-04#C8: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
           return to.clone().subtract(1, 'years');
 ```
 
-**Developer**
-```
-          return to.subtract(1, 'year');
+**Developer / reference** (- before, + after)
+```diff
+          case PERIOD.YEARLY:
+-           return to.clone().subtract(1, 'years');
++           return to.subtract(1, 'year');
+          default:
 ```
 
-**LLM (aligned region)**
-```
-        case PERIOD.YEARLY:
-          return to.subtract(1, 'years');
-        default:
+
+**LLM** (- before, + LLM)
+```diff
+          case PERIOD.YEARLY:
+-           return to.clone().subtract(1, 'years');
++           return to.subtract(1, 'years');
+          default:
 ```
 
 
@@ -178,16 +218,21 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
           return moment();
 ```
 
-**Developer**
-```
-          return dayjs();
+**Developer / reference** (- before, + after)
+```diff
+          default:
+-           return moment();
++           return dayjs();
+        }
 ```
 
-**LLM (aligned region)**
-```
-        default:
-          return dayjs();
-      }
+
+**LLM** (- before, + LLM)
+```diff
+          default:
+-           return moment();
++           return dayjs();
+        }
 ```
 
 
@@ -260,21 +305,27 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
 import moment from 'moment';
 ```
 
-**Developer**
-```
-import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
-dayjs.extend(relativeTime);
+**Developer / reference** (- before, + after)
+```diff
+  import '../assets/scss/date.css';
+- import moment from 'moment';
++ import dayjs from 'dayjs';
++ import relativeTime from 'dayjs/plugin/relativeTime';
+  
++ dayjs.extend(relativeTime);
++ 
 ```
 
-**LLM (aligned region)**
-```
-import '../assets/scss/date.css';
-import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
 
-dayjs.extend(relativeTime);
-
+**LLM** (- before, + LLM)
+```diff
+  import '../assets/scss/date.css';
+- import moment from 'moment';
++ import dayjs from 'dayjs';
++ import relativeTime from 'dayjs/plugin/relativeTime';
+  
++ dayjs.extend(relativeTime);
++ 
 ```
 
 
@@ -286,18 +337,25 @@ dayjs.extend(relativeTime);
       {moment(props.to).format('MMM DD, YYYY')}
 ```
 
-**Developer**
-```
-      {dayjs(props.since).fromNow()} - {dayjs(props.since).format('MMM DD, YYYY')} –{' '}
-      {dayjs(props.to).format('MMM DD, YYYY')}
+**Developer / reference** (- before, + after)
+```diff
+      <div className="date">
+-       {moment(props.since).fromNow()} - {moment(props.since).format('MMM DD, YYYY')} –{' '}
+-       {moment(props.to).format('MMM DD, YYYY')}
++       {dayjs(props.since).fromNow()} - {dayjs(props.since).format('MMM DD, YYYY')} –{' '}
++       {dayjs(props.to).format('MMM DD, YYYY')}
+      </div>
 ```
 
-**LLM (aligned region)**
-```
-    <div className="date">
-      {dayjs(props.since).fromNow()} - {dayjs(props.since).format('MMM DD, YYYY')} –{' '}
-      {dayjs(props.to).format('MMM DD, YYYY')}
-    </div>
+
+**LLM** (- before, + LLM)
+```diff
+      <div className="date">
+-       {moment(props.since).fromNow()} - {moment(props.since).format('MMM DD, YYYY')} –{' '}
+-       {moment(props.to).format('MMM DD, YYYY')}
++       {dayjs(props.since).fromNow()} - {dayjs(props.since).format('MMM DD, YYYY')} –{' '}
++       {dayjs(props.to).format('MMM DD, YYYY')}
+      </div>
 ```
 
 
@@ -319,16 +377,21 @@ dayjs.extend(relativeTime);
 import moment from 'moment';
 ```
 
-**Developer**
-```
-import dayjs from 'dayjs';
+**Developer / reference** (- before, + after)
+```diff
+  import { requestRepos, setRepos, receiveRepos, tryAgain, setToDate, throwError } from '../actions/repos';
+- import moment from 'moment';
++ import dayjs from 'dayjs';
+  import { handleActions } from 'redux-actions';
 ```
 
-**LLM (aligned region)**
-```
-import { requestRepos, setRepos, receiveRepos, tryAgain, setToDate, throwError } from '../actions/repos';
-import dayjs from 'dayjs';
-import { handleActions } from 'redux-actions';
+
+**LLM** (- before, + LLM)
+```diff
+  import { requestRepos, setRepos, receiveRepos, tryAgain, setToDate, throwError } from '../actions/repos';
+- import moment from 'moment';
++ import dayjs from 'dayjs';
+  import { handleActions } from 'redux-actions';
 ```
 
 
@@ -339,16 +402,21 @@ import { handleActions } from 'redux-actions';
   cacheDate: moment(),
 ```
 
-**Developer**
-```
-  cacheDate: dayjs(),
+**Developer / reference** (- before, + after)
+```diff
+    repos: [],
+-   cacheDate: moment(),
++   cacheDate: dayjs(),
+  };
 ```
 
-**LLM (aligned region)**
-```
-  repos: [],
-  cacheDate: dayjs(),
-};
+
+**LLM** (- before, + LLM)
+```diff
+    repos: [],
+-   cacheDate: moment(),
++   cacheDate: dayjs(),
+  };
 ```
 
 

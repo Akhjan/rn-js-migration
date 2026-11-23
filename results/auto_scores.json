@@ -40,7 +40,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-01#C2",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -118,7 +118,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-01#C2",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -133,8 +133,8 @@
         },
         {
          "change_id": "asyncstorage-mmkv-01#C5",
-         "label": "alternative",
-         "status": "suggestion"
+         "label": "exact",
+         "status": "auto"
         },
         {
          "change_id": "asyncstorage-mmkv-01#C6",
@@ -148,8 +148,8 @@
         },
         {
          "change_id": "asyncstorage-mmkv-01#C8",
-         "label": "alternative",
-         "status": "suggestion"
+         "label": "exact",
+         "status": "auto"
         }
        ],
        "extras": [],
@@ -196,7 +196,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-02#C3",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -268,7 +268,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-02#C3",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -404,8 +404,8 @@
        "changes": [
         {
          "change_id": "asyncstorage-mmkv-03#C1",
-         "label": "alternative",
-         "status": "suggestion"
+         "label": "exact",
+         "status": "auto"
         },
         {
          "change_id": "asyncstorage-mmkv-03#C2",
@@ -447,8 +447,8 @@
        "changes": [
         {
          "change_id": "asyncstorage-mmkv-03#C1",
-         "label": "alternative",
-         "status": "suggestion"
+         "label": "exact",
+         "status": "auto"
         },
         {
          "change_id": "asyncstorage-mmkv-03#C2",
@@ -479,8 +479,8 @@
        "changes": [
         {
          "change_id": "asyncstorage-mmkv-03#C1",
-         "label": "alternative",
-         "status": "suggestion"
+         "label": "exact",
+         "status": "auto"
         },
         {
          "change_id": "asyncstorage-mmkv-03#C2",
@@ -546,7 +546,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-04#C3",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -561,7 +561,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-04#C6",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -571,7 +571,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-04#C8",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         }
        ],
@@ -637,7 +637,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-04#C6",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -647,7 +647,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-04#C8",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         }
        ],
@@ -703,7 +703,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-04#C6",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -713,7 +713,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-04#C8",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         }
        ],
@@ -760,7 +760,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-04#C6",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -770,7 +770,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-04#C8",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         }
        ],
@@ -1230,22 +1230,22 @@
         },
         {
          "change_id": "moment-dayjs-03#C10",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "moment-dayjs-03#C11",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "moment-dayjs-03#C12",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "moment-dayjs-03#C13",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -1329,22 +1329,22 @@
         },
         {
          "change_id": "moment-dayjs-03#C10",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "moment-dayjs-03#C11",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "moment-dayjs-03#C12",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "moment-dayjs-03#C13",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -1527,22 +1527,22 @@
         },
         {
          "change_id": "moment-dayjs-04#C5",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "moment-dayjs-04#C6",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "moment-dayjs-04#C7",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "moment-dayjs-04#C8",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -1615,27 +1615,27 @@
         },
         {
          "change_id": "request-axios-01#C2",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C3",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C4",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C5",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C6",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -1650,7 +1650,7 @@
         },
         {
          "change_id": "request-axios-01#C9",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -1670,17 +1670,17 @@
         },
         {
          "change_id": "request-axios-01#C13",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C14",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C15",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -1690,22 +1690,22 @@
         },
         {
          "change_id": "request-axios-01#C17",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C18",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C19",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C20",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         }
        ],
@@ -1755,27 +1755,27 @@
         },
         {
          "change_id": "request-axios-01#C2",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C3",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C4",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C5",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C6",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -1795,32 +1795,32 @@
         },
         {
          "change_id": "request-axios-01#C10",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C11",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C12",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C13",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C14",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C15",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -1830,22 +1830,22 @@
         },
         {
          "change_id": "request-axios-01#C17",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C18",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C19",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C20",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         }
        ],
@@ -1872,27 +1872,27 @@
         },
         {
          "change_id": "request-axios-01#C2",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C3",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C4",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C5",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C6",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -1912,32 +1912,32 @@
         },
         {
          "change_id": "request-axios-01#C10",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C11",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C12",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C13",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C14",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C15",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -1947,22 +1947,22 @@
         },
         {
          "change_id": "request-axios-01#C17",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C18",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C19",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C20",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         }
        ],
@@ -1989,27 +1989,27 @@
         },
         {
          "change_id": "request-axios-01#C2",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C3",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C4",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C5",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C6",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -2029,32 +2029,32 @@
         },
         {
          "change_id": "request-axios-01#C10",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C11",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C12",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C13",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C14",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C15",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -2064,22 +2064,22 @@
         },
         {
          "change_id": "request-axios-01#C17",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C18",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C19",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C20",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         }
        ],
@@ -2151,7 +2151,7 @@
         },
         {
          "change_id": "request-axios-02#C7",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -2166,7 +2166,7 @@
         },
         {
          "change_id": "request-axios-02#C10",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -2176,12 +2176,12 @@
         },
         {
          "change_id": "request-axios-02#C12",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-02#C13",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         }
        ],
@@ -2254,7 +2254,7 @@
         },
         {
          "change_id": "request-axios-02#C7",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -2264,27 +2264,27 @@
         },
         {
          "change_id": "request-axios-02#C9",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-02#C10",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-02#C11",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-02#C12",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-02#C13",
-         "label": "alternative",
+         "label": "not-attempted",
          "status": "suggestion"
         }
        ],

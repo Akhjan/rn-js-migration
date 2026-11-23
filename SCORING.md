@@ -25,12 +25,21 @@ Extra LLM changes not in the developer version: `refactoring-only` (not penalise
 Developer changes that are **not part of the migration** (listed in `meta.json → ground_truth_notes`,
 e.g. Gladys `Object.keys(event.recurrences)`) are excluded from the denominator.
 
-**Developer ground truth with version drift.** In asyncstorage-mmkv-01/-03/-04 (and reserve -05) the
-developer wrote react-native-mmkv v3 calls against a pinned v4. Code-change labels are still judged
-against the developer version (as in the paper), so an LLM that reproduces `new MMKV()` scores
-`exact`. Correctness against the pinned version is captured separately by the silent-failure flag
-(§3), and an LLM that writes the correct v4 call (`createMMKV()`/`.remove()`) is labelled
-`alternative` with note `version-correct-where-developer-was-not`.
+**Version-corrected reference.** In asyncstorage-mmkv-01/-03/-04 (and reserve -05) the developer wrote
+react-native-mmkv v3 calls (`new MMKV()`, `.delete()`), but the lockfile at each commit resolves v4
+(4.1.2 / 4.3.1 / 4.3.2), where those calls do not exist (`createMMKV()`, `.remove()`; checked in the published
+type definitions of 3.3.3 and 4.1.2). Each developer later made the same fix in their own repository. Scoring
+these against the developer's committed code would reward an LLM for repeating the bug and penalise one that
+used the installed API. So code changes for these migrations are judged against a **version-corrected
+reference** (`data/<id>/after_ref.ts`, made by `scripts/make_corrected_refs.py`): the developer's file with
+only those API names replaced, each replacement listed in `data/<id>/reference.json`. Changes the correction
+touches are marked `version_corrected=yes`, and the review card shows what the developer actually committed.
+The summary also reports % correct excluding these changes (comparable to a developer-only protocol). The
+developer's committed version is still checked for silent failures, where it appears as version drift.
+
+**Display.** Developer and LLM changes are shown in the same form: a `-`/`+` diff of the same lines of the
+original file (one line of context). If developer-added lines appear elsewhere in the LLM file, the card says
+where.
 
 PyMigTax-style tags per developer change: program element (function call, attribute, import, type,
 JSX, hook, config/plugin registration), cardinality (1:1, 1:n, n:1, n:m, 1:0, 0:1), properties

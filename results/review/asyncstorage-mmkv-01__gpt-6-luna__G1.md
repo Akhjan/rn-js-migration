@@ -10,29 +10,39 @@ Pinned: {"@react-native-async-storage/async-storage": {"before": "^2.2.0", "afte
 ## File `src/utils/storage.ts`  (parses: True)
 
 
-### asyncstorage-mmkv-01#C1: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### asyncstorage-mmkv-01#C1: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
 import AsyncStorage from '@react-native-async-storage/async-storage';
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import {createMMKV} from 'react-native-mmkv';
+  
++ const mmkv = createMMKV({id: 'rc-storage'});
++ 
+```
+
+**Developer actually committed** (wrong for the installed version)
 ```
 import {MMKV} from 'react-native-mmkv';
 const mmkv = new MMKV({id: 'rc-storage'});
 ```
 
-**LLM (aligned region)**
+**LLM** (- before, + LLM)
+```diff
+- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import { MMKV } from 'react-native-mmkv';
+  
++ const storageInstance = new MMKV();
++ 
 ```
-import { MMKV } from 'react-native-mmkv';
-
-const storageInstance = new MMKV();
-
-```
 
 
-### asyncstorage-mmkv-01#C2: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### asyncstorage-mmkv-01#C2: excluded (suggestion): developer only renamed an identifier or changed a string literal, unrelated to either library; probably not part of the migration
 
 **Before**
 ```
@@ -41,124 +51,159 @@ const storageInstance = new MMKV();
   REMEMBER_ME: '@rc_remember',
 ```
 
-**Developer**
-```
-  TOKEN: 'rc_token',
-  USER: 'rc_user',
-  REMEMBER_ME: 'rc_remember',
-```
-
-**LLM (aligned region)**
-```
-const KEYS = {
-  TOKEN: '@rc_token',
-  USER: '@rc_user',
-  REMEMBER_ME: '@rc_remember',
-} as const;
+**Developer / reference** (- before, + after)
+```diff
+  const KEYS = {
+-   TOKEN: '@rc_token',
+-   USER: '@rc_user',
+-   REMEMBER_ME: '@rc_remember',
++   TOKEN: 'rc_token',
++   USER: 'rc_user',
++   REMEMBER_ME: 'rc_remember',
+  } as const;
 ```
 
 
-### asyncstorage-mmkv-01#C3: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+  const KEYS = {
+    TOKEN: '@rc_token',
+    USER: '@rc_user',
+    REMEMBER_ME: '@rc_remember',
+  } as const;
+```
+
+
+### asyncstorage-mmkv-01#C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     return AsyncStorage.getItem(KEYS.TOKEN);
 ```
 
-**Developer**
-```
-    return mmkv.getString(KEYS.TOKEN) ?? null;
-```
-
-**LLM (aligned region)**
-```
-  async getToken(): Promise<string | null> {
-    return storageInstance.getString(KEYS.TOKEN) ?? null;
-  },
+**Developer / reference** (- before, + after)
+```diff
+    async getToken(): Promise<string | null> {
+-     return AsyncStorage.getItem(KEYS.TOKEN);
++     return mmkv.getString(KEYS.TOKEN) ?? null;
+    },
 ```
 
 
-### asyncstorage-mmkv-01#C4: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+    async getToken(): Promise<string | null> {
+-     return AsyncStorage.getItem(KEYS.TOKEN);
++     return storageInstance.getString(KEYS.TOKEN) ?? null;
+    },
+```
+
+
+### asyncstorage-mmkv-01#C4: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     await AsyncStorage.setItem(KEYS.TOKEN, token);
 ```
 
-**Developer**
-```
-    mmkv.set(KEYS.TOKEN, token);
-```
-
-**LLM (aligned region)**
-```
-  async setToken(token: string): Promise<void> {
-    storageInstance.set(KEYS.TOKEN, token);
-  },
+**Developer / reference** (- before, + after)
+```diff
+    async setToken(token: string): Promise<void> {
+-     await AsyncStorage.setItem(KEYS.TOKEN, token);
++     mmkv.set(KEYS.TOKEN, token);
+    },
 ```
 
 
-### asyncstorage-mmkv-01#C5: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+    async setToken(token: string): Promise<void> {
+-     await AsyncStorage.setItem(KEYS.TOKEN, token);
++     storageInstance.set(KEYS.TOKEN, token);
+    },
+```
+
+
+### asyncstorage-mmkv-01#C5: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     await AsyncStorage.removeItem(KEYS.TOKEN);
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+    async removeToken(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
++     mmkv.remove(KEYS.TOKEN);
+    },
+```
+
+**Developer actually committed** (wrong for the installed version)
 ```
     mmkv.delete(KEYS.TOKEN);
 ```
 
-**LLM (aligned region)**
-```
-  async removeToken(): Promise<void> {
-    storageInstance.delete(KEYS.TOKEN);
-  },
+**LLM** (- before, + LLM)
+```diff
+    async removeToken(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
++     storageInstance.delete(KEYS.TOKEN);
+    },
 ```
 
 
-### asyncstorage-mmkv-01#C6: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### asyncstorage-mmkv-01#C6: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     const data = await AsyncStorage.getItem(KEYS.USER);
 ```
 
-**Developer**
-```
-    const data = mmkv.getString(KEYS.USER);
-```
-
-**LLM (aligned region)**
-```
-  async getUser(): Promise<any | null> {
-    const data = storageInstance.getString(KEYS.USER);
-    return data ? JSON.parse(data) : null;
+**Developer / reference** (- before, + after)
+```diff
+    async getUser(): Promise<any | null> {
+-     const data = await AsyncStorage.getItem(KEYS.USER);
++     const data = mmkv.getString(KEYS.USER);
+      return data ? JSON.parse(data) : null;
 ```
 
 
-### asyncstorage-mmkv-01#C7: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+    async getUser(): Promise<any | null> {
+-     const data = await AsyncStorage.getItem(KEYS.USER);
++     const data = storageInstance.getString(KEYS.USER);
+      return data ? JSON.parse(data) : null;
+```
+
+
+### asyncstorage-mmkv-01#C7: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     await AsyncStorage.setItem(KEYS.USER, JSON.stringify(user));
 ```
 
-**Developer**
-```
-    mmkv.set(KEYS.USER, JSON.stringify(user));
-```
-
-**LLM (aligned region)**
-```
-  async setUser(user: any): Promise<void> {
-    storageInstance.set(KEYS.USER, JSON.stringify(user));
-  },
+**Developer / reference** (- before, + after)
+```diff
+    async setUser(user: any): Promise<void> {
+-     await AsyncStorage.setItem(KEYS.USER, JSON.stringify(user));
++     mmkv.set(KEYS.USER, JSON.stringify(user));
+    },
 ```
 
 
-### asyncstorage-mmkv-01#C8: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+    async setUser(user: any): Promise<void> {
+-     await AsyncStorage.setItem(KEYS.USER, JSON.stringify(user));
++     storageInstance.set(KEYS.USER, JSON.stringify(user));
+    },
+```
+
+
+### asyncstorage-mmkv-01#C8: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -167,20 +212,35 @@ const KEYS = {
     await AsyncStorage.removeItem(KEYS.REMEMBER_ME);
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+    async clear(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
+-     await AsyncStorage.removeItem(KEYS.USER);
+-     await AsyncStorage.removeItem(KEYS.REMEMBER_ME);
++     mmkv.remove(KEYS.TOKEN);
++     mmkv.remove(KEYS.USER);
++     mmkv.remove(KEYS.REMEMBER_ME);
+    },
+```
+
+**Developer actually committed** (wrong for the installed version)
 ```
     mmkv.delete(KEYS.TOKEN);
     mmkv.delete(KEYS.USER);
     mmkv.delete(KEYS.REMEMBER_ME);
 ```
 
-**LLM (aligned region)**
-```
-  async clear(): Promise<void> {
-    storageInstance.delete(KEYS.TOKEN);
-    storageInstance.delete(KEYS.USER);
-    storageInstance.delete(KEYS.REMEMBER_ME);
-  },
+**LLM** (- before, + LLM)
+```diff
+    async clear(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
+-     await AsyncStorage.removeItem(KEYS.USER);
+-     await AsyncStorage.removeItem(KEYS.REMEMBER_ME);
++     storageInstance.delete(KEYS.TOKEN);
++     storageInstance.delete(KEYS.USER);
++     storageInstance.delete(KEYS.REMEMBER_ME);
+    },
 ```
 
 

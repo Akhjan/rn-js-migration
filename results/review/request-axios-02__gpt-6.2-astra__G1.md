@@ -17,19 +17,23 @@ Pinned: {"request": {"before": "^2.88.2", "after": null}, "axios": {"before": "^
 const request = require('request');
 ```
 
-**Developer**
-```
-const axios = require('axios');
-```
-
-**LLM (aligned region)**
-```
-const axios = require('axios');
-
+**Developer / reference** (- before, + after)
+```diff
+- const request = require('request');
++ const axios = require('axios');
+  
 ```
 
 
-### request-axios-02#C2: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+- const request = require('request');
++ const axios = require('axios');
+  
+```
+
+
+### request-axios-02#C2: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -40,27 +44,39 @@ const axios = require('axios');
       body: resp,
 ```
 
-**Developer**
-```
-    const options = {
-      validateStatus: (status) => status === 200,
-      maxRedirects: 0,
-```
-
-**LLM (aligned region)**
-```
-    const { command } = req;
-
-    let options = {
-      method: 'post',
-      url: this.log_url,
-      data: resp,
-      validateStatus: () => true,
-    };
+**Developer / reference** (- before, + after)
+```diff
+      const { command } = req;
+- 
+-     let options = {
+-       method: 'post',
+-       uri: this.log_url,
+-       json: true,
+-       body: resp,
++     const options = {
++       validateStatus: (status) => status === 200,
++       maxRedirects: 0,
+      };
 ```
 
 
-### request-axios-02#C3: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+      const { command } = req;
+  
+      let options = {
+        method: 'post',
+-       uri: this.log_url,
+-       json: true,
+-       body: resp,
++       url: this.log_url,
++       data: resp,
++       validateStatus: () => true,
+      };
+```
+
+
+### request-axios-02#C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -68,26 +84,34 @@ const axios = require('axios');
       if (error) {
 ```
 
-**Developer**
-```
-    axios
-      .post(this.log_url, resp, options)
-      .then(() => {
-        proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
-      })
-      .catch((error) => {
-```
-
-**LLM (aligned region)**
-```
-
-    axios(options).then((response) => {
-      if (response.status === 200) {
-        proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
+**Developer / reference** (- before, + after)
+```diff
+  
+-     request(options, (error, response) => {
+-       if (error) {
++     axios
++       .post(this.log_url, resp, options)
++       .then(() => {
++         proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
++       })
++       .catch((error) => {
+          proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
 ```
 
 
-### request-axios-02#C4: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+  
+-     request(options, (error, response) => {
+-       if (error) {
+-         proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
++     axios(options).then((response) => {
++       if (response.status === 200) {
++         proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
+```
+
+
+### request-axios-02#C4: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -105,26 +129,47 @@ const axios = require('axios');
       }
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+          proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
+-         return;
+-       }
+- 
+-       if (response.statusCode === 200) {
+-         proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
+-       } else {
+-         proxy.log({
+-           type: 'error',
+-           source: 'plugin',
+-           name: this.pluginName,
+-           message: `Request failed: Server responded with code: ${response.statusCode}`,
+          });
+-       }
+-     });
 ```
 
-```
 
-**LLM (aligned region)**
-```
-
-    axios(options).then((response) => {
-      if (response.status === 200) {
-        proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
-      } else {
-        proxy.log({
-          type: 'error',
-          source: 'plugin',
-          name: this.pluginName,
-          message: `Request failed: Server responded with code: ${response.status}`,
-        });
-      }
-    }, (error) => {
+**LLM** (- before, + LLM)
+```diff
+-         proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
+-         return;
+-       }
+  
+-       if (response.statusCode === 200) {
++     axios(options).then((response) => {
++       if (response.status === 200) {
+          proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
+        } else {
+          proxy.log({
+            type: 'error',
+            source: 'plugin',
+            name: this.pluginName,
+-           message: `Request failed: Server responded with code: ${response.statusCode}`,
++           message: `Request failed: Server responded with code: ${response.status}`,
+          });
+        }
+-     });
++     }, (error) => {
 ```
 
 
@@ -185,19 +230,23 @@ const axios = require('axios');
 const request = require('request');
 ```
 
-**Developer**
-```
-const axios = require('axios');
-```
-
-**LLM (aligned region)**
-```
-const axios = require('axios');
-const RELEASES_URL = 'https://api.github.com/repos/Xzandro/sw-exporter/releases/latest';
+**Developer / reference** (- before, + after)
+```diff
+- const request = require('request');
++ const axios = require('axios');
+  const RELEASES_URL = 'https://api.github.com/repos/Xzandro/sw-exporter/releases/latest';
 ```
 
 
-### request-axios-02#C6: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+- const request = require('request');
++ const axios = require('axios');
+  const RELEASES_URL = 'https://api.github.com/repos/Xzandro/sw-exporter/releases/latest';
+```
+
+
+### request-axios-02#C6: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -206,41 +255,51 @@ const RELEASES_URL = 'https://api.github.com/repos/Xzandro/sw-exporter/releases/
         uri: `${RELEASES_URL}`,
 ```
 
-**Developer**
-```
-      const options = {
-```
-
-**LLM (aligned region)**
-```
-      this.proxy = proxy;
-      let options = {
-        method: 'get',
-        url: `${RELEASES_URL}`,
-        headers: {
+**Developer / reference** (- before, + after)
+```diff
+        this.proxy = proxy;
+-       let options = {
+-         method: 'get',
+-         uri: `${RELEASES_URL}`,
++       const options = {
+          headers: {
 ```
 
 
-### request-axios-02#C7: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+        this.proxy = proxy;
+        let options = {
+          method: 'get',
+-         uri: `${RELEASES_URL}`,
++         url: `${RELEASES_URL}`,
+          headers: {
+```
+
+
+### request-axios-02#C7: not-attempted (suggestion): LLM left these lines exactly as in the original file
 
 **Before**
 ```
 
 ```
 
-**Developer**
-```
-        validateStatus: (status) => status === 200,
-```
-
-**LLM (aligned region)**
-```
-        },
-      };
+**Developer / reference** (- before, + after)
+```diff
+          },
++         validateStatus: (status) => status === 200,
+        };
 ```
 
 
-### request-axios-02#C8: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+          },
+        };
+```
+
+
+### request-axios-02#C8: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -250,136 +309,170 @@ const RELEASES_URL = 'https://api.github.com/repos/Xzandro/sw-exporter/releases/
             let json_body = JSON.parse(body);
 ```
 
-**Developer**
-```
-      axios
-        .get(RELEASES_URL, options)
-        .then(({ data: json_body }) => {
-```
-
-**LLM (aligned region)**
-```
-      let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
-      try {
-        axios(options).catch(() => null).then((response) => {
-          if (response && response.status === 200) {
-            let json_body = response.data;
-            let message;
+**Developer / reference** (- before, + after)
+```diff
+        let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
+-       try {
+-         request(options, (error, response, body) => {
+-           if (!error && response.statusCode === 200) {
+-             let json_body = JSON.parse(body);
++       axios
++         .get(RELEASES_URL, options)
++         .then(({ data: json_body }) => {
+              let message;
 ```
 
 
-### request-axios-02#C9: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+        let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
+        try {
+-         request(options, (error, response, body) => {
+-           if (!error && response.statusCode === 200) {
+-             let json_body = JSON.parse(body);
++         axios(options).catch(() => null).then((response) => {
++           if (response && response.status === 200) {
++             let json_body = response.data;
+              let message;
+```
+
+
+### request-axios-02#C9: not-attempted (suggestion): LLM left these lines exactly as in the original file
 
 **Before**
 ```
           } else {
 ```
 
-**Developer**
-```
-        })
-        .catch((error) => {
-```
-
-**LLM (aligned region)**
-```
-            });
-          } else {
-            proxy.log({
+**Developer / reference** (- before, + after)
+```diff
+              });
+-           } else {
++         })
++         .catch((error) => {
+              proxy.log({
 ```
 
 
-### request-axios-02#C10: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+              });
+            } else {
+              proxy.log({
+```
+
+
+### request-axios-02#C10: excluded (suggestion): developer only renamed an identifier or changed a string literal, unrelated to either library; probably not part of the migration
 
 **Before**
 ```
               message: `${errorMessage}`,
 ```
 
-**Developer**
-```
-            message: `${errorMessage} (${error.message})`,
-```
-
-**LLM (aligned region)**
-```
-              name: this.pluginName,
-              message: `${errorMessage}`,
-            });
+**Developer / reference** (- before, + after)
+```diff
+                name: this.pluginName,
+-               message: `${errorMessage}`,
++             message: `${errorMessage} (${error.message})`,
+              });
 ```
 
 
-### request-axios-02#C11: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+                name: this.pluginName,
+                message: `${errorMessage}`,
+              });
+```
+
+
+### request-axios-02#C11: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
 
 **Before**
 ```
           }
 ```
 
-**Developer**
-```
-        })
-        .finally(() => {
+**Developer / reference** (- before, + after)
+```diff
+              });
+-           }
++         })
++         .finally(() => {
+            config.Config.Plugins[this.pluginName].enabled = false;
 ```
 
-**LLM (aligned region)**
+
+**LLM** (- before, + LLM)
+```diff
+              });
+            }
+            config.Config.Plugins[this.pluginName].enabled = false;
 ```
-            });
-          }
+
+
+### request-axios-02#C12: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+
+**Before**
+```
+      } catch (error) {
+        proxy.log({
+          type: 'error',
+          source: 'plugin',
+          name: this.pluginName,
+          message: `Got this error: ${error.message}`,
+        });
+        config.Config.Plugins[this.pluginName].enabled = false;
+```
+
+**Developer / reference** (- before, + after)
+```diff
+          });
+-       } catch (error) {
+-         proxy.log({
+-           type: 'error',
+-           source: 'plugin',
+-           name: this.pluginName,
+-           message: `Got this error: ${error.message}`,
+-         });
+-         config.Config.Plugins[this.pluginName].enabled = false;
+        }
+```
+
+
+**LLM** (- before, + LLM)
+```diff
+          });
+        } catch (error) {
+          proxy.log({
+            type: 'error',
+            source: 'plugin',
+            name: this.pluginName,
+            message: `Got this error: ${error.message}`,
+          });
           config.Config.Plugins[this.pluginName].enabled = false;
+        }
 ```
 
 
-### request-axios-02#C12: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
-
-**Before**
-```
-      } catch (error) {
-        proxy.log({
-          type: 'error',
-          source: 'plugin',
-          name: this.pluginName,
-          message: `Got this error: ${error.message}`,
-        });
-        config.Config.Plugins[this.pluginName].enabled = false;
-```
-
-**Developer**
-```
-
-```
-
-**LLM (aligned region)**
-```
-        });
-      } catch (error) {
-        proxy.log({
-          type: 'error',
-          source: 'plugin',
-          name: this.pluginName,
-          message: `Got this error: ${error.message}`,
-        });
-        config.Config.Plugins[this.pluginName].enabled = false;
-      }
-```
-
-
-### request-axios-02#C13: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### request-axios-02#C13: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
 
 **Before**
 ```
 };
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+    },
+- };
 ```
 
-```
 
-**LLM (aligned region)**
-```
-  },
-};
+**LLM** (- before, + LLM)
+```diff
+    },
+  };
 ```
 
 

@@ -10,7 +10,7 @@ Pinned: {"@react-native-async-storage/async-storage": {"before": "^3.1.1", "afte
 ## File `web/muzix/store/storage.ts`  (parses: True)
 
 
-### asyncstorage-mmkv-04#C1: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### asyncstorage-mmkv-04#C1: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -21,22 +21,35 @@ function getNativeStorage(): {
 } | null {
 ```
 
-**Developer**
-```
-let _mmkv: any = null;
-function getMMKV(): any {
-  if (_mmkv) return _mmkv;
+**Developer / reference** (- before, + after)
+```diff
+  
+- function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
+- } | null {
++ let _mmkv: any = null;
++ function getMMKV(): any {
++   if (_mmkv) return _mmkv;
+    try {
 ```
 
-**LLM (aligned region)**
+
+**LLM** (- before, + LLM)
+```diff
+  
+- function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
+- } | null {
++ function getNativeStorage(): typeof nativeStorage {
+    try {
 ```
 
-function getNativeStorage(): typeof nativeStorage {
-  try {
-```
 
-
-### asyncstorage-mmkv-04#C2: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### asyncstorage-mmkv-04#C2: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -45,7 +58,21 @@ function getNativeStorage(): typeof nativeStorage {
       return AsyncStorage;
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+    try {
+-     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+-     if (AsyncStorage?.getItem) {
+-       return AsyncStorage;
++     const { createMMKV } = require('react-native-mmkv');
++     _mmkv = createMMKV({ id: 'muzix' });
++     return _mmkv;
++   } catch {
++     return null;
+      }
+```
+
+**Developer actually committed** (wrong for the installed version)
 ```
     const { MMKV } = require('react-native-mmkv');
     _mmkv = new MMKV({ id: 'muzix' });
@@ -54,17 +81,21 @@ function getNativeStorage(): typeof nativeStorage {
     return null;
 ```
 
-**LLM (aligned region)**
-```
-  try {
-    if (!nativeStorage) {
-      const { createMMKV } = require('react-native-mmkv');
-      nativeStorage = createMMKV();
-    }
+**LLM** (- before, + LLM)
+```diff
+    try {
+-     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+-     if (AsyncStorage?.getItem) {
+-       return AsyncStorage;
++     if (!nativeStorage) {
++       const { createMMKV } = require('react-native-mmkv');
++       nativeStorage = createMMKV();
+      }
+… developer-added line(s) also appear elsewhere in the LLM file, line 12, 23
 ```
 
 
-### asyncstorage-mmkv-04#C3: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### asyncstorage-mmkv-04#C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -72,21 +103,26 @@ function getNativeStorage(): typeof nativeStorage {
   return null;
 ```
 
-**Developer**
-```
-
-```
-
-**LLM (aligned region)**
-```
-    return nativeStorage;
-  } catch {}
-  return null;
-}
+**Developer / reference** (- before, + after)
+```diff
+      }
+-   } catch {}
+-   return null;
+  }
 ```
 
 
-### asyncstorage-mmkv-04#C4: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+-     }
++     return nativeStorage;
+    } catch {}
+    return null;
+  }
+```
+
+
+### asyncstorage-mmkv-04#C4: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -97,26 +133,35 @@ function getNativeStorage(): typeof nativeStorage {
       } catch {}
 ```
 
-**Developer**
-```
-    const mmkv = getMMKV();
-    if (mmkv) {
-      return mmkv.getString(key) ?? null;
-```
-
-**LLM (aligned region)**
-```
-    }
-    const native = getNativeStorage();
-    if (native) {
-      try {
-        return native.getString(key) ?? null;
-      } catch {}
-    }
+**Developer / reference** (- before, + after)
+```diff
+      }
+-     const native = getNativeStorage();
+-     if (native) {
+-       try {
+-         return await native.getItem(key);
+-       } catch {}
++     const mmkv = getMMKV();
++     if (mmkv) {
++       return mmkv.getString(key) ?? null;
+      }
 ```
 
 
-### asyncstorage-mmkv-04#C5: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+      }
+      const native = getNativeStorage();
+      if (native) {
+        try {
+-         return await native.getItem(key);
++         return native.getString(key) ?? null;
+        } catch {}
+      }
+```
+
+
+### asyncstorage-mmkv-04#C5: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -126,45 +171,56 @@ function getNativeStorage(): typeof nativeStorage {
         await native.setItem(key, value);
 ```
 
-**Developer**
-```
-    const mmkv = getMMKV();
-    if (mmkv) {
-      mmkv.set(key, value);
-```
-
-**LLM (aligned region)**
-```
-    }
-    const native = getNativeStorage();
-    if (native) {
-      try {
-        native.set(key, value);
-        return;
+**Developer / reference** (- before, + after)
+```diff
+      }
+-     const native = getNativeStorage();
+-     if (native) {
+-       try {
+-         await native.setItem(key, value);
++     const mmkv = getMMKV();
++     if (mmkv) {
++       mmkv.set(key, value);
+          return;
 ```
 
 
-### asyncstorage-mmkv-04#C6: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+      }
+      const native = getNativeStorage();
+      if (native) {
+        try {
+-         await native.setItem(key, value);
++         native.set(key, value);
+          return;
+```
+
+
+### asyncstorage-mmkv-04#C6: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
 
 **Before**
 ```
       } catch {}
 ```
 
-**Developer**
-```
-
-```
-
-**LLM (aligned region)**
-```
-        return;
-      } catch {}
-    }
+**Developer / reference** (- before, + after)
+```diff
+          return;
+-       } catch {}
+      }
 ```
 
 
-### asyncstorage-mmkv-04#C7: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+          return;
+        } catch {}
+      }
+```
+
+
+### asyncstorage-mmkv-04#C7: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -174,41 +230,58 @@ function getNativeStorage(): typeof nativeStorage {
         await native.removeItem(key);
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+      }
+-     const native = getNativeStorage();
+-     if (native) {
+-       try {
+-         await native.removeItem(key);
++     const mmkv = getMMKV();
++     if (mmkv) {
++       mmkv.remove(key);
+          return;
+```
+
+**Developer actually committed** (wrong for the installed version)
 ```
     const mmkv = getMMKV();
     if (mmkv) {
       mmkv.delete(key);
 ```
 
-**LLM (aligned region)**
-```
-    }
-    const native = getNativeStorage();
-    if (native) {
-      try {
-        native.remove(key);
-        return;
+**LLM** (- before, + LLM)
+```diff
+      }
+      const native = getNativeStorage();
+      if (native) {
+        try {
+-         await native.removeItem(key);
++         native.remove(key);
+          return;
 ```
 
 
-### asyncstorage-mmkv-04#C8: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### asyncstorage-mmkv-04#C8: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
 
 **Before**
 ```
       } catch {}
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+          return;
+-       } catch {}
+      }
 ```
 
-```
 
-**LLM (aligned region)**
-```
-        return;
-      } catch {}
-    }
+**LLM** (- before, + LLM)
+```diff
+          return;
+        } catch {}
+      }
 ```
 
 

@@ -17,18 +17,22 @@ Pinned: {"moment": {"before": "2.24.0", "after": null}, "dayjs": {"before": null
 const moment = require('moment')
 ```
 
-**Developer**
+**Developer / reference** (- before, + after)
+```diff
+  const Button = require('../button')
+- const moment = require('moment')
+  const APIUtil = require('../../api-util')
 ```
 
-```
 
-**LLM (aligned region)**
-```
-const Button = require('../button')
-const dayjs = require('dayjs')
-const localizedFormat = require('dayjs/plugin/localizedFormat')
-const relativeTime = require('dayjs/plugin/relativeTime')
-const APIUtil = require('../../api-util')
+**LLM** (- before, + LLM)
+```diff
+  const Button = require('../button')
+- const moment = require('moment')
++ const dayjs = require('dayjs')
++ const localizedFormat = require('dayjs/plugin/localizedFormat')
++ const relativeTime = require('dayjs/plugin/relativeTime')
+  const APIUtil = require('../../api-util')
 ```
 
 
@@ -39,24 +43,29 @@ const APIUtil = require('../../api-util')
 
 ```
 
-**Developer**
-```
-const dayjs = require('dayjs')
-const relativeTime = require('dayjs/plugin/relativeTime')
-dayjs.extend(relativeTime)
-```
-
-**LLM (aligned region)**
-```
-const APIUtil = require('../../api-util')
-
-dayjs.extend(localizedFormat)
-dayjs.extend(relativeTime)
-
+**Developer / reference** (- before, + after)
+```diff
+  const APIUtil = require('../../api-util')
++ const dayjs = require('dayjs')
++ const relativeTime = require('dayjs/plugin/relativeTime')
+  
++ dayjs.extend(relativeTime)
++ 
 ```
 
 
-### moment-dayjs-01#C3: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+  const APIUtil = require('../../api-util')
+  
++ dayjs.extend(localizedFormat)
++ dayjs.extend(relativeTime)
++ 
+… developer-added line(s) also appear elsewhere in the LLM file, line 8, 10
+```
+
+
+### moment-dayjs-01#C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -64,18 +73,25 @@ dayjs.extend(relativeTime)
 				{moment(props.module.updatedAt).fromNow()}.
 ```
 
-**Developer**
-```
-				on <b>{dayjs(props.module.createdAt).format('MMM D, YYYY')}</b> and updated{' '}
-				{dayjs(props.module.updatedAt).fromNow()}.
+**Developer / reference** (- before, + after)
+```diff
+  				</b>{' '}
+- 				on <b>{moment(props.module.createdAt).format('ll')}</b> and updated{' '}
+- 				{moment(props.module.updatedAt).fromNow()}.
++ 				on <b>{dayjs(props.module.createdAt).format('MMM D, YYYY')}</b> and updated{' '}
++ 				{dayjs(props.module.updatedAt).fromNow()}.
+  			</div>
 ```
 
-**LLM (aligned region)**
-```
-				</b>{' '}
-				on <b>{dayjs(props.module.createdAt).format('ll')}</b> and updated{' '}
-				{dayjs(props.module.updatedAt).fromNow()}.
-			</div>
+
+**LLM** (- before, + LLM)
+```diff
+  				</b>{' '}
+- 				on <b>{moment(props.module.createdAt).format('ll')}</b> and updated{' '}
+- 				{moment(props.module.updatedAt).fromNow()}.
++ 				on <b>{dayjs(props.module.createdAt).format('ll')}</b> and updated{' '}
++ 				{dayjs(props.module.updatedAt).fromNow()}.
+  			</div>
 ```
 
 

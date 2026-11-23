@@ -10,51 +10,62 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 ## File `server/services/caldav/index.js`  (parses: True)
 
 
-### moment-dayjs-02#C1: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### moment-dayjs-02#C1: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
   const moment = require('moment');
 ```
 
-**Developer**
-```
-  const dayjs = require('dayjs');
-  const objectSupport = require('dayjs/plugin/objectSupport');
-  const duration = require('dayjs/plugin/duration');
-  const advancedFormat = require('dayjs/plugin/advancedFormat');
-  const isBetween = require('dayjs/plugin/isBetween');
-```
-
-**LLM (aligned region)**
-```
-  const dav = require('dav-request');
-  const dayjs = require('dayjs');
-  const xmlDom = require('xmldom');
+**Developer / reference** (- before, + after)
+```diff
+    const dav = require('dav-request');
+-   const moment = require('moment');
++   const dayjs = require('dayjs');
++   const objectSupport = require('dayjs/plugin/objectSupport');
++   const duration = require('dayjs/plugin/duration');
++   const advancedFormat = require('dayjs/plugin/advancedFormat');
++   const isBetween = require('dayjs/plugin/isBetween');
+    const xmlDom = require('xmldom');
 ```
 
 
-### moment-dayjs-02#C2: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+    const dav = require('dav-request');
+-   const moment = require('moment');
++   const dayjs = require('dayjs');
+    const xmlDom = require('xmldom');
+```
+
+
+### moment-dayjs-02#C2: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom);
 ```
 
-**Developer**
-```
-  dayjs.extend(objectSupport);
-  dayjs.extend(duration);
-  dayjs.extend(advancedFormat);
-  dayjs.extend(isBetween);
-  const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom);
+**Developer / reference** (- before, + after)
+```diff
+  
+-   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom);
++   dayjs.extend(objectSupport);
++   dayjs.extend(duration);
++   dayjs.extend(advancedFormat);
++   dayjs.extend(isBetween);
+  
++   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom);
++ 
 ```
 
-**LLM (aligned region)**
-```
 
-  const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom);
-
+**LLM** (- before, + LLM)
+```diff
+  
+-   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom);
++   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom);
+  
 ```
 
 
@@ -87,87 +98,107 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 ## File `server/services/caldav/lib/calendar/calendar.formaters.js`  (parses: True)
 
 
-### moment-dayjs-02#C3: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+### moment-dayjs-02#C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
   let startDate = this.moment(event.start);
 ```
 
-**Developer**
-```
-  let startDate = this.dayjs(event.start);
-```
-
-**LLM (aligned region)**
-```
-function formatRecurringEvents(event, gladysCalendar) {
-  let startDate = dayjs(event.start);
-  let endDate;
+**Developer / reference** (- before, + after)
+```diff
+  function formatRecurringEvents(event, gladysCalendar) {
+-   let startDate = this.moment(event.start);
++   let startDate = this.dayjs(event.start);
+    let endDate;
 ```
 
 
-### moment-dayjs-02#C4: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+  function formatRecurringEvents(event, gladysCalendar) {
+-   let startDate = this.moment(event.start);
++   let startDate = dayjs(event.start);
+    let endDate;
+```
+
+
+### moment-dayjs-02#C4: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     endDate = this.moment(event.end);
 ```
 
-**Developer**
-```
-    endDate = this.dayjs(event.end);
-```
-
-**LLM (aligned region)**
-```
-  if (event.end) {
-    endDate = dayjs(event.end);
-  } else if (event.duration) {
+**Developer / reference** (- before, + after)
+```diff
+    if (event.end) {
+-     endDate = this.moment(event.end);
++     endDate = this.dayjs(event.end);
+    } else if (event.duration) {
 ```
 
 
-### moment-dayjs-02#C5: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+    if (event.end) {
+-     endDate = this.moment(event.end);
++     endDate = dayjs(event.end);
+    } else if (event.duration) {
+```
+
+
+### moment-dayjs-02#C5: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     endDate = this.moment(event.start).add(this.moment.duration(event.duration));
 ```
 
-**Developer**
-```
-    endDate = this.dayjs(event.start).add(this.dayjs.duration(event.duration));
-```
-
-**LLM (aligned region)**
-```
-  } else if (event.duration) {
-    endDate = dayjs(event.start).add(dayjs.duration(event.duration));
-  } else {
+**Developer / reference** (- before, + after)
+```diff
+    } else if (event.duration) {
+-     endDate = this.moment(event.start).add(this.moment.duration(event.duration));
++     endDate = this.dayjs(event.start).add(this.dayjs.duration(event.duration));
+    } else {
 ```
 
 
-### moment-dayjs-02#C6: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+    } else if (event.duration) {
+-     endDate = this.moment(event.start).add(this.moment.duration(event.duration));
++     endDate = dayjs(event.start).add(dayjs.duration(event.duration));
+    } else {
+```
+
+
+### moment-dayjs-02#C6: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     endDate = this.moment(event.start).add(1, 'days');
 ```
 
-**Developer**
-```
-    endDate = this.dayjs(event.start).add(1, 'days');
-```
-
-**LLM (aligned region)**
-```
-  } else {
-    endDate = dayjs(event.start).add(1, 'days');
-  }
+**Developer / reference** (- before, + after)
+```diff
+    } else {
+-     endDate = this.moment(event.start).add(1, 'days');
++     endDate = this.dayjs(event.start).add(1, 'days');
+    }
 ```
 
 
-### moment-dayjs-02#C7: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+    } else {
+-     endDate = this.moment(event.start).add(1, 'days');
++     endDate = dayjs(event.start).add(1, 'days');
+    }
+```
+
+
+### moment-dayjs-02#C7: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -175,18 +206,25 @@ function formatRecurringEvents(event, gladysCalendar) {
   const rangeEnd = this.moment().add(2, 'years');
 ```
 
-**Developer**
-```
-  const rangeStart = this.dayjs().subtract(1, 'years');
-  const rangeEnd = this.dayjs().add(2, 'years');
+**Developer / reference** (- before, + after)
+```diff
+  
+-   const rangeStart = this.moment().subtract(1, 'years');
+-   const rangeEnd = this.moment().add(2, 'years');
++   const rangeStart = this.dayjs().subtract(1, 'years');
++   const rangeEnd = this.dayjs().add(2, 'years');
+  
 ```
 
-**LLM (aligned region)**
-```
 
-  const rangeStart = dayjs().subtract(1, 'years');
-  const rangeEnd = dayjs().add(2, 'years');
-
+**LLM** (- before, + LLM)
+```diff
+  
+-   const rangeStart = this.moment().subtract(1, 'years');
+-   const rangeEnd = this.moment().add(2, 'years');
++   const rangeStart = dayjs().subtract(1, 'years');
++   const rangeEnd = dayjs().add(2, 'years');
+  
 ```
 
 
@@ -197,60 +235,74 @@ function formatRecurringEvents(event, gladysCalendar) {
     event.recurrences.forEach((r) => {
 ```
 
-**Developer**
-```
-    Object.keys(event.recurrences).forEach((r) => {
-```
-
-**LLM (aligned region)**
-```
-  if (event.recurrences !== undefined) {
-    event.recurrences.forEach((r) => {
-      // Only add dates that weren't already in the range we added from the rrule so that
+**Developer / reference** (- before, + after)
+```diff
+    if (event.recurrences !== undefined) {
+-     event.recurrences.forEach((r) => {
++     Object.keys(event.recurrences).forEach((r) => {
+        // Only add dates that weren't already in the range we added from the rrule so that
 ```
 
 
-### moment-dayjs-02#C9: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+    if (event.recurrences !== undefined) {
+      event.recurrences.forEach((r) => {
+        // Only add dates that weren't already in the range we added from the rrule so that
+```
+
+
+### moment-dayjs-02#C9: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
       if (this.moment(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {
 ```
 
-**Developer**
-```
-      if (this.dayjs(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {
-```
-
-**LLM (aligned region)**
-```
-      // we don't double-add those events.
-      if (dayjs(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {
-        dates.push(new Date(r));
+**Developer / reference** (- before, + after)
+```diff
+        // we don't double-add those events.
+-       if (this.moment(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {
++       if (this.dayjs(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {
+          dates.push(new Date(r));
 ```
 
 
-### moment-dayjs-02#C10: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+        // we don't double-add those events.
+-       if (this.moment(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {
++       if (dayjs(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {
+          dates.push(new Date(r));
+```
+
+
+### moment-dayjs-02#C10: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     startDate = this.moment(date);
 ```
 
-**Developer**
-```
-    startDate = this.dayjs(date);
-```
-
-**LLM (aligned region)**
-```
-
-    startDate = dayjs(date);
-
+**Developer / reference** (- before, + after)
+```diff
+  
+-     startDate = this.moment(date);
++     startDate = this.dayjs(date);
+  
 ```
 
 
-### moment-dayjs-02#C11: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+  
+-     startDate = this.moment(date);
++     startDate = dayjs(date);
+  
+```
+
+
+### moment-dayjs-02#C11: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -258,42 +310,54 @@ function formatRecurringEvents(event, gladysCalendar) {
       curDuration = parseInt(this.moment(curEvent.end).format('x'), 10) - parseInt(startDate.format('x'), 10);
 ```
 
-**Developer**
-```
-      startDate = this.dayjs(curEvent.start);
-      curDuration = parseInt(this.dayjs(curEvent.end).format('x'), 10) - parseInt(startDate.format('x'), 10);
-```
-
-**LLM (aligned region)**
-```
-      curEvent = curEvent.recurrences[dateLookupKey];
-      startDate = dayjs(curEvent.start);
-      curDuration = dayjs(curEvent.end).valueOf() - startDate.valueOf();
-      if (curEvent.status === 'CANCELLED') {
+**Developer / reference** (- before, + after)
+```diff
+        curEvent = curEvent.recurrences[dateLookupKey];
+-       startDate = this.moment(curEvent.start);
+-       curDuration = parseInt(this.moment(curEvent.end).format('x'), 10) - parseInt(startDate.format('x'), 10);
++       startDate = this.dayjs(curEvent.start);
++       curDuration = parseInt(this.dayjs(curEvent.end).format('x'), 10) - parseInt(startDate.format('x'), 10);
+        if (curEvent.status === 'CANCELLED') {
 ```
 
 
-### moment-dayjs-02#C12: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+        curEvent = curEvent.recurrences[dateLookupKey];
+-       startDate = this.moment(curEvent.start);
+-       curDuration = parseInt(this.moment(curEvent.end).format('x'), 10) - parseInt(startDate.format('x'), 10);
++       startDate = dayjs(curEvent.start);
++       curDuration = dayjs(curEvent.end).valueOf() - startDate.valueOf();
+        if (curEvent.status === 'CANCELLED') {
+```
+
+
+### moment-dayjs-02#C12: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
     endDate = this.moment(parseInt(startDate.format('x'), 10) + curDuration, 'x');
 ```
 
-**Developer**
-```
-    endDate = this.dayjs(parseInt(startDate.format('x'), 10) + curDuration, 'x');
-```
-
-**LLM (aligned region)**
-```
-    const recurrenceTitle = curEvent.summary;
-    endDate = dayjs(startDate.valueOf() + curDuration);
-
+**Developer / reference** (- before, + after)
+```diff
+      const recurrenceTitle = curEvent.summary;
+-     endDate = this.moment(parseInt(startDate.format('x'), 10) + curDuration, 'x');
++     endDate = this.dayjs(parseInt(startDate.format('x'), 10) + curDuration, 'x');
+  
 ```
 
 
-### moment-dayjs-02#C13: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+      const recurrenceTitle = curEvent.summary;
+-     endDate = this.moment(parseInt(startDate.format('x'), 10) + curDuration, 'x');
++     endDate = dayjs(startDate.valueOf() + curDuration);
+  
+```
+
+
+### moment-dayjs-02#C13: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -301,38 +365,50 @@ function formatRecurringEvents(event, gladysCalendar) {
         endDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
 ```
 
-**Developer**
-```
-        startDate = startDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
-        endDate = endDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
-```
-
-**LLM (aligned region)**
-```
-      if (newEvent.full_day) {
-        startDate = startDate.startOf('day');
-        endDate = endDate.startOf('day');
-      }
+**Developer / reference** (- before, + after)
+```diff
+        if (newEvent.full_day) {
+-         startDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
+-         endDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
++         startDate = startDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
++         endDate = endDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
+        }
 ```
 
 
-### moment-dayjs-02#C14: alternative (suggestion): developer lines not found verbatim; check whether LLM code is equivalent
+**LLM** (- before, + LLM)
+```diff
+        if (newEvent.full_day) {
+-         startDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
+-         endDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
++         startDate = startDate.startOf('day');
++         endDate = endDate.startOf('day');
+        }
+```
+
+
+### moment-dayjs-02#C14: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
         Number.isInteger(this.moment(caldavEvent.end).diff(this.moment(caldavEvent.start), 'days', true))
 ```
 
-**Developer**
-```
-        Number.isInteger(this.dayjs(caldavEvent.end).diff(this.dayjs(caldavEvent.start), 'days', true))
+**Developer / reference** (- before, + after)
+```diff
+          caldavEvent.start.tz === undefined &&
+-         Number.isInteger(this.moment(caldavEvent.end).diff(this.moment(caldavEvent.start), 'days', true))
++         Number.isInteger(this.dayjs(caldavEvent.end).diff(this.dayjs(caldavEvent.start), 'days', true))
+        ) {
 ```
 
-**LLM (aligned region)**
-```
-        caldavEvent.start.tz === undefined &&
-        Number.isInteger(dayjs(caldavEvent.end).diff(dayjs(caldavEvent.start), 'days', true))
-      ) {
+
+**LLM** (- before, + LLM)
+```diff
+          caldavEvent.start.tz === undefined &&
+-         Number.isInteger(this.moment(caldavEvent.end).diff(this.moment(caldavEvent.start), 'days', true))
++         Number.isInteger(dayjs(caldavEvent.end).diff(dayjs(caldavEvent.start), 'days', true))
+        ) {
 ```
 
 
@@ -481,16 +557,21 @@ function formatRecurringEvents(event, gladysCalendar) {
 const CalDAVHandler = function CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom) {
 ```
 
-**Developer**
-```
-const CalDAVHandler = function CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom) {
+**Developer / reference** (- before, + after)
+```diff
+  
+- const CalDAVHandler = function CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom) {
++ const CalDAVHandler = function CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom) {
+    this.gladys = gladys;
 ```
 
-**LLM (aligned region)**
-```
 
-const CalDAVHandler = function CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom) {
-  this.gladys = gladys;
+**LLM** (- before, + LLM)
+```diff
+  
+- const CalDAVHandler = function CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom) {
++ const CalDAVHandler = function CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom) {
+    this.gladys = gladys;
 ```
 
 
@@ -501,16 +582,21 @@ const CalDAVHandler = function CalDAVHandler(gladys, serviceId, ical, dav, dayjs
   this.moment = moment;
 ```
 
-**Developer**
-```
-  this.dayjs = dayjs;
+**Developer / reference** (- before, + after)
+```diff
+    this.dav = dav;
+-   this.moment = moment;
++   this.dayjs = dayjs;
+    this.xmlDom = xmlDom;
 ```
 
-**LLM (aligned region)**
-```
-  this.dav = dav;
-  this.dayjs = dayjs;
-  this.xmlDom = xmlDom;
+
+**LLM** (- before, + LLM)
+```diff
+    this.dav = dav;
+-   this.moment = moment;
++   this.dayjs = dayjs;
+    this.xmlDom = xmlDom;
 ```
 
 
