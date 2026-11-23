@@ -92,7 +92,6 @@ const request = require('request');
 +     axios(options).then((response) => {
 +       if (response.status === 200) {
 +         proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
-… `axios` is defined by the LLM at line 1: const axios = require('axios');
 ```
 
 
@@ -155,7 +154,6 @@ const request = require('request');
         }
 -     });
 +     }, (error) => {
-… `axios` is defined by the LLM at line 1: const axios = require('axios');
 ```
 
 
@@ -301,7 +299,6 @@ const request = require('request');
 +           if (response && response.status === 200) {
 +             let json_body = response.data;
               let message;
-… `axios` is defined by the LLM at line 1: const axios = require('axios');
 ```
 
 

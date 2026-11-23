@@ -232,3 +232,8 @@ Checked each repo at the migration commit (package.json deps, test framework, te
   `migration-equivalent` (the LLM's version of a developer change placed elsewhere, e.g. MMKV-04 Astra's
   `let nativeStorage = null` ≙ developer's `let _mmkv = null`); not penalised. The review page now shows a live
   suggested status on each migration card, computed from the reviewer's own labels in that view.
+- PI question (Obojobo C3): why did the LLM keep `format('ll')`? Checked dayjs 1.8.22 (lockfile):
+  localizedFormat supports `l{1,4}`; `ll` = `LL` with the month shortened = `MMM D, YYYY`, identical to the
+  developer's hand-written format in English. Both models import and extend localizedFormat → `alternative`
+  (locale-aware like moment; the developer's choice avoids the plugin, matching the commit's bundle-size goal).
+  Removed noisy "defined by the LLM" notes for import/require lines.

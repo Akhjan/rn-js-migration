@@ -488,7 +488,6 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
           fnRequestCallback(oError, oResponse);
       });
   
-… `axios` is defined by the LLM at line 3: const axios = require("axios");
 ```
 
 

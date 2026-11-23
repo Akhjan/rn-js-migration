@@ -62,9 +62,6 @@ const moment = require('moment')
 + dayjs.extend(relativeTime)
 + 
 … developer-added line(s) also appear elsewhere in the LLM file, line 8, 10
-… `dayjs` is defined by the LLM at line 8: const dayjs = require('dayjs')
-… `localizedFormat` is defined by the LLM at line 9: const localizedFormat = require('dayjs/plugin/localizedFormat')
-… `relativeTime` is defined by the LLM at line 10: const relativeTime = require('dayjs/plugin/relativeTime')
 ```
 
 
@@ -95,7 +92,6 @@ const moment = require('moment')
 + 				on <b>{dayjs(props.module.createdAt).format('ll')}</b> and updated{' '}
 + 				{dayjs(props.module.updatedAt).fromNow()}.
   			</div>
-… `dayjs` is defined by the LLM at line 8: const dayjs = require('dayjs')
 ```
 
 

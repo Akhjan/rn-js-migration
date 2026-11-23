@@ -491,6 +491,8 @@ def main():
                         for n, x in enumerate(ll):
                             if win_lo <= n < win_hi:
                                 continue
+                            if re.search(r"require\(|^\s*import\b", x):
+                                continue  # library imports have their own card; a note here is noise
                             for m in DECL.finditer(x):
                                 if m.group(1) in used and m.group(1) not in before_decls:
                                     llm_diff += f"\n\u2026 `{m.group(1)}` is defined by the LLM at line {n + 1}: {x.strip()}"

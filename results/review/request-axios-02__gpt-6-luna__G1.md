@@ -91,7 +91,6 @@ const request = require('request');
 +         if (response.status === 200) {
 +           proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
 … developer-added line(s) also appear elsewhere in the LLM file, line 39
-… `axios` is defined by the LLM at line 1: const axios = require('axios');
 ```
 
 
@@ -166,7 +165,6 @@ const request = require('request');
 +           proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
 +         }
 +       });
-… `axios` is defined by the LLM at line 1: const axios = require('axios');
 ```
 
 
@@ -315,7 +313,6 @@ const request = require('request');
 +           .then((response) => {
 +             let json_body = response.data;
               let message;
-… `axios` is defined by the LLM at line 1: const axios = require('axios');
 ```
 
 
