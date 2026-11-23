@@ -1,0 +1,15 @@
+{
+ "files": {
+  "before.ts": "after_ref.ts"
+ },
+ "reason": "react-native-mmkv 4.3.2 is installed at this commit (lockfile). In v4, MMKV is exported only as a type, instances come from createMMKV(), and keys are removed with remove(); delete() does not exist.",
+ "evidence": "File at the repository's HEAD uses storage.remove().",
+ "replacements": [
+  {
+   "old": "storage.delete(STORAGE_KEY);",
+   "new": "storage.remove(STORAGE_KEY);",
+   "count": 1
+  }
+ ],
+ "note": "Version-corrected reference made by the study authors; only the listed API names differ from the developer's commit."
+}
