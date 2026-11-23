@@ -261,3 +261,11 @@ PI questions: why did the developer import and extend four plugins when the LLM 
     `isBetween is not a function`, `RangeError: Invalid time value` (from `format('x')` → "x" → NaN).
 - Finding: the existing tests would pass Luna's broken migration. A silent failure that type-checks *and* passes
   the project's tests, caught only by running with production wiring.
+- PI question (moment-dayjs-04 githunt): developer removed `.clone()`, Astra kept it. Ran all three forms against
+  dayjs 1.11.20 (lockfile): developer `to.subtract(1,'day')`, Astra `to.clone().subtract(1,'days')` (r1–r3 identical),
+  Luna `to.subtract(1,'days')` give identical results for day/week/month/year; `to` stays unchanged in all; dayjs
+  keeps `clone()` for moment compatibility and accepts plural units; `diff(…,'hours')` = `diff(…,'hour')`. In moment,
+  `.clone()` was needed because `subtract` mutates; in dayjs every operation returns a new object, so it is
+  redundant but harmless. Astra kept it per the "do not refactor" instruction; the developer's commit message says it
+  removed clone because "dayjs is immutable by default". Label: alternative. (The dangerous direction is the reverse:
+  moment code that relied on mutation without reassignment, e.g. Gladys C13 `startDate.set(...)`.)
