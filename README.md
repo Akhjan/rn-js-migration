@@ -52,7 +52,7 @@ Identical for all runs: [prompts/migration_prompt.txt](prompts/migration_prompt.
 - [x] Phase 1: scaffold
 - [x] Phase 2: collection: 10 migrations kept + 2 reserve
 - [x] Phase 3: LLM runs: gpt-6.2-astra (frontier, 3 runs) + gpt-6-luna (small, temperature 0); 60 calls, $1.51
-- [ ] Phase 4: scoring: automatic part done (`results/manual_review.csv`, `results/review/`); **manual review pending**
+- [ ] Phase 4: scoring: automatic part done (`results/manual_review.csv`, `results/review/`); **manual review pending** in the review page (`tools/review/`, see SCORING.md §4)
 - [ ] Phase 5: results: preliminary `results/summary.md` generated; final after manual review (`npm run summarize`)
 
 See [LOG.md](LOG.md) for decisions and problems.

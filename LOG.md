@@ -180,3 +180,11 @@ Checked each repo at the migration commit (package.json deps, test framework, te
 - summary.md fix: the first draft counted *suggested* `alternative` labels as correct (showing 100%). Now
   unreviewed rows are reported as **pending**, silent failures as **candidates**, and the report is marked
   PRELIMINARY until all suggestion rows have final labels.
+
+## 2026-11-23: Review page for the manual labelling
+- `tools/review/index.html` + `tools/review/data.json` (built by `scripts/build_review_page.py`): one card
+  per review item, labels saved to the page's database as they are set; published privately on claude.ai.
+- `scripts/import_labels.py` writes exported labels into the `final_*` columns of manual_review.csv.
+- score.py: item_ids are now unique (6 ids were duplicated, e.g. two version-drift candidates on one output,
+  now suffixed `|1`, `|2`), and re-running scoring keeps existing final labels (tested by round trip).
+- Storage check: wrote, listed and deleted one probe document in the page's `labels` collection.

@@ -416,7 +416,31 @@ def main():
     cols = ["item_id", "migration", "model", "runs", "output_group", "file", "item_type", "change_id",
             "developer_code", "llm_code", "suggested_label", "suggested_reason", "label_status",
             "final_label", "final_silent_failure", "final_silent_type", "reviewer_notes"]
-    with open(os.path.join(RES, "manual_review.csv"), "w", newline="") as fh:
+    # unique item ids: number repeated ids (e.g. two version-drift candidates on one output)
+    seen_ids = collections.Counter()
+    for r in review:
+        seen_ids[r["item_id"]] += 1
+        if seen_ids[r["item_id"]] > 1 or sum(1 for x in review if x["item_id"] == r["item_id"]) > 1:
+            r["item_id"] = f"{r['item_id']}|{seen_ids[r['item_id']]}"
+    # keep labels already entered: re-running scoring must not wipe the reviewer's work
+    final_cols = ["final_label", "final_silent_failure", "final_silent_type", "reviewer_notes"]
+    path = os.path.join(RES, "manual_review.csv")
+    previous = {}
+    if os.path.exists(path):
+        for r in csv.DictReader(open(path)):
+            if any(r.get(c, "").strip() for c in final_cols):
+                previous[r["item_id"]] = {c: r.get(c, "") for c in final_cols}
+    kept = 0
+    for r in review:
+        if r["item_id"] in previous:
+            r.update(previous.pop(r["item_id"])); kept += 1
+    if previous:
+        orphan = os.path.join(RES, "orphaned_labels.json")
+        json.dump(previous, open(orphan, "w"), indent=1)
+        print(f"WARNING: {len(previous)} labelled items no longer exist; saved to {orphan}")
+    if kept:
+        print(f"kept {kept} existing labels")
+    with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         for r in review:

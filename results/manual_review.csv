@@ -1,6 +1,6 @@
 item_id,migration,model,runs,output_group,file,item_type,change_id,developer_code,llm_code,suggested_label,suggested_reason,label_status,final_label,final_silent_failure,final_silent_type,reviewer_notes
-asyncstorage-mmkv-01|developer|silent,asyncstorage-mmkv-01,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.1.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
-asyncstorage-mmkv-01|developer|silent,asyncstorage-mmkv-01,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.1.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
+asyncstorage-mmkv-01|developer|silent|1,asyncstorage-mmkv-01,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.1.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
+asyncstorage-mmkv-01|developer|silent|2,asyncstorage-mmkv-01,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.1.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
 asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C1,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C1,"- import AsyncStorage from '@react-native-async-storage/async-storage';
 + import {MMKV} from 'react-native-mmkv';
 + const mmkv = new MMKV({id: 'rc-storage'});","import { MMKV } from 'react-native-mmkv';
@@ -47,8 +47,8 @@ asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C8,asyncstorage-mmkv-01,
     storageInstance.delete(KEYS.USER);
     storageInstance.delete(KEYS.REMEMBER_ME);
   },",alternative,developer lines not found verbatim; check whether LLM code is equivalent,suggestion,,,,
-asyncstorage-mmkv-01|gpt-6-luna|G1|silent|version-drift,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,,silent-failure,,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.1.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
-asyncstorage-mmkv-01|gpt-6-luna|G1|silent|version-drift,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,,silent-failure,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.1.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
+asyncstorage-mmkv-01|gpt-6-luna|G1|silent|version-drift|1,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,,silent-failure,,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.1.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
+asyncstorage-mmkv-01|gpt-6-luna|G1|silent|version-drift|2,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,,silent-failure,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.1.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
 asyncstorage-mmkv-01|gpt-6-luna|G1|migration,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,,migration,,,,partially-correct,0/8 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C1,asyncstorage-mmkv-01,gpt-6.2-astra,"r1,r2,r3",G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C1,"- import AsyncStorage from '@react-native-async-storage/async-storage';
 + import {MMKV} from 'react-native-mmkv';
@@ -258,8 +258,8 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G3|asyncstorage-mmkv-02#C4,asyncstorage-mmkv-
     },
     autoRefreshToken: true,",alternative,developer lines not found verbatim; check whether LLM code is equivalent,suggestion,,,,
 asyncstorage-mmkv-02|gpt-6.2-astra|G3|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r3,G3,,migration,,,,partially-correct,2/4 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
-asyncstorage-mmkv-03|developer|silent,asyncstorage-mmkv-03,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.3.1 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
-asyncstorage-mmkv-03|developer|silent,asyncstorage-mmkv-03,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.1 pinned; v4 instance has remove(), no delete()",suggestion,,,,
+asyncstorage-mmkv-03|developer|silent|1,asyncstorage-mmkv-03,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.3.1 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
+asyncstorage-mmkv-03|developer|silent|2,asyncstorage-mmkv-03,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.1 pinned; v4 instance has remove(), no delete()",suggestion,,,,
 asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-03,gpt-6-luna,r1,G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C1,"- import AsyncStorage from '@react-native-async-storage/async-storage';
 + import { MMKV } from 'react-native-mmkv';","import { persist, createJSONStorage } from 'zustand/middleware';
 import { createMMKV } from 'react-native-mmkv';
@@ -349,8 +349,8 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-
       })),
     },",alternative,developer lines not found verbatim; check whether LLM code is equivalent,suggestion,,,,
 asyncstorage-mmkv-03|gpt-6.2-astra|G2|migration,asyncstorage-mmkv-03,gpt-6.2-astra,r3,G2,,migration,,,,partially-correct,0/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
-asyncstorage-mmkv-04|developer|silent,asyncstorage-mmkv-04,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.3.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
-asyncstorage-mmkv-04|developer|silent,asyncstorage-mmkv-04,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
+asyncstorage-mmkv-04|developer|silent|1,asyncstorage-mmkv-04,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.3.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
+asyncstorage-mmkv-04|developer|silent|2,asyncstorage-mmkv-04,DEVELOPER,,,,silent-failure (developer),,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
 asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C1,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1,"- function getNativeStorage(): {
 -   getItem: (key: string) => Promise<string | null>;
 -   setItem: (key: string, value: string) => Promise<void>;
@@ -430,8 +430,8 @@ asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-04,
 + ","        return;
       } catch {}
     }",alternative,developer lines not found verbatim; check whether LLM code is equivalent,suggestion,,,,
-asyncstorage-mmkv-04|gpt-6-luna|G1|silent|version-drift,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,,silent-failure,,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.3.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
-asyncstorage-mmkv-04|gpt-6-luna|G1|silent|version-drift,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,,silent-failure,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
+asyncstorage-mmkv-04|gpt-6-luna|G1|silent|version-drift|1,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,,silent-failure,,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.3.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
+asyncstorage-mmkv-04|gpt-6-luna|G1|silent|version-drift|2,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,,silent-failure,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
 asyncstorage-mmkv-04|gpt-6-luna|G1|migration,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,,migration,,,,partially-correct,0/8 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C1,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1,"- function getNativeStorage(): {
 -   getItem: (key: string) => Promise<string | null>;
@@ -789,9 +789,9 @@ moment-dayjs-02|gpt-6-luna|G1|moment-dayjs-02#C16,moment-dayjs-02,gpt-6-luna,r1,
 +   this.dayjs = dayjs;","  this.dav = dav;
   this.dayjs = dayjs;
   this.xmlDom = xmlDom;",exact,all developer-added lines present; removed lines gone,auto,,,,
-moment-dayjs-02|gpt-6-luna|G1|silent|missing-plugin/config,moment-dayjs-02,gpt-6-luna,r1,G1,,silent-failure,,,,missing-plugin/config,duration() needs dayjs plugin `duration` (not imported+extended in migrated files),suggestion,,,,
-moment-dayjs-02|gpt-6-luna|G1|silent|missing-plugin/config,moment-dayjs-02,gpt-6-luna,r1,G1,,silent-failure,,,,missing-plugin/config,isBetween() needs dayjs plugin `isBetween` (not imported+extended in migrated files),suggestion,,,,
-moment-dayjs-02|gpt-6-luna|G1|silent|missing-plugin/config,moment-dayjs-02,gpt-6-luna,r1,G1,,silent-failure,,,,missing-plugin/config,format('x') uses an advancedFormat token; needs `advancedFormat`,suggestion,,,,
+moment-dayjs-02|gpt-6-luna|G1|silent|missing-plugin/config|1,moment-dayjs-02,gpt-6-luna,r1,G1,,silent-failure,,,,missing-plugin/config,duration() needs dayjs plugin `duration` (not imported+extended in migrated files),suggestion,,,,
+moment-dayjs-02|gpt-6-luna|G1|silent|missing-plugin/config|2,moment-dayjs-02,gpt-6-luna,r1,G1,,silent-failure,,,,missing-plugin/config,isBetween() needs dayjs plugin `isBetween` (not imported+extended in migrated files),suggestion,,,,
+moment-dayjs-02|gpt-6-luna|G1|silent|missing-plugin/config|3,moment-dayjs-02,gpt-6-luna,r1,G1,,silent-failure,,,,missing-plugin/config,format('x') uses an advancedFormat token; needs `advancedFormat`,suggestion,,,,
 moment-dayjs-02|gpt-6-luna|G1|migration,moment-dayjs-02,gpt-6-luna,r1,G1,,migration,,,,partially-correct,11/16 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C1,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/index.js,dev-change,moment-dayjs-02#C1,"-   const moment = require('moment');
 +   const dayjs = require('dayjs');
