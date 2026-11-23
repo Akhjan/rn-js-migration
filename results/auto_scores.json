@@ -217,8 +217,8 @@
           "  },",
           "};"
          ],
-         "label": "non-refactoring",
-         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+         "label": "migration-equivalent",
+         "reason": "uses the target library; probably the LLM's version of a developer change placed elsewhere (check)"
         }
        ],
        "silent": [
@@ -274,8 +274,8 @@
           "",
           "const storage = createMMKV();"
          ],
-         "label": "non-refactoring",
-         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+         "label": "migration-equivalent",
+         "reason": "uses the target library; probably the LLM's version of a developer change placed elsewhere (check)"
         }
        ],
        "silent": [],
@@ -612,8 +612,8 @@
          "added": [
           "let nativeStorage: ReturnType<typeof import('react-native-mmkv').createMMKV> | null = null;"
          ],
-         "label": "non-refactoring",
-         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+         "label": "migration-equivalent",
+         "reason": "uses the target library; probably the LLM's version of a developer change placed elsewhere (check)"
         }
        ],
        "silent": [],
@@ -725,8 +725,8 @@
          "added": [
           "let nativeStorage: import('react-native-mmkv').MMKV | null = null;"
          ],
-         "label": "non-refactoring",
-         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+         "label": "migration-equivalent",
+         "reason": "uses the target library; probably the LLM's version of a developer change placed elsewhere (check)"
         }
        ],
        "silent": [],
@@ -1083,8 +1083,8 @@
           "dayjs.extend(isBetween);",
           ""
          ],
-         "label": "non-refactoring",
-         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+         "label": "migration-equivalent",
+         "reason": "uses the target library; probably the LLM's version of a developer change placed elsewhere (check)"
         },
         {
          "removed": [
@@ -1411,8 +1411,8 @@
           "dayjs.extend(diff);",
           ""
          ],
-         "label": "non-refactoring",
-         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+         "label": "migration-equivalent",
+         "reason": "uses the target library; probably the LLM's version of a developer change placed elsewhere (check)"
         }
        ],
        "silent": [],

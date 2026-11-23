@@ -424,7 +424,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 ```
 
 
-### Extra LLM change E1: non-refactoring: LLM changed code the developer did not touch; check if needed for migration
+### Extra LLM change E1: migration-equivalent: uses the target library; probably the LLM's version of a developer change placed elsewhere (check)
 
 ```diff
 

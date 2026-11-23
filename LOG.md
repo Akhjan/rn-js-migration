@@ -227,3 +227,8 @@ Checked each repo at the migration commit (package.json deps, test framework, te
   Two wrong merges in a first pass were fixed (same-named locals in different methods in MMKV-04; a merge
   swallowing Gladys' excluded non-migration change). Cards now note when the LLM uses a name it defined elsewhere.
 - Labels: 22 of the PI's 23 saved labels still match; the one on MMKV-02 Astra C3 (now C3+C4) was removed.
+- Migration-status rule agreed with the PI (written into SCORING.md): names the developer changed but the LLM
+  kept are not LLM extra changes (the prompt forbids refactoring). New extra-change label
+  `migration-equivalent` (the LLM's version of a developer change placed elsewhere, e.g. MMKV-04 Astra's
+  `let nativeStorage = null` ≙ developer's `let _mmkv = null`); not penalised. The review page now shows a live
+  suggested status on each migration card, computed from the reviewer's own labels in that view.

@@ -289,7 +289,7 @@ function getNativeStorage(): {
 ```
 
 
-### Extra LLM change E1: non-refactoring: LLM changed code the developer did not touch; check if needed for migration
+### Extra LLM change E1: migration-equivalent: uses the target library; probably the LLM's version of a developer change placed elsewhere (check)
 
 ```diff
 

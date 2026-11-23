@@ -244,7 +244,7 @@ asyncstorage-mmkv-02|gpt-6-luna|G1|before.ts|E1,asyncstorage-mmkv-02,gpt-6-luna,
 +   removeItem: async (key: string) => {
 +     storage.delete(key);
 +   },
-+ };",,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
++ };",,,migration-equivalent,uses the target library; probably the LLM's version of a developer change placed elsewhere (check),suggestion,,,,
 asyncstorage-mmkv-02|gpt-6-luna|G1|silent|version-drift,asyncstorage-mmkv-02,gpt-6-luna,r1,G1,,silent-failure,,,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.1 pinned; v4 instance has remove(), no delete()",suggestion,,,,
 asyncstorage-mmkv-02|gpt-6-luna|G1|migration,asyncstorage-mmkv-02,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-02|gpt-6.2-astra|G1|asyncstorage-mmkv-02#C1,asyncstorage-mmkv-02,gpt-6.2-astra,r1,G1,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C1,"  import { createClient } from '@supabase/supabase-js';
@@ -298,7 +298,7 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G1|asyncstorage-mmkv-02#C3+C4,asyncstorage-mm
 … `storage` is defined by the LLM at line 7: const storage = createMMKV();",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-02|gpt-6.2-astra|G1|before.ts|E1,asyncstorage-mmkv-02,gpt-6.2-astra,r1,G1,apps/mobile-app/lib/supabase.ts,extra-change,,"  (developer left these lines unchanged)
 ","+ 
-+ const storage = createMMKV();",,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
++ const storage = createMMKV();",,,migration-equivalent,uses the target library; probably the LLM's version of a developer change placed elsewhere (check),suggestion,,,,
 asyncstorage-mmkv-02|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r1,G1,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-02|gpt-6.2-astra|G2|asyncstorage-mmkv-02#C1,asyncstorage-mmkv-02,gpt-6.2-astra,r2,G2,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C1,"  import { createClient } from '@supabase/supabase-js';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -1079,7 +1079,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-
         } catch {}
       }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G1|before.ts|E1,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,web/muzix/store/storage.ts,extra-change,,"  (developer left these lines unchanged)
-",+ let nativeStorage: ReturnType<typeof import('react-native-mmkv').createMMKV> | null = null;,,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
+",+ let nativeStorage: ReturnType<typeof import('react-native-mmkv').createMMKV> | null = null;,,,migration-equivalent,uses the target library; probably the LLM's version of a developer change placed elsewhere (check),suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,,migration,,,,,,partially-correct,0/7 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C1+C2,asyncstorage-mmkv-04,gpt-6.2-astra,r2,G2,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1+C2,"  
 - function getNativeStorage(): {
@@ -1338,7 +1338,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-
         } catch {}
       }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G3|before.ts|E1,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,web/muzix/store/storage.ts,extra-change,,"  (developer left these lines unchanged)
-",+ let nativeStorage: import('react-native-mmkv').MMKV | null = null;,,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
+",+ let nativeStorage: import('react-native-mmkv').MMKV | null = null;,,,migration-equivalent,uses the target library; probably the LLM's version of a developer change placed elsewhere (check),suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G3|migration,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,0/7 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 moment-dayjs-01|gpt-6-luna|G1|moment-dayjs-01#C1,moment-dayjs-01,gpt-6-luna,r1,G1,packages/app/obojobo-repository/shared/components/pages/page-module.jsx,dev-change,moment-dayjs-01#C1,"  const Button = require('../button')
 - const moment = require('moment')
@@ -1684,7 +1684,7 @@ moment-dayjs-02|gpt-6.2-astra|G1|before_calendar.formaters.js|E1,moment-dayjs-02
 + 
 + dayjs.extend(duration);
 + dayjs.extend(isBetween);
-+ ",,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
++ ",,,migration-equivalent,uses the target library; probably the LLM's version of a developer change placed elsewhere (check),suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|before_calendar.formaters.js|E2,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,extra-change,,"  (developer left these lines unchanged)
     const duration = parseInt(endDate.format('x'), 10) - parseInt(startDate.format('x'), 10);","-   const duration = parseInt(endDate.format('x'), 10) - parseInt(startDate.format('x'), 10);
 +   const duration = endDate.valueOf() - startDate.valueOf();",,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
@@ -1977,7 +1977,7 @@ moment-dayjs-04|gpt-6-luna|G1|moment-dayjs-04#C9,moment-dayjs-04,gpt-6-luna,r1,G
         }",,,exact,all developer-added lines present; removed lines gone,auto,,,,
 moment-dayjs-04|gpt-6-luna|G1|before_app.js|E1,moment-dayjs-04,gpt-6-luna,r1,G1,src/components/app.js,extra-change,,"  (developer left these lines unchanged)
 ","+ dayjs.extend(diff);
-+ ",,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
++ ",,,migration-equivalent,uses the target library; probably the LLM's version of a developer change placed elsewhere (check),suggestion,,,,
 moment-dayjs-04|gpt-6-luna|G1|moment-dayjs-04#C10,moment-dayjs-04,gpt-6-luna,r1,G1,src/components/date.js,dev-change,moment-dayjs-04#C10,"  import '../assets/scss/date.css';
 - import moment from 'moment';
 + import dayjs from 'dayjs';

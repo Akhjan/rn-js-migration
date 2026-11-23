@@ -290,6 +290,8 @@ def extra_changes(before_lines, llm_lines, ops, hunks, fname):
         code = lambda ls: [norm(re.sub(r"//.*$", "", x)) for x in ls if norm(re.sub(r"//.*$", "", x))]
         if code(rem) == code(add):
             lab, why = "refactoring-only", "only whitespace/comments differ"
+        elif any(re.search(r"mmkv|MMKV|dayjs|axios", x) for x in add):
+            lab, why = "migration-equivalent", "uses the target library; probably the LLM's version of a developer change placed elsewhere (check)"
         else:
             lab, why = "non-refactoring", "LLM changed code the developer did not touch; check if needed for migration"
         out.append({"removed": rem, "added": add, "label": lab, "reason": why})

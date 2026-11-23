@@ -19,8 +19,13 @@ For each change in the developer diff (`before → after`), does the LLM output 
 | `not-attempted` | no | source-library usage left in place |
 | `removed-incorrectly` | no | code deleted instead of migrated |
 
-Extra LLM changes not in the developer version: `refactoring-only` (not penalised) or
-`non-refactoring` (penalised).
+Extra LLM changes not in the developer version: `migration-equivalent` (the LLM's version of a developer change,
+placed elsewhere, e.g. a cached-instance variable declared a few lines away; not penalised), `refactoring-only`
+(not penalised) or `non-refactoring` (penalised).
+
+**Names.** When the developer renamed something and the LLM kept the original name, that is not an LLM extra
+change: the prompt tells the LLM not to refactor. Label a pure rename `excluded`; a rename inside migration code is
+judged on the migration part only.
 
 Developer changes that are **not part of the migration** (listed in `meta.json → ground_truth_notes`,
 e.g. Gladys `Object.keys(event.recurrences)`) are excluded from the denominator.
@@ -55,7 +60,11 @@ transformation). Changes that fit no category are recorded as findings.
 ## 2. Migration level
 
 `correct` / `correct-with-extra-changes` / `partially-correct` / `incorrect` / `syntax-error` /
-`response-failure` (no code block, refusal, or truncated output).
+`response-failure` (no code block, refusal, or truncated output). Rule, applied from the code-change labels:
+`correct` = every non-excluded developer change is exact/alternative/refactored and there is no
+refactoring-only or non-refactoring extra change; `correct-with-extra-changes` = same but with such extra
+changes; `partially-correct` = some developer changes correct, some not; `incorrect` = none correct. The review
+page shows this suggestion live on each migration card.
 
 ## 3. Silent failures (new)
 
