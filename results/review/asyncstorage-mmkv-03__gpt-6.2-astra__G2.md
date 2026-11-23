@@ -25,9 +25,12 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
   import type { Difficulty } from '@/types/game-type';
 ```
 
-**Developer actually committed** (wrong for the installed version)
-```
-import { MMKV } from 'react-native-mmkv';
+**Developer actually committed** (v3 API, wrong for the installed v4)
+```diff
+  import { persist, createJSONStorage } from 'zustand/middleware';
+- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import { MMKV } from 'react-native-mmkv';
+  import type { Difficulty } from '@/types/game-type';
 ```
 
 **LLM** (- before, + LLM)
@@ -54,9 +57,12 @@ import { MMKV } from 'react-native-mmkv';
 + 
 ```
 
-**Developer actually committed** (wrong for the installed version)
-```
-const storage = new MMKV({ id: 'italian-bridge-settings' });
+**Developer actually committed** (v3 API, wrong for the installed v4)
+```diff
+  import type { Difficulty } from '@/types/game-type';
+  
++ const storage = new MMKV({ id: 'italian-bridge-settings' });
++ 
 ```
 
 **LLM** (- before, + LLM)
@@ -94,20 +100,23 @@ const storage = new MMKV({ id: 'italian-bridge-settings' });
 +     },
 ```
 
-**Developer actually committed** (wrong for the installed version)
-```
-      storage: createJSONStorage(() => ({
-        getItem: (name) => {
-          const value = storage.getString(name);
-          return value ?? null;
-        },
-        setItem: (name, value) => {
-          storage.set(name, value);
-        },
-        removeItem: (name) => {
-          storage.delete(name);
-        },
-      })),
+**Developer actually committed** (v3 API, wrong for the installed v4)
+```diff
+        name: 'italian-bridge-settings',
+-       storage: createJSONStorage(() => AsyncStorage),
++       storage: createJSONStorage(() => ({
++         getItem: (name) => {
++           const value = storage.getString(name);
++           return value ?? null;
+      },
++         setItem: (name, value) => {
++           storage.set(name, value);
++         },
++         removeItem: (name) => {
++           storage.delete(name);
++         },
++       })),
++     },
 ```
 
 **LLM** (- before, + LLM)

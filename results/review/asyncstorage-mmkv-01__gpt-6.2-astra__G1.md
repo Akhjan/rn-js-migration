@@ -26,10 +26,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 + 
 ```
 
-**Developer actually committed** (wrong for the installed version)
-```
-import {MMKV} from 'react-native-mmkv';
-const mmkv = new MMKV({id: 'rc-storage'});
+**Developer actually committed** (v3 API, wrong for the installed v4)
+```diff
+- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import {MMKV} from 'react-native-mmkv';
+  
++ const mmkv = new MMKV({id: 'rc-storage'});
++ 
 ```
 
 **LLM** (- before, + LLM)
@@ -139,9 +142,12 @@ const mmkv = new MMKV({id: 'rc-storage'});
     },
 ```
 
-**Developer actually committed** (wrong for the installed version)
-```
-    mmkv.delete(KEYS.TOKEN);
+**Developer actually committed** (v3 API, wrong for the installed v4)
+```diff
+    async removeToken(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
++     mmkv.delete(KEYS.TOKEN);
+    },
 ```
 
 **LLM** (- before, + LLM)
@@ -224,11 +230,16 @@ const mmkv = new MMKV({id: 'rc-storage'});
     },
 ```
 
-**Developer actually committed** (wrong for the installed version)
-```
-    mmkv.delete(KEYS.TOKEN);
-    mmkv.delete(KEYS.USER);
-    mmkv.delete(KEYS.REMEMBER_ME);
+**Developer actually committed** (v3 API, wrong for the installed v4)
+```diff
+    async clear(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
+-     await AsyncStorage.removeItem(KEYS.USER);
+-     await AsyncStorage.removeItem(KEYS.REMEMBER_ME);
++     mmkv.delete(KEYS.TOKEN);
++     mmkv.delete(KEYS.USER);
++     mmkv.delete(KEYS.REMEMBER_ME);
+    },
 ```
 
 **LLM** (- before, + LLM)

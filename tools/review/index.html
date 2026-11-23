@@ -93,13 +93,16 @@ code, pre { font-family: var(--font-code) }
 .tag.auto { background: var(--ok-bg); color: var(--ok) }
 .panes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px }
 .pane { min-width: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden }
-.pane > div { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--soft); padding: 4px 8px }
+.pane > .ptitle { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--soft); padding: 4px 8px }
+.warnpane > .ptitle { color: var(--warn); background: var(--warn-bg) }
+.vc-note { font-size: 13px; color: var(--warn); background: var(--warn-bg); border-radius: 4px; padding: 6px 10px }
+.panes-legend { font-size: 12px; color: var(--muted) }
 pre.code { margin: 0; padding: 8px; overflow-x: auto; font-size: 12px; line-height: 1.5; max-height: 320px; overflow-y: auto; white-space: pre }
+pre.code .ln { display: block }
 pre.code .a { background: var(--add); color: var(--add-ink); display: block }
 pre.code .d { background: var(--del); color: var(--del-ink); display: block }
 pre.code .h { background: var(--hunk); color: var(--muted); display: block }
 pre.code .x { color: var(--muted); font-style: italic; display: block }
-.committed > div { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--warn); background: var(--warn-bg); padding: 4px 8px; border-top: 1px solid var(--line) }
 .opts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
 .opt { border: 1px solid var(--line); background: var(--panel); border-radius: 99px; padding: 4px 11px; font-size: 13px; display: inline-flex; gap: 6px; align-items: center }
 .opt kbd { font-family: var(--font-code); font-size: 11px; color: var(--muted) }
@@ -208,10 +211,9 @@ details.diff pre.code { max-height: 520px; border-top: 1px solid var(--line) }
   function codeBlock(text, diffish) {
     const lines = String(text || "").split("\n");
     return `<pre class="code">${lines.map(l => {
-      if (!diffish) return esc(l);
-      const c = l.startsWith("+++") || l.startsWith("---") ? "h" : l.startsWith("@@") ? "h" : l.startsWith("+") ? "a" : l.startsWith("-") ? "d" : l.startsWith("\u2026") ? "x" : "";
-      return c ? `<span class="${c}">${esc(l) || " "}</span>` : esc(l);
-    }).join("\n")}</pre>`;
+      const c = !diffish ? "" : l.startsWith("+++") || l.startsWith("---") || l.startsWith("@@") ? "h" : l.startsWith("+") ? "a" : l.startsWith("-") ? "d" : l.startsWith("\u2026") ? "x" : "";
+      return `<span class="ln${c ? " " + c : ""}">${esc(l) || " "}</span>`;
+    }).join("")}</pre>`;
   }
   function counts(g) { const its = byGroup[g.key] || []; const need = its.filter(needsReview); return { done: need.filter(done).length, total: need.length, flag: its.some(it => isSilent(it) && chosen(it) !== "no") }; }
   function groupLabel(g) { return g.model === "DEVELOPER" ? "Developer version" : `${g.model} · ${g.group}${g.n_runs_total > 1 ? ` (${g.runs})` : ""}`; }
@@ -241,14 +243,16 @@ details.diff pre.code { max-height: 520px; border-top: 1px solid var(--line) }
     const why = `<div class="sugg">${isSilent(it) ? `Heuristic: <strong>${esc(it.suggested_label)}</strong>. ` : `Suggested: <strong>${esc(it.suggested_label)}</strong>. `}${esc(it.suggested_reason)}</div>`;
     let panes = "";
     if (it.item_type === "dev-change") {
-      const devTitle = it.version_corrected === "yes" ? "Reference, version-corrected (− original, + reference)" : "Developer (− original, + developer)";
-      const committed = it.version_corrected === "yes" ? `<div class="committed"><div>Developer actually committed (v3 API, missing in the installed v4)</div>${codeBlock(it.developer_committed)}</div>` : "";
-      panes = `<div class="panes"><div class="pane"><div>${devTitle}</div>${codeBlock(it.developer_code, true)}${committed}</div><div class="pane"><div>LLM (− original, + LLM)</div>${codeBlock(it.llm_code || "(no lines)", true)}</div></div>`;
+      if (it.version_corrected === "yes") panes = `<div class="vc-note">The developer's commit used the react-native-mmkv v3 API, but v4 was installed. The middle pane is our v4 correction; label the LLM against it.</div>
+        <div class="panes three"><div class="pane warnpane"><div class="ptitle">Developer committed (v3 API, does not exist in installed v4)</div>${codeBlock(it.developer_committed, true)}</div>
+        <div class="pane"><div class="ptitle">Reference: our v4 correction of the developer's change</div>${codeBlock(it.developer_code, true)}</div>
+        <div class="pane"><div class="ptitle">LLM</div>${codeBlock(it.llm_code || "(no lines)", true)}</div></div>`;
+      else panes = `<div class="panes"><div class="pane"><div class="ptitle">Developer</div>${codeBlock(it.developer_code, true)}</div><div class="pane"><div class="ptitle">LLM</div>${codeBlock(it.llm_code || "(no lines)", true)}</div></div>`;
     }
-    else if (it.item_type === "extra-change") panes = `<div class="panes"><div class="pane"><div>Developer (left unchanged)</div>${codeBlock(it.developer_code, true)}</div><div class="pane"><div>LLM (− original, + LLM)</div>${codeBlock(it.llm_code || "(no lines)", true)}</div></div>`;
+    else if (it.item_type === "extra-change") panes = `<div class="panes"><div class="pane"><div class="ptitle">Developer (left unchanged)</div>${codeBlock(it.developer_code, true)}</div><div class="pane"><div class="ptitle">LLM</div>${codeBlock(it.llm_code || "(no lines)", true)}</div></div>`;
     const buttons = opts.map((o, i) => `<button class="opt ${o[1]}${o[0] === sugg ? " sugg-opt" : ""}" data-v="${esc(o[0])}" aria-pressed="false" title="${o[0] === sugg ? "Suggested" : ""}"><kbd>${i + 1}</kbd>${esc(o[0])}</button>`).join("");
     const typeSel = isSilent(it) ? `<label for="t-${idx}">Type</label><select class="type" id="t-${idx}" data-type>${SILENT_TYPES.map(t => `<option${(l.final_silent_type || it.suggested_label) === t ? " selected" : ""}>${t}</option>`).join("")}</select>` : "";
-    return `<article class="card" data-id="${esc(it.item_id)}" data-idx="${idx}">${head}${why}${panes}
+    return `<article class="card" data-id="${esc(it.item_id)}" data-idx="${idx}">${head}${why}${panes}${panes ? `<div class="panes-legend">In every pane: − line from the original file, + line after the change, unmarked lines are unchanged context.</div>` : ""}
       <div class="opts" role="group" aria-label="Label">${buttons}${it.label_status !== "auto" ? `<button class="opt" data-accept title="Use the suggestion (a)">Accept suggestion <kbd>a</kbd></button>` : ""}</div>
       <div class="row">${typeSel}<input class="notes" id="n-${idx}" placeholder="Notes (optional)" value="${esc(l.reviewer_notes || "")}"><span class="status" data-status="${esc(it.item_id)}"></span></div></article>`;
   }

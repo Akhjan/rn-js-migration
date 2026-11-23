@@ -209,3 +209,9 @@ Checked each repo at the migration commit (package.json deps, test framework, te
   `not-attempted` when the LLM left the lines unchanged.
 - Labels reset at the PI's request: 2 saved labels deleted from the page database (copy kept outside the repo);
   page backup key bumped to v2 so older browser backups are ignored.
+- Follow-up (PI screenshot): the PI read the left pane (our v4 correction, `mmkv.remove`) as the developer's
+  change and the amber box as an afterthought, i.e. the card suggested the developer fixed delete→remove while
+  the LLM regressed. In fact the developer committed `mmkv.delete` (v3) and Luna wrote `.delete` too. Fixed the
+  card: version-corrected changes now show three named panes (developer committed | our v4 correction | LLM),
+  all as diffs of the same original lines; fixed an uppercase CSS leak and blank lines between diff lines.
+  Suggestion for an LLM v3-only call on a version-corrected change is now `wrong-api`.

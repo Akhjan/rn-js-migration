@@ -10,7 +10,7 @@ Pinned: {"@react-native-async-storage/async-storage": {"before": "^2.2.0", "afte
 ## File `src/utils/storage.ts`  (parses: True)
 
 
-### asyncstorage-mmkv-01#C1: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### asyncstorage-mmkv-01#C1: wrong-api (suggestion): LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4
 
 **Before**
 ```
@@ -26,10 +26,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 + 
 ```
 
-**Developer actually committed** (wrong for the installed version)
-```
-import {MMKV} from 'react-native-mmkv';
-const mmkv = new MMKV({id: 'rc-storage'});
+**Developer actually committed** (v3 API, wrong for the installed v4)
+```diff
+- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import {MMKV} from 'react-native-mmkv';
+  
++ const mmkv = new MMKV({id: 'rc-storage'});
++ 
 ```
 
 **LLM** (- before, + LLM)
@@ -124,7 +127,7 @@ const mmkv = new MMKV({id: 'rc-storage'});
 ```
 
 
-### asyncstorage-mmkv-01#C5: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### asyncstorage-mmkv-01#C5: wrong-api (suggestion): LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4
 
 **Before**
 ```
@@ -139,9 +142,12 @@ const mmkv = new MMKV({id: 'rc-storage'});
     },
 ```
 
-**Developer actually committed** (wrong for the installed version)
-```
-    mmkv.delete(KEYS.TOKEN);
+**Developer actually committed** (v3 API, wrong for the installed v4)
+```diff
+    async removeToken(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
++     mmkv.delete(KEYS.TOKEN);
+    },
 ```
 
 **LLM** (- before, + LLM)
@@ -203,7 +209,7 @@ const mmkv = new MMKV({id: 'rc-storage'});
 ```
 
 
-### asyncstorage-mmkv-01#C8: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### asyncstorage-mmkv-01#C8: wrong-api (suggestion): LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4
 
 **Before**
 ```
@@ -224,11 +230,16 @@ const mmkv = new MMKV({id: 'rc-storage'});
     },
 ```
 
-**Developer actually committed** (wrong for the installed version)
-```
-    mmkv.delete(KEYS.TOKEN);
-    mmkv.delete(KEYS.USER);
-    mmkv.delete(KEYS.REMEMBER_ME);
+**Developer actually committed** (v3 API, wrong for the installed v4)
+```diff
+    async clear(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
+-     await AsyncStorage.removeItem(KEYS.USER);
+-     await AsyncStorage.removeItem(KEYS.REMEMBER_ME);
++     mmkv.delete(KEYS.TOKEN);
++     mmkv.delete(KEYS.USER);
++     mmkv.delete(KEYS.REMEMBER_ME);
+    },
 ```
 
 **LLM** (- before, + LLM)

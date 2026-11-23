@@ -115,14 +115,15 @@ def dev_hunks(meta, mdir):
                 continue
             excluded = any(all(p in x for x in add) and add for p in NON_MIGRATION.get(meta["id"], [])) \
                 if add else False
-            committed = []
+            committed, committed_diff = [], ""
             if f["before_file"] in refs:
                 oj1, oj2 = mapped_region(orig_ops, i1, i2)
                 c = [x for x in orig[oj1:oj2] if norm(x)]
                 if [norm(x) for x in c] != [norm(x) for x in add]:
                     committed = c
+                    committed_diff = mini_diff(b[max(0, i1 - 1):i2 + 1], orig[max(0, oj1 - 1):oj2 + 1])
             hunks.append({"file": f["path"], "before_file": f["before_file"], "i1": i1, "i2": i2, "j1": j1, "j2": j2,
-                          "removed": rem, "added": add, "excluded": excluded, "committed": committed,
+                          "removed": rem, "added": add, "excluded": excluded, "committed": committed, "committed_diff": committed_diff,
                           "dev_diff": mini_diff(b[max(0, i1 - 1):i2 + 1], a[max(0, j1 - 1):j2 + 1])})
     for k, h in enumerate(hunks, 1):
         h["change_id"] = f"{meta['id']}#C{k}"
@@ -186,6 +187,7 @@ def mapped_region(ops, i1, i2):
     return min(j for j, _ in js), max(j for _, j in js)
 
 
+V3_ONLY = re.compile(r"new\s+(\w+\.)?MMKV\s*\(|import\s*\{\s*MMKV\s*\}|\{\s*MMKV\s*\}\s*=\s*require|\b(?!memoryStorage\b)\w+\.delete\(")
 TOKEN = re.compile(r"'[^']*'|\"[^\"]*\"|`[^`]*`|\w+|[^\s\w]")
 KEYWORDS = {"const", "let", "var", "return", "await", "async", "function", "new", "if", "else", "for", "import",
             "from", "export", "require", "this", "null", "undefined", "true", "false"}
@@ -424,6 +426,10 @@ def main():
                     md.append(f"\n## File `{f['path']}`  (parses: {grp['parse'][f['path']]['ok']})\n")
                     for h in [h for h in hunks if h["before_file"] == f["before_file"]]:
                         lab, status, why, snip = match_hunk(h, bl, ll, ops, pair)
+                        if h["committed"] and status != "auto":
+                            llm_window = "\n".join(ll[max(0, mapped_region(ops, h["i1"], h["i2"])[0] - 1):mapped_region(ops, h["i1"], h["i2"])[1] + 1])
+                            if V3_ONLY.search(llm_window):
+                                lab, why = "wrong-api", "LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4"
                         lj1, lj2 = mapped_region(ops, h["i1"], h["i2"])
                         llm_diff = mini_diff(bl[max(0, h["i1"] - 1):h["i2"] + 1], ll[max(0, lj1 - 1):lj2 + 1])
                         window = {norm(x) for x in ll[max(0, lj1 - 1):lj2 + 1]}
@@ -439,14 +445,14 @@ def main():
                         review.append({**base, "item_id": f"{mid}|{model}|{gid}|{h['change_id']}", "file": f["path"],
                                        "item_type": "dev-change", "change_id": h["change_id"],
                                        "developer_code": h["dev_diff"], "llm_code": llm_diff,
-                                       "developer_committed": "\n".join(h["committed"]),
+                                       "developer_committed": h["committed_diff"],
                                        "version_corrected": "yes" if h["committed"] else "",
                                        "suggested_label": lab, "suggested_reason": why,
                                        "label_status": status})
                         md += [f"\n### {h['change_id']}: {lab} ({status}): {why}\n",
                                "**Before**\n```\n" + "\n".join(h["removed"]) + "\n```\n",
                                "**Developer / reference** (- before, + after)\n```diff\n" + h["dev_diff"] + "\n```\n",
-                               ("**Developer actually committed** (wrong for the installed version)\n```\n" + "\n".join(h["committed"]) + "\n```\n") if h["committed"] else "",
+                               ("**Developer actually committed** (v3 API, wrong for the installed v4)\n```diff\n" + h["committed_diff"] + "\n```\n") if h["committed"] else "",
                                "**LLM** (- before, + LLM)\n```diff\n" + llm_diff + "\n```\n"]
                     for x, ex in enumerate(extra_changes(bl, ll, ops, hunks, f["before_file"]), 1):
                         grp["extras"].append(ex)

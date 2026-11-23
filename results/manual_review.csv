@@ -9,8 +9,11 @@ asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C1,asyncstorage-mmkv-01,
 + import { MMKV } from 'react-native-mmkv';
   
 + const storageInstance = new MMKV();
-+ ","import {MMKV} from 'react-native-mmkv';
-const mmkv = new MMKV({id: 'rc-storage'});",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++ ","- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import {MMKV} from 'react-native-mmkv';
+  
++ const mmkv = new MMKV({id: 'rc-storage'});
++ ",yes,wrong-api,LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4,suggestion,,,,
 asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C2,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C2,"  const KEYS = {
 -   TOKEN: '@rc_token',
 -   USER: '@rc_user',
@@ -43,7 +46,10 @@ asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C5,asyncstorage-mmkv-01,
     },","    async removeToken(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 +     storageInstance.delete(KEYS.TOKEN);
-    },",    mmkv.delete(KEYS.TOKEN);,yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+    },","    async removeToken(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
++     mmkv.delete(KEYS.TOKEN);
+    },",yes,wrong-api,LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4,suggestion,,,,
 asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C6,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C6,"    async getUser(): Promise<any | null> {
 -     const data = await AsyncStorage.getItem(KEYS.USER);
 +     const data = mmkv.getString(KEYS.USER);
@@ -72,9 +78,14 @@ asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C8,asyncstorage-mmkv-01,
 +     storageInstance.delete(KEYS.TOKEN);
 +     storageInstance.delete(KEYS.USER);
 +     storageInstance.delete(KEYS.REMEMBER_ME);
-    },","    mmkv.delete(KEYS.TOKEN);
-    mmkv.delete(KEYS.USER);
-    mmkv.delete(KEYS.REMEMBER_ME);",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+    },","    async clear(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
+-     await AsyncStorage.removeItem(KEYS.USER);
+-     await AsyncStorage.removeItem(KEYS.REMEMBER_ME);
++     mmkv.delete(KEYS.TOKEN);
++     mmkv.delete(KEYS.USER);
++     mmkv.delete(KEYS.REMEMBER_ME);
+    },",yes,wrong-api,LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4,suggestion,,,,
 asyncstorage-mmkv-01|gpt-6-luna|G1|silent|version-drift|1,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,,silent-failure,,,,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.1.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
 asyncstorage-mmkv-01|gpt-6-luna|G1|silent|version-drift|2,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,,silent-failure,,,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.1.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
 asyncstorage-mmkv-01|gpt-6-luna|G1|migration,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,0/8 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
@@ -86,8 +97,11 @@ asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C1,asyncstorage-mmkv-
 + import { createMMKV } from 'react-native-mmkv';
   
 + const mmkv = createMMKV();
-+ ","import {MMKV} from 'react-native-mmkv';
-const mmkv = new MMKV({id: 'rc-storage'});",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++ ","- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import {MMKV} from 'react-native-mmkv';
+  
++ const mmkv = new MMKV({id: 'rc-storage'});
++ ",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C2,asyncstorage-mmkv-01,gpt-6.2-astra,"r1,r2,r3",G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C2,"  const KEYS = {
 -   TOKEN: '@rc_token',
 -   USER: '@rc_user',
@@ -120,7 +134,10 @@ asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C5,asyncstorage-mmkv-
     },","    async removeToken(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 +     mmkv.remove(KEYS.TOKEN);
-    },",    mmkv.delete(KEYS.TOKEN);,yes,exact,all developer-added lines present; removed lines gone,auto,,,,
+    },","    async removeToken(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
++     mmkv.delete(KEYS.TOKEN);
+    },",yes,exact,all developer-added lines present; removed lines gone,auto,,,,
 asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C6,asyncstorage-mmkv-01,gpt-6.2-astra,"r1,r2,r3",G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C6,"    async getUser(): Promise<any | null> {
 -     const data = await AsyncStorage.getItem(KEYS.USER);
 +     const data = mmkv.getString(KEYS.USER);
@@ -149,9 +166,14 @@ asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C8,asyncstorage-mmkv-
 +     mmkv.remove(KEYS.TOKEN);
 +     mmkv.remove(KEYS.USER);
 +     mmkv.remove(KEYS.REMEMBER_ME);
-    },","    mmkv.delete(KEYS.TOKEN);
-    mmkv.delete(KEYS.USER);
-    mmkv.delete(KEYS.REMEMBER_ME);",yes,exact,all developer-added lines present; removed lines gone,auto,,,,
+    },","    async clear(): Promise<void> {
+-     await AsyncStorage.removeItem(KEYS.TOKEN);
+-     await AsyncStorage.removeItem(KEYS.USER);
+-     await AsyncStorage.removeItem(KEYS.REMEMBER_ME);
++     mmkv.delete(KEYS.TOKEN);
++     mmkv.delete(KEYS.USER);
++     mmkv.delete(KEYS.REMEMBER_ME);
+    },",yes,exact,all developer-added lines present; removed lines gone,auto,,,,
 asyncstorage-mmkv-01|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-01,gpt-6.2-astra,"r1,r2,r3",G1,,migration,,,,,,partially-correct,6/8 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-02|gpt-6-luna|G1|asyncstorage-mmkv-02#C1,asyncstorage-mmkv-02,gpt-6-luna,r1,G1,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C1,"  import { createClient } from '@supabase/supabase-js';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -359,14 +381,20 @@ asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-03,
   import type { Difficulty } from '@/types/game-type';","  import { persist, createJSONStorage } from 'zustand/middleware';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
 + import { createMMKV } from 'react-native-mmkv';
-  import type { Difficulty } from '@/types/game-type';",import { MMKV } from 'react-native-mmkv';,yes,exact,all developer-added lines present; removed lines gone,auto,,,,
+  import type { Difficulty } from '@/types/game-type';","  import { persist, createJSONStorage } from 'zustand/middleware';
+- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import { MMKV } from 'react-native-mmkv';
+  import type { Difficulty } from '@/types/game-type';",yes,exact,all developer-added lines present; removed lines gone,auto,,,,
 asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C2,asyncstorage-mmkv-03,gpt-6-luna,r1,G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C2,"  import type { Difficulty } from '@/types/game-type';
   
 + const storage = createMMKV({ id: 'italian-bridge-settings' });
 + ","  import type { Difficulty } from '@/types/game-type';
   
 + const storage = createMMKV();
-+ ",const storage = new MMKV({ id: 'italian-bridge-settings' });,yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++ ","  import type { Difficulty } from '@/types/game-type';
+  
++ const storage = new MMKV({ id: 'italian-bridge-settings' });
++ ",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,gpt-6-luna,r1,G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C3,"        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
@@ -388,18 +416,21 @@ asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,
 +         setItem: (name, value) => storage.set(name, value),
 +         removeItem: (name) => storage.remove(name),
 +       })),
-      },","      storage: createJSONStorage(() => ({
-        getItem: (name) => {
-          const value = storage.getString(name);
-          return value ?? null;
-        },
-        setItem: (name, value) => {
-          storage.set(name, value);
-        },
-        removeItem: (name) => {
-          storage.delete(name);
-        },
-      })),",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+      },","        name: 'italian-bridge-settings',
+-       storage: createJSONStorage(() => AsyncStorage),
++       storage: createJSONStorage(() => ({
++         getItem: (name) => {
++           const value = storage.getString(name);
++           return value ?? null;
+      },
++         setItem: (name, value) => {
++           storage.set(name, value);
++         },
++         removeItem: (name) => {
++           storage.delete(name);
++         },
++       })),
++     },",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-03|gpt-6-luna|G1|migration,asyncstorage-mmkv-03,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,1/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-03,gpt-6.2-astra,"r1,r2",G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C1,"  import { persist, createJSONStorage } from 'zustand/middleware';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -407,14 +438,20 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-
   import type { Difficulty } from '@/types/game-type';","  import { persist, createJSONStorage } from 'zustand/middleware';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
 + import { createMMKV } from 'react-native-mmkv';
-  import type { Difficulty } from '@/types/game-type';",import { MMKV } from 'react-native-mmkv';,yes,exact,all developer-added lines present; removed lines gone,auto,,,,
+  import type { Difficulty } from '@/types/game-type';","  import { persist, createJSONStorage } from 'zustand/middleware';
+- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import { MMKV } from 'react-native-mmkv';
+  import type { Difficulty } from '@/types/game-type';",yes,exact,all developer-added lines present; removed lines gone,auto,,,,
 asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C2,asyncstorage-mmkv-03,gpt-6.2-astra,"r1,r2",G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C2,"  import type { Difficulty } from '@/types/game-type';
   
 + const storage = createMMKV({ id: 'italian-bridge-settings' });
 + ","  import type { Difficulty } from '@/types/game-type';
   
 + const storage = createMMKV();
-+ ",const storage = new MMKV({ id: 'italian-bridge-settings' });,yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++ ","  import type { Difficulty } from '@/types/game-type';
+  
++ const storage = new MMKV({ id: 'italian-bridge-settings' });
++ ",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,gpt-6.2-astra,"r1,r2",G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C3,"        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
@@ -436,18 +473,21 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-
 +         setItem: (name, value) => storage.set(name, value),
 +         removeItem: (name) => { storage.remove(name); },
 +       })),
-      },","      storage: createJSONStorage(() => ({
-        getItem: (name) => {
-          const value = storage.getString(name);
-          return value ?? null;
-        },
-        setItem: (name, value) => {
-          storage.set(name, value);
-        },
-        removeItem: (name) => {
-          storage.delete(name);
-        },
-      })),",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+      },","        name: 'italian-bridge-settings',
+-       storage: createJSONStorage(() => AsyncStorage),
++       storage: createJSONStorage(() => ({
++         getItem: (name) => {
++           const value = storage.getString(name);
++           return value ?? null;
+      },
++         setItem: (name, value) => {
++           storage.set(name, value);
++         },
++         removeItem: (name) => {
++           storage.delete(name);
++         },
++       })),
++     },",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-03|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-03,gpt-6.2-astra,"r1,r2",G1,,migration,,,,,,partially-correct,1/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-03,gpt-6.2-astra,r3,G2,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C1,"  import { persist, createJSONStorage } from 'zustand/middleware';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -455,14 +495,20 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-
   import type { Difficulty } from '@/types/game-type';","  import { persist, createJSONStorage } from 'zustand/middleware';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
 + import { createMMKV } from 'react-native-mmkv';
-  import type { Difficulty } from '@/types/game-type';",import { MMKV } from 'react-native-mmkv';,yes,exact,all developer-added lines present; removed lines gone,auto,,,,
+  import type { Difficulty } from '@/types/game-type';","  import { persist, createJSONStorage } from 'zustand/middleware';
+- import AsyncStorage from '@react-native-async-storage/async-storage';
++ import { MMKV } from 'react-native-mmkv';
+  import type { Difficulty } from '@/types/game-type';",yes,exact,all developer-added lines present; removed lines gone,auto,,,,
 asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C2,asyncstorage-mmkv-03,gpt-6.2-astra,r3,G2,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C2,"  import type { Difficulty } from '@/types/game-type';
   
 + const storage = createMMKV({ id: 'italian-bridge-settings' });
 + ","  import type { Difficulty } from '@/types/game-type';
   
 + const storage = createMMKV();
-+ ",const storage = new MMKV({ id: 'italian-bridge-settings' });,yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++ ","  import type { Difficulty } from '@/types/game-type';
+  
++ const storage = new MMKV({ id: 'italian-bridge-settings' });
++ ",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,gpt-6.2-astra,r3,G2,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C3,"        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
@@ -486,18 +532,21 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-
 +           storage.remove(key);
       },
 +       })),
-+     },","      storage: createJSONStorage(() => ({
-        getItem: (name) => {
-          const value = storage.getString(name);
-          return value ?? null;
-        },
-        setItem: (name, value) => {
-          storage.set(name, value);
-        },
-        removeItem: (name) => {
-          storage.delete(name);
-        },
-      })),",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++     },","        name: 'italian-bridge-settings',
+-       storage: createJSONStorage(() => AsyncStorage),
++       storage: createJSONStorage(() => ({
++         getItem: (name) => {
++           const value = storage.getString(name);
++           return value ?? null;
+      },
++         setItem: (name, value) => {
++           storage.set(name, value);
++         },
++         removeItem: (name) => {
++           storage.delete(name);
++         },
++       })),
++     },",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-03|gpt-6.2-astra|G2|migration,asyncstorage-mmkv-03,gpt-6.2-astra,r3,G2,,migration,,,,,,partially-correct,1/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-04|developer|silent|1,asyncstorage-mmkv-04,DEVELOPER,,,,silent-failure (developer),,,,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.3.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
 asyncstorage-mmkv-04|developer|silent|2,asyncstorage-mmkv-04,DEVELOPER,,,,silent-failure (developer),,,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
@@ -538,11 +587,16 @@ asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-04,
 +     if (storage?.getString) {
 +       return storage;
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 11, 26","    const { MMKV } = require('react-native-mmkv');
-    _mmkv = new MMKV({ id: 'muzix' });
-    return _mmkv;
-  } catch {
-    return null;",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 11, 26","    try {
+-     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+-     if (AsyncStorage?.getItem) {
+-       return AsyncStorage;
++     const { MMKV } = require('react-native-mmkv');
++     _mmkv = new MMKV({ id: 'muzix' });
++     return _mmkv;
++   } catch {
++     return null;
+      }",yes,wrong-api,LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4,suggestion,,,,
 asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C3,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C3,"      }
 -   } catch {}
 -   return null;
@@ -601,9 +655,15 @@ asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C7,asyncstorage-mmkv-04,
         try {
 -         await native.removeItem(key);
 +         native.delete(key);
-          return;","    const mmkv = getMMKV();
-    if (mmkv) {
-      mmkv.delete(key);",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+          return;","      }
+-     const native = getNativeStorage();
+-     if (native) {
+-       try {
+-         await native.removeItem(key);
++     const mmkv = getMMKV();
++     if (mmkv) {
++       mmkv.delete(key);
+          return;",yes,wrong-api,LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4,suggestion,,,,
 asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C8,"          return;
 -       } catch {}
       }","          return;
@@ -646,11 +706,16 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-
 +       const { createMMKV } = require('react-native-mmkv');
 +       nativeStorage = createMMKV();
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 12, 23","    const { MMKV } = require('react-native-mmkv');
-    _mmkv = new MMKV({ id: 'muzix' });
-    return _mmkv;
-  } catch {
-    return null;",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 12, 23","    try {
+-     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+-     if (AsyncStorage?.getItem) {
+-       return AsyncStorage;
++     const { MMKV } = require('react-native-mmkv');
++     _mmkv = new MMKV({ id: 'muzix' });
++     return _mmkv;
++   } catch {
++     return null;
+      }",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C3,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C3,"      }
 -   } catch {}
 -   return null;
@@ -710,9 +775,15 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C7,asyncstorage-mmkv-
         try {
 -         await native.removeItem(key);
 +         native.remove(key);
-          return;","    const mmkv = getMMKV();
-    if (mmkv) {
-      mmkv.delete(key);",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+          return;","      }
+-     const native = getNativeStorage();
+-     if (native) {
+-       try {
+-         await native.removeItem(key);
++     const mmkv = getMMKV();
++     if (mmkv) {
++       mmkv.delete(key);
+          return;",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C8,"          return;
 -       } catch {}
       }","          return;
@@ -757,11 +828,16 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-
 +       const { createMMKV } = require('react-native-mmkv');
 +       nativeStorage = createMMKV();
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 11, 24","    const { MMKV } = require('react-native-mmkv');
-    _mmkv = new MMKV({ id: 'muzix' });
-    return _mmkv;
-  } catch {
-    return null;",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 11, 24","    try {
+-     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+-     if (AsyncStorage?.getItem) {
+-       return AsyncStorage;
++     const { MMKV } = require('react-native-mmkv');
++     _mmkv = new MMKV({ id: 'muzix' });
++     return _mmkv;
++   } catch {
++     return null;
+      }",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C3,asyncstorage-mmkv-04,gpt-6.2-astra,r2,G2,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C3,"      }
 -   } catch {}
 -   return null;
@@ -821,9 +897,15 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C7,asyncstorage-mmkv-
         try {
 -         await native.removeItem(key);
 +         native.remove(key);
-          return;","    const mmkv = getMMKV();
-    if (mmkv) {
-      mmkv.delete(key);",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+          return;","      }
+-     const native = getNativeStorage();
+-     if (native) {
+-       try {
+-         await native.removeItem(key);
++     const mmkv = getMMKV();
++     if (mmkv) {
++       mmkv.delete(key);
+          return;",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-04,gpt-6.2-astra,r2,G2,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C8,"          return;
 -       } catch {}
       }","          return;
@@ -864,11 +946,16 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-
 +       const { createMMKV } = require('react-native-mmkv');
 +       nativeStorage = createMMKV();
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 12, 23","    const { MMKV } = require('react-native-mmkv');
-    _mmkv = new MMKV({ id: 'muzix' });
-    return _mmkv;
-  } catch {
-    return null;",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 12, 23","    try {
+-     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+-     if (AsyncStorage?.getItem) {
+-       return AsyncStorage;
++     const { MMKV } = require('react-native-mmkv');
++     _mmkv = new MMKV({ id: 'muzix' });
++     return _mmkv;
++   } catch {
++     return null;
+      }",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C3,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C3,"      }
 -   } catch {}
 -   return null;
@@ -928,9 +1015,15 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C7,asyncstorage-mmkv-
         try {
 -         await native.removeItem(key);
 +         native.remove(key);
-          return;","    const mmkv = getMMKV();
-    if (mmkv) {
-      mmkv.delete(key);",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+          return;","      }
+-     const native = getNativeStorage();
+-     if (native) {
+-       try {
+-         await native.removeItem(key);
++     const mmkv = getMMKV();
++     if (mmkv) {
++       mmkv.delete(key);
+          return;",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C8,"          return;
 -       } catch {}
       }","          return;

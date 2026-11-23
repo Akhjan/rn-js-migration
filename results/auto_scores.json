@@ -35,7 +35,7 @@
        "changes": [
         {
          "change_id": "asyncstorage-mmkv-01#C1",
-         "label": "alternative",
+         "label": "wrong-api",
          "status": "suggestion"
         },
         {
@@ -55,7 +55,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-01#C5",
-         "label": "alternative",
+         "label": "wrong-api",
          "status": "suggestion"
         },
         {
@@ -70,7 +70,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-01#C8",
-         "label": "alternative",
+         "label": "wrong-api",
          "status": "suggestion"
         }
        ],
@@ -541,7 +541,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-04#C2",
-         "label": "alternative",
+         "label": "wrong-api",
          "status": "suggestion"
         },
         {
@@ -566,7 +566,7 @@
         },
         {
          "change_id": "asyncstorage-mmkv-04#C7",
-         "label": "alternative",
+         "label": "wrong-api",
          "status": "suggestion"
         },
         {

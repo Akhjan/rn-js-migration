@@ -72,13 +72,18 @@ function getNativeStorage(): {
       }
 ```
 
-**Developer actually committed** (wrong for the installed version)
-```
-    const { MMKV } = require('react-native-mmkv');
-    _mmkv = new MMKV({ id: 'muzix' });
-    return _mmkv;
-  } catch {
-    return null;
+**Developer actually committed** (v3 API, wrong for the installed v4)
+```diff
+    try {
+-     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+-     if (AsyncStorage?.getItem) {
+-       return AsyncStorage;
++     const { MMKV } = require('react-native-mmkv');
++     _mmkv = new MMKV({ id: 'muzix' });
++     return _mmkv;
++   } catch {
++     return null;
+      }
 ```
 
 **LLM** (- before, + LLM)
@@ -243,11 +248,17 @@ function getNativeStorage(): {
           return;
 ```
 
-**Developer actually committed** (wrong for the installed version)
-```
-    const mmkv = getMMKV();
-    if (mmkv) {
-      mmkv.delete(key);
+**Developer actually committed** (v3 API, wrong for the installed v4)
+```diff
+      }
+-     const native = getNativeStorage();
+-     if (native) {
+-       try {
+-         await native.removeItem(key);
++     const mmkv = getMMKV();
++     if (mmkv) {
++       mmkv.delete(key);
+          return;
 ```
 
 **LLM** (- before, + LLM)
