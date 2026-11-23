@@ -127,8 +127,54 @@ def dev_hunks(meta, mdir):
                           "dev_diff": mini_diff(b[max(0, i1 - 1):i2 + 1], a[max(0, j1 - 1):j2 + 1])})
     for k, h in enumerate(hunks, 1):
         h["change_id"] = f"{meta['id']}#C{k}"
+    hunks = merge_linked(hunks, meta, mdir, refs)
+    for h in hunks:
         h.update(taxonomy(h, meta["pair"]))
     return hunks
+
+
+DECL = re.compile(r"\b(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)")
+
+
+def merge_linked(hunks, meta, mdir, refs, max_span=40):
+    """Merge a developer change that declares a helper with the single later change that uses it
+    (e.g. C3 defines an adapter object, C4 passes it to createClient). Library imports/requires are not
+    helpers. Merged ids read 'C3+C4'; all other ids stay as they were."""
+    merged, skip = [], set()
+    for a, h in enumerate(hunks):
+        if a in skip:
+            continue
+        group = [a]
+        decls = {m.group(1) for x in h["added"] if not re.search(r"require\(|^\s*import\b", x) for m in DECL.finditer(x)}
+        for d in decls:
+            users = [b for b in range(a + 1, len(hunks)) if hunks[b]["before_file"] == h["before_file"]
+                     and any(re.search(rf"(?<![\w$.]){re.escape(d)}(?![\w$])", x) for x in hunks[b]["added"])
+                     # a change that declares the same name has its own local, not a use of this helper
+                     and not any(m.group(1) == d for x in hunks[b]["added"] for m in DECL.finditer(x))]
+            if len(users) == 1 and hunks[users[0]]["i2"] - h["i1"] <= max_span \
+                    and not any(hunks[g]["excluded"] for g in range(a, users[0] + 1)):
+                group = list(range(a, users[0] + 1))
+        if len(group) == 1:
+            merged.append(h); continue
+        skip.update(group)
+        parts = [hunks[g] for g in group]
+        f = next(x for x in meta["files"] if x["before_file"] == h["before_file"])
+        b = read(os.path.join(mdir, f["before_file"])).splitlines()
+        aft = read(os.path.join(mdir, refs.get(f["before_file"], f["after_file"]))).splitlines()
+        orig = read(os.path.join(mdir, f["after_file"])).splitlines()
+        i1, i2 = parts[0]["i1"], parts[-1]["i2"]
+        j1, j2 = parts[0]["j1"], parts[-1]["j2"]
+        m = {"file": h["file"], "before_file": h["before_file"], "i1": i1, "i2": i2, "j1": j1, "j2": j2,
+             "removed": sum((p["removed"] for p in parts), []), "added": sum((p["added"] for p in parts), []),
+             "excluded": all(p["excluded"] for p in parts), "committed": sum((p["committed"] for p in parts), []),
+             "dev_diff": mini_diff(b[max(0, i1 - 1):i2 + 1], aft[max(0, j1 - 1):j2 + 1]),
+             "change_id": parts[0]["change_id"].split("#")[0] + "#" + "+".join(p["change_id"].split("#")[1] for p in parts)}
+        m["committed_diff"] = ""
+        if m["committed"]:
+            oj1, oj2 = mapped_region(align(b, orig), i1, i2)
+            m["committed_diff"] = mini_diff(b[max(0, i1 - 1):i2 + 1], orig[max(0, oj1 - 1):oj2 + 1])
+        merged.append(m)
+    return merged
 
 
 def taxonomy(h, pair):
@@ -437,6 +483,15 @@ def main():
                                             if not trivial(norm(a)) and norm(a) not in window and norm(x) == norm(a)})
                         if elsewhere:
                             llm_diff += "\n\u2026 developer-added line(s) also appear elsewhere in the LLM file, line " + ", ".join(map(str, elsewhere[:6]))
+                        before_decls = {m.group(1) for x in bl for m in DECL.finditer(x)}
+                        win_lo, win_hi = max(0, lj1 - 1), lj2 + 1
+                        used = set(re.findall(r"[A-Za-z_$][\w$]*", "\n".join(x for x in ll[win_lo:win_hi])))
+                        for n, x in enumerate(ll):
+                            if win_lo <= n < win_hi:
+                                continue
+                            for m in DECL.finditer(x):
+                                if m.group(1) in used and m.group(1) not in before_decls:
+                                    llm_diff += f"\n\u2026 `{m.group(1)}` is defined by the LLM at line {n + 1}: {x.strip()}"
                         if h["excluded"]:
                             lab, status, why = "excluded", "auto", "non-migration developer change (meta.json ground_truth_notes)"
                         grp["changes"].append({"change_id": h["change_id"], "label": lab, "status": status})

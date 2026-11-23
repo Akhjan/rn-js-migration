@@ -4,7 +4,7 @@ Commit: https://github.com/zephyr128/sweat-drop/commit/51e7be13aa7ff127dcb0f219c
 Pinned: {"@react-native-async-storage/async-storage": {"before": "^2.2.0", "after": "^2.2.0"}, "react-native-mmkv": {"before": null, "after": "^4.3.1"}, "react-native-nitro-modules": {"before": null, "after": "^0.35.5"}}
 
 
-**Suggested migration status:** partially-correct (2/4 developer changes auto-matched; rest needs review (may still be correct))
+**Suggested migration status:** partially-correct (2/3 developer changes auto-matched; rest needs review (may still be correct))
 
 
 ## File `apps/mobile-app/lib/supabase.ts`  (parses: True)
@@ -57,18 +57,18 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 ```
 
 
-### asyncstorage-mmkv-02#C3: not-attempted (suggestion): LLM left these lines exactly as in the original file
+### asyncstorage-mmkv-02#C3+C4: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
-
+    storage: AsyncStorage,
 ```
 
 **Developer / reference** (- before, + after)
 ```diff
   const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
 + const supabaseStorage = createMMKV({ id: 'supabase-auth' });
-  
++ 
 + const supabaseMmkvStorage = {
 +   getItem: async (key: string) => {
 +     const value = supabaseStorage.getString(key);
@@ -85,27 +85,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 +     supabaseStorage.remove(key);
 +   },
 + };
-+ 
-```
-
-
-**LLM** (- before, + LLM)
-```diff
-  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
   
-… developer-added line(s) also appear elsewhere in the LLM file, line 11, 14
-```
-
-
-### asyncstorage-mmkv-02#C4: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
-
-**Before**
-```
-    storage: AsyncStorage,
-```
-
-**Developer / reference** (- before, + after)
-```diff
+  export const supabase = createClient(finalSupabaseUrl, finalSupabaseAnonKey, {
     auth: {
 -     storage: AsyncStorage,
 +     storage: supabaseMmkvStorage,
@@ -115,10 +96,16 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 **LLM** (- before, + LLM)
 ```diff
+  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
+  
+  export const supabase = createClient(finalSupabaseUrl, finalSupabaseAnonKey, {
     auth: {
 -     storage: AsyncStorage,
 +     storage: supabaseStorage,
       autoRefreshToken: true,
+… developer-added line(s) also appear elsewhere in the LLM file, line 11, 14
+… `storage` is defined by the LLM at line 7: const storage = createMMKV();
+… `supabaseStorage` is defined by the LLM at line 9: const supabaseStorage = {
 ```
 
 

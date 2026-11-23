@@ -4,7 +4,7 @@ Commit: https://github.com/sejarparvez/italian-bridge/commit/3726c18f5f72fad21d6
 Pinned: {"@react-native-async-storage/async-storage": {"before": "^3.0.2", "after": null}, "react-native-mmkv": {"before": null, "after": "^4.3.1"}, "react-native-nitro-modules": {"before": null, "after": null}}
 
 
-**Suggested migration status:** partially-correct (1/3 developer changes auto-matched; rest needs review (may still be correct))
+**Suggested migration status:** partially-correct (1/2 developer changes auto-matched; rest needs review (may still be correct))
 
 
 ## File `store/settings-store.ts`  (parses: True)
@@ -42,39 +42,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 ```
 
 
-### asyncstorage-mmkv-03#C2: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
-
-**Before**
-```
-
-```
-
-**Developer / reference** (- before, + after)
-```diff
-  import type { Difficulty } from '@/types/game-type';
-  
-+ const storage = createMMKV({ id: 'italian-bridge-settings' });
-+ 
-```
-
-**Developer actually committed** (v3 API, wrong for the installed v4)
-```diff
-  import type { Difficulty } from '@/types/game-type';
-  
-+ const storage = new MMKV({ id: 'italian-bridge-settings' });
-+ 
-```
-
-**LLM** (- before, + LLM)
-```diff
-  import type { Difficulty } from '@/types/game-type';
-  
-+ const storage = createMMKV();
-+ 
-```
-
-
-### asyncstorage-mmkv-03#C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### asyncstorage-mmkv-03#C2+C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -83,6 +51,37 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 **Developer / reference** (- before, + after)
 ```diff
+  import type { Difficulty } from '@/types/game-type';
++ 
++ const storage = createMMKV({ id: 'italian-bridge-settings' });
+  
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
+  
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
         name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
@@ -102,6 +101,36 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 **Developer actually committed** (v3 API, wrong for the installed v4)
 ```diff
+- import type { Difficulty } from '@/types/game-type';
++ const storage = new MMKV({ id: 'italian-bridge-settings' });
+  
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
+  
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
         name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
@@ -121,6 +150,36 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 **LLM** (- before, + LLM)
 ```diff
+- import type { Difficulty } from '@/types/game-type';
++ const storage = createMMKV();
+  
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
+  
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
         name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({

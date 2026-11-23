@@ -99,6 +99,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 -     return AsyncStorage.getItem(KEYS.TOKEN);
 +     return mmkv.getString(KEYS.TOKEN) ?? null;
     },
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();
 ```
 
 
@@ -124,6 +125,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 -     await AsyncStorage.setItem(KEYS.TOKEN, token);
 +     mmkv.set(KEYS.TOKEN, token);
     },
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();
 ```
 
 
@@ -156,6 +158,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 +     mmkv.remove(KEYS.TOKEN);
     },
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();
 ```
 
 
@@ -181,6 +184,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 -     const data = await AsyncStorage.getItem(KEYS.USER);
 +     const data = mmkv.getString(KEYS.USER);
       return data ? JSON.parse(data) : null;
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();
 ```
 
 
@@ -206,6 +210,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 -     await AsyncStorage.setItem(KEYS.USER, JSON.stringify(user));
 +     mmkv.set(KEYS.USER, JSON.stringify(user));
     },
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();
 ```
 
 
@@ -252,6 +257,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 +     mmkv.remove(KEYS.USER);
 +     mmkv.remove(KEYS.REMEMBER_ME);
     },
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();
 ```
 
 

@@ -162,7 +162,7 @@
   },
   "asyncstorage-mmkv-02": {
    "pair": "asyncstorage-mmkv",
-   "developer_changes": 4,
+   "developer_changes": 3,
    "excluded_changes": 0,
    "developer_silent_candidates": [],
    "models": {
@@ -195,12 +195,7 @@
          "status": "auto"
         },
         {
-         "change_id": "asyncstorage-mmkv-02#C3",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "asyncstorage-mmkv-02#C4",
+         "change_id": "asyncstorage-mmkv-02#C3+C4",
          "label": "alternative",
          "status": "suggestion"
         }
@@ -267,12 +262,7 @@
          "status": "auto"
         },
         {
-         "change_id": "asyncstorage-mmkv-02#C3",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "asyncstorage-mmkv-02#C4",
+         "change_id": "asyncstorage-mmkv-02#C3+C4",
          "label": "alternative",
          "status": "suggestion"
         }
@@ -314,12 +304,7 @@
          "status": "auto"
         },
         {
-         "change_id": "asyncstorage-mmkv-02#C3",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "asyncstorage-mmkv-02#C4",
+         "change_id": "asyncstorage-mmkv-02#C3+C4",
          "label": "alternative",
          "status": "suggestion"
         }
@@ -351,12 +336,7 @@
          "status": "auto"
         },
         {
-         "change_id": "asyncstorage-mmkv-02#C3",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "asyncstorage-mmkv-02#C4",
+         "change_id": "asyncstorage-mmkv-02#C3+C4",
          "label": "alternative",
          "status": "suggestion"
         }
@@ -371,7 +351,7 @@
   },
   "asyncstorage-mmkv-03": {
    "pair": "asyncstorage-mmkv",
-   "developer_changes": 3,
+   "developer_changes": 2,
    "excluded_changes": 0,
    "developer_silent_candidates": [
     [
@@ -408,12 +388,7 @@
          "status": "auto"
         },
         {
-         "change_id": "asyncstorage-mmkv-03#C2",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "asyncstorage-mmkv-03#C3",
+         "change_id": "asyncstorage-mmkv-03#C2+C3",
          "label": "alternative",
          "status": "suggestion"
         }
@@ -451,12 +426,7 @@
          "status": "auto"
         },
         {
-         "change_id": "asyncstorage-mmkv-03#C2",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "asyncstorage-mmkv-03#C3",
+         "change_id": "asyncstorage-mmkv-03#C2+C3",
          "label": "alternative",
          "status": "suggestion"
         }
@@ -483,12 +453,7 @@
          "status": "auto"
         },
         {
-         "change_id": "asyncstorage-mmkv-03#C2",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "asyncstorage-mmkv-03#C3",
+         "change_id": "asyncstorage-mmkv-03#C2+C3",
          "label": "alternative",
          "status": "suggestion"
         }
@@ -503,7 +468,7 @@
   },
   "asyncstorage-mmkv-04": {
    "pair": "asyncstorage-mmkv",
-   "developer_changes": 8,
+   "developer_changes": 7,
    "excluded_changes": 0,
    "developer_silent_candidates": [
     [
@@ -535,12 +500,7 @@
        },
        "changes": [
         {
-         "change_id": "asyncstorage-mmkv-04#C1",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "asyncstorage-mmkv-04#C2",
+         "change_id": "asyncstorage-mmkv-04#C1+C2",
          "label": "wrong-api",
          "status": "suggestion"
         },
@@ -611,12 +571,7 @@
        },
        "changes": [
         {
-         "change_id": "asyncstorage-mmkv-04#C1",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "asyncstorage-mmkv-04#C2",
+         "change_id": "asyncstorage-mmkv-04#C1+C2",
          "label": "alternative",
          "status": "suggestion"
         },
@@ -677,12 +632,7 @@
        },
        "changes": [
         {
-         "change_id": "asyncstorage-mmkv-04#C1",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "asyncstorage-mmkv-04#C2",
+         "change_id": "asyncstorage-mmkv-04#C1+C2",
          "label": "alternative",
          "status": "suggestion"
         },
@@ -734,12 +684,7 @@
        },
        "changes": [
         {
-         "change_id": "asyncstorage-mmkv-04#C1",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "asyncstorage-mmkv-04#C2",
+         "change_id": "asyncstorage-mmkv-04#C1+C2",
          "label": "alternative",
          "status": "suggestion"
         },
@@ -1581,7 +1526,7 @@
   },
   "request-axios-01": {
    "pair": "request-axios",
-   "developer_changes": 20,
+   "developer_changes": 17,
    "excluded_changes": 0,
    "developer_silent_candidates": [
     [
@@ -1664,23 +1609,8 @@
          "status": "suggestion"
         },
         {
-         "change_id": "request-axios-01#C12",
+         "change_id": "request-axios-01#C12+C13+C14+C15",
          "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C13",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C14",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C15",
-         "label": "not-attempted",
          "status": "suggestion"
         },
         {
@@ -1804,22 +1734,7 @@
          "status": "suggestion"
         },
         {
-         "change_id": "request-axios-01#C12",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C13",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C14",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C15",
+         "change_id": "request-axios-01#C12+C13+C14+C15",
          "label": "not-attempted",
          "status": "suggestion"
         },
@@ -1921,22 +1836,7 @@
          "status": "suggestion"
         },
         {
-         "change_id": "request-axios-01#C12",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C13",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C14",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C15",
+         "change_id": "request-axios-01#C12+C13+C14+C15",
          "label": "not-attempted",
          "status": "suggestion"
         },
@@ -2038,22 +1938,7 @@
          "status": "suggestion"
         },
         {
-         "change_id": "request-axios-01#C12",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C13",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C14",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C15",
+         "change_id": "request-axios-01#C12+C13+C14+C15",
          "label": "not-attempted",
          "status": "suggestion"
         },
@@ -2093,7 +1978,7 @@
   },
   "request-axios-02": {
    "pair": "request-axios",
-   "developer_changes": 13,
+   "developer_changes": 10,
    "excluded_changes": 0,
    "developer_silent_candidates": [],
    "models": {
@@ -2125,12 +2010,7 @@
          "status": "auto"
         },
         {
-         "change_id": "request-axios-02#C2",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-02#C3",
+         "change_id": "request-axios-02#C2+C3",
          "label": "alternative",
          "status": "suggestion"
         },
@@ -2145,17 +2025,7 @@
          "status": "auto"
         },
         {
-         "change_id": "request-axios-02#C6",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-02#C7",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-02#C8",
+         "change_id": "request-axios-02#C6+C7+C8",
          "label": "alternative",
          "status": "suggestion"
         },
@@ -2228,12 +2098,7 @@
          "status": "auto"
         },
         {
-         "change_id": "request-axios-02#C2",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-02#C3",
+         "change_id": "request-axios-02#C2+C3",
          "label": "alternative",
          "status": "suggestion"
         },
@@ -2248,17 +2113,7 @@
          "status": "auto"
         },
         {
-         "change_id": "request-axios-02#C6",
-         "label": "alternative",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-02#C7",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-02#C8",
+         "change_id": "request-axios-02#C6+C7+C8",
          "label": "alternative",
          "status": "suggestion"
         },

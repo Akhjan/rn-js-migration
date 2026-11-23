@@ -215,3 +215,15 @@ Checked each repo at the migration commit (package.json deps, test framework, te
   card: version-corrected changes now show three named panes (developer committed | our v4 correction | LLM),
   all as diffs of the same original lines; fixed an uppercase CSS leak and blank lines between diff lines.
   Suggestion for an LLM v3-only call on a version-corrected change is now `wrong-api`.
+- PI screenshot 2 (MMKV-02, Astra r1): "where did `storage` come from, and is the inline adapter right?"
+  `storage` is `const storage = createMMKV();` at line 7 of the LLM file, outside the shown lines. Equivalence
+  checked against @supabase/auth-js 2.98.0 (resolved in the lockfile): `SupportedStorage` methods may return
+  `T | Promise<T>` and the library awaits every call, so Astra's synchronous inline adapter works; setItem is only
+  called with `JSON.stringify(data)`, so the developer's `value == null` branch never runs. One difference: the
+  developer used a separate MMKV instance (`id: 'supabase-auth'`), Astra the default instance (like AsyncStorage,
+  one shared store). Suggested label: alternative.
+- Merged linked developer changes (helper declared in one change, used by exactly one later change): 6 merges
+  (MMKV-02 C3+C4, MMKV-03 C2+C3, MMKV-04 C1+C2, request-axios-01 C12–C15, request-axios-02 C2+C3, C6–C8).
+  Two wrong merges in a first pass were fixed (same-named locals in different methods in MMKV-04; a merge
+  swallowing Gladys' excluded non-migration change). Cards now note when the LLM uses a name it defined elsewhere.
+- Labels: 22 of the PI's 23 saved labels still match; the one on MMKV-02 Astra C3 (now C3+C4) was removed.

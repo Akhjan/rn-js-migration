@@ -21,7 +21,7 @@ asyncstorage-mmkv-01#C8,asyncstorage-mmkv-01,src/utils/storage.ts,"    await Asy
     mmkv.delete(KEYS.REMEMBER_ME);",function call,n:m,element name change; async transformation,suggestion,,,,,
 asyncstorage-mmkv-02#C1,asyncstorage-mmkv-02,apps/mobile-app/lib/supabase.ts,import AsyncStorage from '@react-native-async-storage/async-storage';,,False,False,,import,1:0,async transformation,suggestion,,,,,
 asyncstorage-mmkv-02#C2,asyncstorage-mmkv-02,apps/mobile-app/lib/supabase.ts,,import { createMMKV } from 'react-native-mmkv';,False,False,,import,0:1,,suggestion,,,,,
-asyncstorage-mmkv-02#C3,asyncstorage-mmkv-02,apps/mobile-app/lib/supabase.ts,,"const supabaseStorage = createMMKV({ id: 'supabase-auth' });
+asyncstorage-mmkv-02#C3+C4,asyncstorage-mmkv-02,apps/mobile-app/lib/supabase.ts,"    storage: AsyncStorage,","const supabaseStorage = createMMKV({ id: 'supabase-auth' });
 const supabaseMmkvStorage = {
   getItem: async (key: string) => {
     const value = supabaseStorage.getString(key);
@@ -37,11 +37,11 @@ const supabaseMmkvStorage = {
   removeItem: async (key: string) => {
     supabaseStorage.remove(key);
   },
-};",False,False,,function call,0:1,async transformation; output transformation,suggestion,,,,,
-asyncstorage-mmkv-02#C4,asyncstorage-mmkv-02,apps/mobile-app/lib/supabase.ts,"    storage: AsyncStorage,","    storage: supabaseMmkvStorage,",False,False,,attribute/other,1:1,,suggestion,,,,,
+};
+    storage: supabaseMmkvStorage,",False,False,,function call,1:n,element name change; async transformation; output transformation,suggestion,,,,,
 asyncstorage-mmkv-03#C1,asyncstorage-mmkv-03,store/settings-store.ts,import AsyncStorage from '@react-native-async-storage/async-storage';,import { createMMKV } from 'react-native-mmkv';,False,True,import { MMKV } from 'react-native-mmkv';,import,1:1,async transformation,suggestion,,,,,
-asyncstorage-mmkv-03#C2,asyncstorage-mmkv-03,store/settings-store.ts,,const storage = createMMKV({ id: 'italian-bridge-settings' });,False,True,const storage = new MMKV({ id: 'italian-bridge-settings' });,function call,0:1,,suggestion,,,,,
-asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,store/settings-store.ts,"      storage: createJSONStorage(() => AsyncStorage),","      storage: createJSONStorage(() => ({
+asyncstorage-mmkv-03#C2+C3,asyncstorage-mmkv-03,store/settings-store.ts,"      storage: createJSONStorage(() => AsyncStorage),","const storage = createMMKV({ id: 'italian-bridge-settings' });
+      storage: createJSONStorage(() => ({
         getItem: (name) => {
           const value = storage.getString(name);
           return value ?? null;
@@ -52,7 +52,8 @@ asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,store/settings-store.ts,"      stor
         removeItem: (name) => {
           storage.remove(name);
         },
-      })),",False,True,"      storage: createJSONStorage(() => ({
+      })),",False,True,"const storage = new MMKV({ id: 'italian-bridge-settings' });
+      storage: createJSONStorage(() => ({
         getItem: (name) => {
           const value = storage.getString(name);
           return value ?? null;
@@ -64,16 +65,17 @@ asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,store/settings-store.ts,"      stor
           storage.delete(name);
         },
       })),",function call,1:n,element name change; argument transformed; output transformation,suggestion,,,,,
-asyncstorage-mmkv-04#C1,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"function getNativeStorage(): {
+asyncstorage-mmkv-04#C1+C2,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"function getNativeStorage(): {
   getItem: (key: string) => Promise<string | null>;
   setItem: (key: string, value: string) => Promise<void>;
   removeItem: (key: string) => Promise<void>;
-} | null {","let _mmkv: any = null;
-function getMMKV(): any {
-  if (_mmkv) return _mmkv;",False,False,,JSX expression,n:m,element name change; async transformation,suggestion,,,,,
-asyncstorage-mmkv-04#C2,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"    const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+} | null {
+    const AsyncStorage = require('@react-native-async-storage/async-storage').default;
     if (AsyncStorage?.getItem) {
-      return AsyncStorage;","    const { createMMKV } = require('react-native-mmkv');
+      return AsyncStorage;","let _mmkv: any = null;
+function getMMKV(): any {
+  if (_mmkv) return _mmkv;
+    const { createMMKV } = require('react-native-mmkv');
     _mmkv = createMMKV({ id: 'muzix' });
     return _mmkv;
   } catch {
@@ -81,7 +83,7 @@ asyncstorage-mmkv-04#C2,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"    con
     _mmkv = new MMKV({ id: 'muzix' });
     return _mmkv;
   } catch {
-    return null;",function call,n:m,element name change; async transformation; argument transformed,suggestion,,,,,
+    return null;",JSX expression,n:m,element name change; async transformation; argument transformed,suggestion,,,,,
 asyncstorage-mmkv-04#C3,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"  } catch {}
   return null;",,False,False,,attribute/other,1:0,,suggestion,,,,,
 asyncstorage-mmkv-04#C4,asyncstorage-mmkv-04,web/muzix/store/storage.ts,"    const native = getNativeStorage();
@@ -238,23 +240,26 @@ request-axios-01#C11,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtC
         } catch (oError) {
             fnRequestCallback(oError, null);
         }",False,False,,function call,1:n,element name change,suggestion,,,,,
-request-axios-01#C12,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    if (me._oOptions.lang) {
+request-axios-01#C12+C13+C14+C15,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    if (me._oOptions.lang) {
         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
             oMutableRequestOptions.qs = {};
         }
-        oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);","    const fnAddQueryParam = (oOptions, sParamName, sParamValue) => {
-        if (!sParamValue) {
-            return;",False,False,,function call,n:m,element name change; argument transformed,suggestion,,,,,
-request-axios-01#C13,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    if (this._sCSRFToken) {
+        oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
+    if (this._sCSRFToken) {
         if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
-            oMutableRequestOptions.headers = {};","        if (!oOptions.hasOwnProperty(""params"")) {
-            oOptions.params = {};",False,False,,function call,n:m,argument transformed,suggestion,,,,,
-request-axios-01#C14,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"        oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;",        oOptions.params[sParamName] = sParamValue;,False,False,,attribute/other,1:1,,suggestion,,,,,
-request-axios-01#C15,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,"    if (this._sSAPCookie) {
+            oMutableRequestOptions.headers = {};
+        oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
+    if (this._sSAPCookie) {
         if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
             oMutableRequestOptions.headers = {};
         }
-        oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;","    fnAddQueryParam(oAxiosReqOptions, ""sap-language"", that._oOptions.lang);
+        oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;","    const fnAddQueryParam = (oOptions, sParamName, sParamValue) => {
+        if (!sParamValue) {
+            return;
+        if (!oOptions.hasOwnProperty(""params"")) {
+            oOptions.params = {};
+        oOptions.params[sParamName] = sParamValue;
+    fnAddQueryParam(oAxiosReqOptions, ""sap-language"", that._oOptions.lang);
     const fnAddHeader = (oOptions, sHeaderKey, sHeaderValue) => {
         if (!sHeaderValue) {
             return;",False,False,,function call,n:m,element name change; argument transformed,suggestion,,,,,
@@ -295,15 +300,16 @@ request-axios-01#C20,request-axios-01,packages/ui5-nwabap-deployer-core/lib/AdtC
         fnRequestCallback(oRequestError.message + ""\n\rError message body: "" + oRequestError.response.data, null);
     }",False,False,,function call,n:m,element name change; async transformation,suggestion,,,,,
 request-axios-02#C1,request-axios-02,app/plugins/swag-logger.js,const request = require('request');,const axios = require('axios');,False,False,,import,1:1,argument transformed,suggestion,,,,,
-request-axios-02#C2,request-axios-02,app/plugins/swag-logger.js,"    let options = {
+request-axios-02#C2+C3,request-axios-02,app/plugins/swag-logger.js,"    let options = {
       method: 'post',
       uri: this.log_url,
       json: true,
-      body: resp,","    const options = {
+      body: resp,
+    request(options, (error, response) => {
+      if (error) {","    const options = {
       validateStatus: (status) => status === 200,
-      maxRedirects: 0,",False,False,,attribute/other,n:m,,suggestion,,,,,
-request-axios-02#C3,request-axios-02,app/plugins/swag-logger.js,"    request(options, (error, response) => {
-      if (error) {","    axios
+      maxRedirects: 0,
+    axios
       .post(this.log_url, resp, options)
       .then(() => {
         proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
@@ -322,14 +328,15 @@ request-axios-02#C4,request-axios-02,app/plugins/swag-logger.js,"        return;
         });
       }",,False,False,,function call,1:0,,suggestion,,,,,
 request-axios-02#C5,request-axios-02,app/plugins/version-checker.js,const request = require('request');,const axios = require('axios');,False,False,,import,1:1,argument transformed,suggestion,,,,,
-request-axios-02#C6,request-axios-02,app/plugins/version-checker.js,"      let options = {
+request-axios-02#C6+C7+C8,request-axios-02,app/plugins/version-checker.js,"      let options = {
         method: 'get',
-        uri: `${RELEASES_URL}`,",      const options = {,False,False,,attribute/other,n:1,,suggestion,,,,,
-request-axios-02#C7,request-axios-02,app/plugins/version-checker.js,,"        validateStatus: (status) => status === 200,",False,False,,attribute/other,0:1,,suggestion,,,,,
-request-axios-02#C8,request-axios-02,app/plugins/version-checker.js,"      try {
+        uri: `${RELEASES_URL}`,
+      try {
         request(options, (error, response, body) => {
           if (!error && response.statusCode === 200) {
-            let json_body = JSON.parse(body);","      axios
+            let json_body = JSON.parse(body);","      const options = {
+        validateStatus: (status) => status === 200,
+      axios
         .get(RELEASES_URL, options)
         .then(({ data: json_body }) => {",False,False,,function call,n:m,element name change,suggestion,,,,,
 request-axios-02#C9,request-axios-02,app/plugins/version-checker.js,          } else {,"        })

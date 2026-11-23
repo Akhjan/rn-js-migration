@@ -66,6 +66,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 -   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom);
 +   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom);
   
+… `dayjs` is defined by the LLM at line 9: const dayjs = require('dayjs');
 ```
 
 

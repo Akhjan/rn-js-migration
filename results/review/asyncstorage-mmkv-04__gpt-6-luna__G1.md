@@ -4,13 +4,13 @@ Commit: https://github.com/IntegerAlex/muzix/commit/f7367b885e97859164b57151d2f6
 Pinned: {"@react-native-async-storage/async-storage": {"before": "^3.1.1", "after": null}, "react-native-mmkv": {"before": null, "after": "^4.3.2"}, "react-native-nitro-modules": {"before": null, "after": "^0.36.4"}}
 
 
-**Suggested migration status:** partially-correct (0/8 developer changes auto-matched; rest needs review (may still be correct))
+**Suggested migration status:** partially-correct (0/7 developer changes auto-matched; rest needs review (may still be correct))
 
 
 ## File `web/muzix/store/storage.ts`  (parses: True)
 
 
-### asyncstorage-mmkv-04#C1: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### asyncstorage-mmkv-04#C1+C2: wrong-api (suggestion): LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4
 
 **Before**
 ```
@@ -19,6 +19,9 @@ function getNativeStorage(): {
   setItem: (key: string, value: string) => Promise<void>;
   removeItem: (key: string) => Promise<void>;
 } | null {
+    const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+    if (AsyncStorage?.getItem) {
+      return AsyncStorage;
 ```
 
 **Developer / reference** (- before, + after)
@@ -33,36 +36,6 @@ function getNativeStorage(): {
 + function getMMKV(): any {
 +   if (_mmkv) return _mmkv;
     try {
-```
-
-
-**LLM** (- before, + LLM)
-```diff
-  
-  function getNativeStorage(): {
--   getItem: (key: string) => Promise<string | null>;
--   setItem: (key: string, value: string) => Promise<void>;
--   removeItem: (key: string) => Promise<void>;
-+   getString: (key: string) => string | undefined;
-+   set: (key: string, value: string) => void;
-+   delete: (key: string) => void;
-  } | null {
-    try {
-```
-
-
-### asyncstorage-mmkv-04#C2: wrong-api (suggestion): LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4
-
-**Before**
-```
-    const AsyncStorage = require('@react-native-async-storage/async-storage').default;
-    if (AsyncStorage?.getItem) {
-      return AsyncStorage;
-```
-
-**Developer / reference** (- before, + after)
-```diff
-    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -76,6 +49,15 @@ function getNativeStorage(): {
 
 **Developer actually committed** (v3 API, wrong for the installed v4)
 ```diff
+  
+- function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
+- } | null {
++ let _mmkv: any = null;
++ function getMMKV(): any {
++   if (_mmkv) return _mmkv;
     try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
@@ -90,6 +72,15 @@ function getNativeStorage(): {
 
 **LLM** (- before, + LLM)
 ```diff
+  
+  function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
++   getString: (key: string) => string | undefined;
++   set: (key: string, value: string) => void;
++   delete: (key: string) => void;
+  } | null {
     try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {

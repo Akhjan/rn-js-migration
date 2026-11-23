@@ -37,9 +37,15 @@ touches are marked `version_corrected=yes`, and the review card shows what the d
 The summary also reports % correct excluding these changes (comparable to a developer-only protocol). The
 developer's committed version is still checked for silent failures, where it appears as version drift.
 
+**Linked changes are merged.** When a developer change declares a helper (variable or function, not a library
+import) that exactly one later change uses, both are scored as one change, e.g. `C3+C4` = an adapter object and
+the line that passes it to `createClient`. Judging them apart produced meaningless labels (the LLM may build the
+same adapter inline). A later change that declares the same name (a local in another function) is not a use,
+and excluded non-migration changes are never merged.
+
 **Display.** Developer and LLM changes are shown in the same form: a `-`/`+` diff of the same lines of the
-original file (one line of context). If developer-added lines appear elsewhere in the LLM file, the card says
-where.
+original file (one line of context). If developer-added lines appear elsewhere in the LLM file, or the LLM uses a
+name it defined outside the shown lines, the card says where.
 
 PyMigTax-style tags per developer change: program element (function call, attribute, import, type,
 JSX, hook, config/plugin registration), cardinality (1:1, 1:n, n:1, n:m, 1:0, 0:1), properties

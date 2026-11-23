@@ -4,7 +4,7 @@ Commit: https://github.com/Xzandro/sw-exporter/commit/95bfbf9c6b80a80ae69af76f9b
 Pinned: {"request": {"before": "^2.88.2", "after": null}, "axios": {"before": "^1.6.7", "after": "^1.20.0"}, "backoff": {"before": null, "after": null}, "retry-axios": {"before": null, "after": null}}
 
 
-**Suggested migration status:** partially-correct (2/13 developer changes auto-matched; rest needs review (may still be correct))
+**Suggested migration status:** partially-correct (2/10 developer changes auto-matched; rest needs review (may still be correct))
 
 
 ## File `app/plugins/swag-logger.js`  (parses: True)
@@ -33,7 +33,7 @@ const request = require('request');
 ```
 
 
-### request-axios-02#C2: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-02#C2+C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
@@ -42,6 +42,8 @@ const request = require('request');
       uri: this.log_url,
       json: true,
       body: resp,
+    request(options, (error, response) => {
+      if (error) {
 ```
 
 **Developer / reference** (- before, + after)
@@ -57,36 +59,6 @@ const request = require('request');
 +       validateStatus: (status) => status === 200,
 +       maxRedirects: 0,
       };
-```
-
-
-**LLM** (- before, + LLM)
-```diff
-      const { command } = req;
-  
--     let options = {
--       method: 'post',
--       uri: this.log_url,
--       json: true,
--       body: resp,
--     };
-+     axios.post(this.log_url, resp)
-+       .then((response) => {
-+         if (response.status === 200) {
-+           proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
-```
-
-
-### request-axios-02#C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
-
-**Before**
-```
-    request(options, (error, response) => {
-      if (error) {
-```
-
-**Developer / reference** (- before, + after)
-```diff
   
 -     request(options, (error, response) => {
 -       if (error) {
@@ -102,7 +74,15 @@ const request = require('request');
 
 **LLM** (- before, + LLM)
 ```diff
+      const { command } = req;
   
+-     let options = {
+-       method: 'post',
+-       uri: this.log_url,
+-       json: true,
+-       body: resp,
+-     };
+- 
 -     request(options, (error, response) => {
 -       if (error) {
 -         proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
@@ -111,6 +91,7 @@ const request = require('request');
 +         if (response.status === 200) {
 +           proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
 … developer-added line(s) also appear elsewhere in the LLM file, line 39
+… `axios` is defined by the LLM at line 1: const axios = require('axios');
 ```
 
 
@@ -185,6 +166,7 @@ const request = require('request');
 +           proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
 +         }
 +       });
+… `axios` is defined by the LLM at line 1: const axios = require('axios');
 ```
 
 
@@ -264,13 +246,17 @@ const request = require('request');
 ```
 
 
-### request-axios-02#C6: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-02#C6+C7+C8: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
 
 **Before**
 ```
       let options = {
         method: 'get',
         uri: `${RELEASES_URL}`,
+      try {
+        request(options, (error, response, body) => {
+          if (!error && response.statusCode === 200) {
+            let json_body = JSON.parse(body);
 ```
 
 **Developer / reference** (- before, + after)
@@ -281,54 +267,16 @@ const request = require('request');
 -         uri: `${RELEASES_URL}`,
 +       const options = {
           headers: {
-```
-
-
-**LLM** (- before, + LLM)
-```diff
-        this.proxy = proxy;
-        let options = {
-          method: 'get',
--         uri: `${RELEASES_URL}`,
-+         url: `${RELEASES_URL}`,
-          headers: {
-```
-
-
-### request-axios-02#C7: not-attempted (suggestion): LLM left these lines exactly as in the original file
-
-**Before**
-```
-
-```
-
-**Developer / reference** (- before, + after)
-```diff
+            'User-Agent': 'SW Exporter',
           },
 +         validateStatus: (status) => status === 200,
         };
-```
-
-
-**LLM** (- before, + LLM)
-```diff
-          },
-        };
-```
-
-
-### request-axios-02#C8: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
-
-**Before**
-```
-      try {
-        request(options, (error, response, body) => {
-          if (!error && response.statusCode === 200) {
-            let json_body = JSON.parse(body);
-```
-
-**Developer / reference** (- before, + after)
-```diff
+        proxy.log({
+          type: 'debug',
+          source: 'plugin',
+          name: this.pluginName,
+          message: `You have app version ${global.appVersion}.  Checking against latest release version...`,
+        });
         let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
 -       try {
 -         request(options, (error, response, body) => {
@@ -343,6 +291,21 @@ const request = require('request');
 
 **LLM** (- before, + LLM)
 ```diff
+        this.proxy = proxy;
+        let options = {
+          method: 'get',
+-         uri: `${RELEASES_URL}`,
++         url: `${RELEASES_URL}`,
+          headers: {
+            'User-Agent': 'SW Exporter',
+          },
+        };
+        proxy.log({
+          type: 'debug',
+          source: 'plugin',
+          name: this.pluginName,
+          message: `You have app version ${global.appVersion}.  Checking against latest release version...`,
+        });
         let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
         try {
 -         request(options, (error, response, body) => {
@@ -352,6 +315,7 @@ const request = require('request');
 +           .then((response) => {
 +             let json_body = response.data;
               let message;
+… `axios` is defined by the LLM at line 1: const axios = require('axios');
 ```
 
 

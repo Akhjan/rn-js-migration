@@ -4,7 +4,7 @@ Commit: https://github.com/pfefferf/ui5-nwabap-deployer/commit/ca74ede46987a8286
 Pinned: {"request": {"before": "^2.88.0", "after": null}, "axios": {"before": null, "after": "^0.19.2"}, "backoff": {"before": "^2.5.0", "after": null}, "retry-axios": {"before": null, "after": "^2.1.2"}}
 
 
-**Suggested migration status:** partially-correct (0/20 developer changes auto-matched; rest needs review (may still be correct))
+**Suggested migration status:** partially-correct (0/17 developer changes auto-matched; rest needs review (may still be correct))
 
 
 ## File `packages/ui5-nwabap-deployer-core/lib/AdtClient.js`  (parses: True)
@@ -271,6 +271,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 +         });
 +     }
   
+… `https` is defined by the LLM at line 4: const https = require("https");
 ```
 
 
@@ -375,7 +376,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C12: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-01#C12+C13+C14+C15: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
 
 **Before**
 ```
@@ -384,95 +385,10 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
             oMutableRequestOptions.qs = {};
         }
         oMutableRequestOptions.qs["sap-language"] = encodeURIComponent(me._oOptions.lang);
-```
-
-**Developer / reference** (- before, + after)
-```diff
-  
--     if (me._oOptions.lang) {
--         if (!oMutableRequestOptions.hasOwnProperty("qs")) {
--             oMutableRequestOptions.qs = {};
-+     const fnAddQueryParam = (oOptions, sParamName, sParamValue) => {
-+         if (!sParamValue) {
-+             return;
-          }
--         oMutableRequestOptions.qs["sap-language"] = encodeURIComponent(me._oOptions.lang);
--     }
-```
-
-
-**LLM** (- before, + LLM)
-```diff
-  
-      if (me._oOptions.lang) {
-          if (!oMutableRequestOptions.hasOwnProperty("qs")) {
-              oMutableRequestOptions.qs = {};
-          }
-          oMutableRequestOptions.qs["sap-language"] = encodeURIComponent(me._oOptions.lang);
-      }
-… developer-added line(s) also appear elsewhere in the LLM file, line 57, 73, 76, 81
-```
-
-
-### request-axios-01#C13: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
-
-**Before**
-```
     if (this._sCSRFToken) {
         if (!oMutableRequestOptions.hasOwnProperty("headers")) {
             oMutableRequestOptions.headers = {};
-```
-
-**Developer / reference** (- before, + after)
-```diff
-  
--     if (this._sCSRFToken) {
--         if (!oMutableRequestOptions.hasOwnProperty("headers")) {
--             oMutableRequestOptions.headers = {};
-+         if (!oOptions.hasOwnProperty("params")) {
-+             oOptions.params = {};
-          }
-```
-
-
-**LLM** (- before, + LLM)
-```diff
-  
-      if (this._sCSRFToken) {
-          if (!oMutableRequestOptions.hasOwnProperty("headers")) {
-              oMutableRequestOptions.headers = {};
-          }
-```
-
-
-### request-axios-01#C14: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
-
-**Before**
-```
         oMutableRequestOptions.headers["x-csrf-token"] = this._sCSRFToken;
-```
-
-**Developer / reference** (- before, + after)
-```diff
-          }
--         oMutableRequestOptions.headers["x-csrf-token"] = this._sCSRFToken;
-+         oOptions.params[sParamName] = sParamValue;
-      }
-```
-
-
-**LLM** (- before, + LLM)
-```diff
-          }
-          oMutableRequestOptions.headers["x-csrf-token"] = this._sCSRFToken;
-      }
-```
-
-
-### request-axios-01#C15: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
-
-**Before**
-```
     if (this._sSAPCookie) {
         if (!oMutableRequestOptions.hasOwnProperty("headers")) {
             oMutableRequestOptions.headers = {};
@@ -482,6 +398,26 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 
 **Developer / reference** (- before, + after)
 ```diff
+  
+-     if (me._oOptions.lang) {
+-         if (!oMutableRequestOptions.hasOwnProperty("qs")) {
+-             oMutableRequestOptions.qs = {};
+-         }
+-         oMutableRequestOptions.qs["sap-language"] = encodeURIComponent(me._oOptions.lang);
++     const fnAddQueryParam = (oOptions, sParamName, sParamValue) => {
++         if (!sParamValue) {
++             return;
+      }
+  
+-     if (this._sCSRFToken) {
+-         if (!oMutableRequestOptions.hasOwnProperty("headers")) {
+-             oMutableRequestOptions.headers = {};
++         if (!oOptions.hasOwnProperty("params")) {
++             oOptions.params = {};
+          }
+-         oMutableRequestOptions.headers["x-csrf-token"] = this._sCSRFToken;
++         oOptions.params[sParamName] = sParamValue;
+      }
   
 -     if (this._sSAPCookie) {
 -         if (!oMutableRequestOptions.hasOwnProperty("headers")) {
@@ -499,6 +435,20 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 
 **LLM** (- before, + LLM)
 ```diff
+  
+      if (me._oOptions.lang) {
+          if (!oMutableRequestOptions.hasOwnProperty("qs")) {
+              oMutableRequestOptions.qs = {};
+          }
+          oMutableRequestOptions.qs["sap-language"] = encodeURIComponent(me._oOptions.lang);
+      }
+  
+      if (this._sCSRFToken) {
+          if (!oMutableRequestOptions.hasOwnProperty("headers")) {
+              oMutableRequestOptions.headers = {};
+          }
+          oMutableRequestOptions.headers["x-csrf-token"] = this._sCSRFToken;
+      }
   
       if (this._sSAPCookie) {
           if (!oMutableRequestOptions.hasOwnProperty("headers")) {
@@ -555,6 +505,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
           fnRequestCallback(oError, oResponse);
       });
   
+… `axios` is defined by the LLM at line 3: const axios = require("axios");
 ```
 
 

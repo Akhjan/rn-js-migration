@@ -99,6 +99,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 -     return AsyncStorage.getItem(KEYS.TOKEN);
 +     return storageInstance.getString(KEYS.TOKEN) ?? null;
     },
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();
 ```
 
 
@@ -124,6 +125,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 -     await AsyncStorage.setItem(KEYS.TOKEN, token);
 +     storageInstance.set(KEYS.TOKEN, token);
     },
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();
 ```
 
 
@@ -156,6 +158,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 +     storageInstance.delete(KEYS.TOKEN);
     },
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();
 ```
 
 
@@ -181,6 +184,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 -     const data = await AsyncStorage.getItem(KEYS.USER);
 +     const data = storageInstance.getString(KEYS.USER);
       return data ? JSON.parse(data) : null;
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();
 ```
 
 
@@ -206,6 +210,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 -     await AsyncStorage.setItem(KEYS.USER, JSON.stringify(user));
 +     storageInstance.set(KEYS.USER, JSON.stringify(user));
     },
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();
 ```
 
 
@@ -252,6 +257,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 +     storageInstance.delete(KEYS.USER);
 +     storageInstance.delete(KEYS.REMEMBER_ME);
     },
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();
 ```
 
 

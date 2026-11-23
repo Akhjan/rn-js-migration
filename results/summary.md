@@ -1,6 +1,6 @@
 # Results: silent failures in LLM library migrations (JS/TS, React Native)
 
-> **PRELIMINARY: 248 of 248 items still carry automatic suggestions, not human labels.** Numbers below will change after manual review of `results/manual_review.csv`. Only `exact` matches (identical normalised code) are automatic; every other label is a suggestion.
+> **PRELIMINARY: 219 of 219 items still carry automatic suggestions, not human labels.** Numbers below will change after manual review of `results/manual_review.csv`. Only `exact` matches (identical normalised code) are automatic; every other label is a suggestion.
 
 Models: `gpt-6.2-astra` (frontier, effort medium, temperature not supported), `gpt-6-luna` (small, effort none, temperature 0)
   
@@ -14,15 +14,15 @@ For MMKV -01/-03/-04 the reference is version-corrected (the developer's v3 call
 
 | model | correct (confirmed) | incorrect (confirmed) | pending review | migrations fully correct (confirmed)* | correct, excluding version-corrected changes |
 |---|---|---|---|---|---|
-| `gpt-6.2-astra` | 34% (96/285) | 0% (0/285) | 66% (189/285) | 0% (0/30) | 33% (87/261) |
-| `gpt-6-luna` | 37% (35/95) | 0% (0/95) | 63% (60/95) | 0% (0/10) | 39% (34/87) |
+| `gpt-6.2-astra` | 37% (96/258) | 0% (0/258) | 63% (162/258) | 0% (0/30) | 37% (87/237) |
+| `gpt-6-luna` | 41% (35/86) | 0% (0/86) | 59% (51/86) | 0% (0/10) | 43% (34/79) |
 
 **Version-corrected changes** (where the developer's committed code would not run on the installed library):
 
 | model | confirmed correct vs the corrected (v4) reference | LLM wrote a v3-only call | other / pending |
 |---|---|---|---|
-| `gpt-6.2-astra` | 9 | 0 | 15 |
-| `gpt-6-luna` | 1 | 5 | 2 |
+| `gpt-6.2-astra` | 9 | 0 | 12 |
+| `gpt-6-luna` | 1 | 5 | 1 |
 
 \* `correct` or `correct-with-extra-changes`. Paper reference (GPT-4o, Python, 2024 models): ~94% of code changes and ~57% of migrations correct.
 
@@ -262,9 +262,9 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | pair | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|
-| asyncstorage-mmkv | 41% (27/66), 39 pending | 14% (3/22), 19 pending |
+| asyncstorage-mmkv | 47% (27/57), 30 pending | 16% (3/19), 16 pending |
 | moment-dayjs | 51% (63/123), 60 pending | 73% (30/41), 11 pending |
-| request-axios | 6% (6/96), 90 pending | 6% (2/32), 30 pending |
+| request-axios | 8% (6/78), 72 pending | 8% (2/26), 24 pending |
 
 ## Code changes correct by PyMigTax-style category (suggested tags; confirmed-correct only)
 
@@ -273,8 +273,8 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | program element | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
-| function call | 65 | 33% (60/183) | 36% (22/61) |
-| attribute/other | 17 | 7% (3/45) | 7% (1/15) |
+| function call | 61 | 35% (60/171) | 39% (22/57) |
+| attribute/other | 12 | 10% (3/30) | 10% (1/10) |
 | import | 11 | 73% (24/33) | 73% (8/11) |
 | config/plugin registration | 4 | 75% (9/12) | 75% (3/4) |
 | JSX expression | 2 | 0% (0/6) | 0% (0/2) |
@@ -284,12 +284,11 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | cardinality | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
-| 1:1 | 46 | 59% (72/123) | 63% (26/41) |
-| n:m | 28 | 7% (6/81) | 11% (3/27) |
-| 1:n | 10 | 20% (6/30) | 20% (2/10) |
+| 1:1 | 44 | 62% (72/117) | 67% (26/39) |
+| n:m | 24 | 9% (6/69) | 13% (3/23) |
+| 1:n | 11 | 18% (6/33) | 18% (2/11) |
 | 1:0 | 10 | 20% (6/30) | 20% (2/10) |
-| 0:1 | 6 | 33% (6/18) | 33% (2/6) |
-| n:1 | 1 | 0% (0/3) | 0% (0/1) |
+| 0:1 | 3 | 67% (6/9) | 67% (2/3) |
 
 ## Run-to-run consistency
 
@@ -300,8 +299,8 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | model | cutoff | confirmed-correct code changes, commits before cutoff | after cutoff |
 |---|---|---|---|
-| `gpt-6.2-astra` | 2026-05-18 | 32% (63/195) | 37% (33/90) |
-| `gpt-6-luna` | 2026-05-18 | 37% (24/65) | 37% (11/30) |
+| `gpt-6.2-astra` | 2026-05-18 | 35% (63/180) | 42% (33/78) |
+| `gpt-6-luna` | 2026-05-18 | 40% (24/60) | 42% (11/26) |
 
 ## API usage and cost
 

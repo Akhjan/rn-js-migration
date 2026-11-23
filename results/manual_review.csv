@@ -32,21 +32,24 @@ asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C3,asyncstorage-mmkv-01,
     },","    async getToken(): Promise<string | null> {
 -     return AsyncStorage.getItem(KEYS.TOKEN);
 +     return storageInstance.getString(KEYS.TOKEN) ?? null;
-    },",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+    },
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C4,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C4,"    async setToken(token: string): Promise<void> {
 -     await AsyncStorage.setItem(KEYS.TOKEN, token);
 +     mmkv.set(KEYS.TOKEN, token);
     },","    async setToken(token: string): Promise<void> {
 -     await AsyncStorage.setItem(KEYS.TOKEN, token);
 +     storageInstance.set(KEYS.TOKEN, token);
-    },",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+    },
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C5,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C5,"    async removeToken(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 +     mmkv.remove(KEYS.TOKEN);
     },","    async removeToken(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 +     storageInstance.delete(KEYS.TOKEN);
-    },","    async removeToken(): Promise<void> {
+    },
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();","    async removeToken(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 +     mmkv.delete(KEYS.TOKEN);
     },",yes,wrong-api,LLM wrote the react-native-mmkv v3 call (like the developer's commit); it does not exist in the installed v4,suggestion,,,,
@@ -56,14 +59,16 @@ asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C6,asyncstorage-mmkv-01,
       return data ? JSON.parse(data) : null;","    async getUser(): Promise<any | null> {
 -     const data = await AsyncStorage.getItem(KEYS.USER);
 +     const data = storageInstance.getString(KEYS.USER);
-      return data ? JSON.parse(data) : null;",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+      return data ? JSON.parse(data) : null;
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C7,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C7,"    async setUser(user: any): Promise<void> {
 -     await AsyncStorage.setItem(KEYS.USER, JSON.stringify(user));
 +     mmkv.set(KEYS.USER, JSON.stringify(user));
     },","    async setUser(user: any): Promise<void> {
 -     await AsyncStorage.setItem(KEYS.USER, JSON.stringify(user));
 +     storageInstance.set(KEYS.USER, JSON.stringify(user));
-    },",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+    },
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C8,asyncstorage-mmkv-01,gpt-6-luna,r1,G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C8,"    async clear(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 -     await AsyncStorage.removeItem(KEYS.USER);
@@ -78,7 +83,8 @@ asyncstorage-mmkv-01|gpt-6-luna|G1|asyncstorage-mmkv-01#C8,asyncstorage-mmkv-01,
 +     storageInstance.delete(KEYS.TOKEN);
 +     storageInstance.delete(KEYS.USER);
 +     storageInstance.delete(KEYS.REMEMBER_ME);
-    },","    async clear(): Promise<void> {
+    },
+… `storageInstance` is defined by the LLM at line 3: const storageInstance = new MMKV();","    async clear(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 -     await AsyncStorage.removeItem(KEYS.USER);
 -     await AsyncStorage.removeItem(KEYS.REMEMBER_ME);
@@ -120,21 +126,24 @@ asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C3,asyncstorage-mmkv-
     },","    async getToken(): Promise<string | null> {
 -     return AsyncStorage.getItem(KEYS.TOKEN);
 +     return mmkv.getString(KEYS.TOKEN) ?? null;
-    },",,,exact,all developer-added lines present; removed lines gone,auto,,,,
+    },
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();",,,exact,all developer-added lines present; removed lines gone,auto,,,,
 asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C4,asyncstorage-mmkv-01,gpt-6.2-astra,"r1,r2,r3",G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C4,"    async setToken(token: string): Promise<void> {
 -     await AsyncStorage.setItem(KEYS.TOKEN, token);
 +     mmkv.set(KEYS.TOKEN, token);
     },","    async setToken(token: string): Promise<void> {
 -     await AsyncStorage.setItem(KEYS.TOKEN, token);
 +     mmkv.set(KEYS.TOKEN, token);
-    },",,,exact,all developer-added lines present; removed lines gone,auto,,,,
+    },
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();",,,exact,all developer-added lines present; removed lines gone,auto,,,,
 asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C5,asyncstorage-mmkv-01,gpt-6.2-astra,"r1,r2,r3",G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C5,"    async removeToken(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 +     mmkv.remove(KEYS.TOKEN);
     },","    async removeToken(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 +     mmkv.remove(KEYS.TOKEN);
-    },","    async removeToken(): Promise<void> {
+    },
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();","    async removeToken(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 +     mmkv.delete(KEYS.TOKEN);
     },",yes,exact,all developer-added lines present; removed lines gone,auto,,,,
@@ -144,14 +153,16 @@ asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C6,asyncstorage-mmkv-
       return data ? JSON.parse(data) : null;","    async getUser(): Promise<any | null> {
 -     const data = await AsyncStorage.getItem(KEYS.USER);
 +     const data = mmkv.getString(KEYS.USER);
-      return data ? JSON.parse(data) : null;",,,exact,all developer-added lines present; removed lines gone,auto,,,,
+      return data ? JSON.parse(data) : null;
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();",,,exact,all developer-added lines present; removed lines gone,auto,,,,
 asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C7,asyncstorage-mmkv-01,gpt-6.2-astra,"r1,r2,r3",G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C7,"    async setUser(user: any): Promise<void> {
 -     await AsyncStorage.setItem(KEYS.USER, JSON.stringify(user));
 +     mmkv.set(KEYS.USER, JSON.stringify(user));
     },","    async setUser(user: any): Promise<void> {
 -     await AsyncStorage.setItem(KEYS.USER, JSON.stringify(user));
 +     mmkv.set(KEYS.USER, JSON.stringify(user));
-    },",,,exact,all developer-added lines present; removed lines gone,auto,,,,
+    },
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();",,,exact,all developer-added lines present; removed lines gone,auto,,,,
 asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C8,asyncstorage-mmkv-01,gpt-6.2-astra,"r1,r2,r3",G1,src/utils/storage.ts,dev-change,asyncstorage-mmkv-01#C8,"    async clear(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 -     await AsyncStorage.removeItem(KEYS.USER);
@@ -166,7 +177,8 @@ asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C8,asyncstorage-mmkv-
 +     mmkv.remove(KEYS.TOKEN);
 +     mmkv.remove(KEYS.USER);
 +     mmkv.remove(KEYS.REMEMBER_ME);
-    },","    async clear(): Promise<void> {
+    },
+… `mmkv` is defined by the LLM at line 3: const mmkv = createMMKV();","    async clear(): Promise<void> {
 -     await AsyncStorage.removeItem(KEYS.TOKEN);
 -     await AsyncStorage.removeItem(KEYS.USER);
 -     await AsyncStorage.removeItem(KEYS.REMEMBER_ME);
@@ -186,9 +198,9 @@ asyncstorage-mmkv-02|gpt-6-luna|G1|asyncstorage-mmkv-02#C2,asyncstorage-mmkv-02,
   import { getDeviceFingerprintHash } from '@/lib/security/deviceFingerprint';","  import Constants from 'expo-constants';
   import { getDeviceFingerprintHash } from '@/lib/security/deviceFingerprint';
 … developer-added line(s) also appear elsewhere in the LLM file, line 3",,,exact,all developer-added lines present; removed lines gone,auto,,,,
-asyncstorage-mmkv-02|gpt-6-luna|G1|asyncstorage-mmkv-02#C3,asyncstorage-mmkv-02,gpt-6-luna,r1,G1,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C3,"  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
+asyncstorage-mmkv-02|gpt-6-luna|G1|asyncstorage-mmkv-02#C3+C4,asyncstorage-mmkv-02,gpt-6-luna,r1,G1,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C3+C4,"  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
 + const supabaseStorage = createMMKV({ id: 'supabase-auth' });
-  
++ 
 + const supabaseMmkvStorage = {
 +   getItem: async (key: string) => {
 +     const value = supabaseStorage.getString(key);
@@ -205,16 +217,21 @@ asyncstorage-mmkv-02|gpt-6-luna|G1|asyncstorage-mmkv-02#C3,asyncstorage-mmkv-02,
 +     supabaseStorage.remove(key);
 +   },
 + };
-+ ","  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
   
-… developer-added line(s) also appear elsewhere in the LLM file, line 11, 14",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
-asyncstorage-mmkv-02|gpt-6-luna|G1|asyncstorage-mmkv-02#C4,asyncstorage-mmkv-02,gpt-6-luna,r1,G1,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C4,"    auth: {
+  export const supabase = createClient(finalSupabaseUrl, finalSupabaseAnonKey, {
+    auth: {
 -     storage: AsyncStorage,
 +     storage: supabaseMmkvStorage,
-      autoRefreshToken: true,","    auth: {
+      autoRefreshToken: true,","  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
+  
+  export const supabase = createClient(finalSupabaseUrl, finalSupabaseAnonKey, {
+    auth: {
 -     storage: AsyncStorage,
 +     storage: supabaseStorage,
-      autoRefreshToken: true,",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+      autoRefreshToken: true,
+… developer-added line(s) also appear elsewhere in the LLM file, line 11, 14
+… `storage` is defined by the LLM at line 7: const storage = createMMKV();
+… `supabaseStorage` is defined by the LLM at line 9: const supabaseStorage = {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-02|gpt-6-luna|G1|before.ts|E1,asyncstorage-mmkv-02,gpt-6-luna,r1,G1,apps/mobile-app/lib/supabase.ts,extra-change,,"  (developer left these lines unchanged)
 ","+ 
 + const storage = createMMKV();
@@ -229,7 +246,7 @@ asyncstorage-mmkv-02|gpt-6-luna|G1|before.ts|E1,asyncstorage-mmkv-02,gpt-6-luna,
 +   },
 + };",,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
 asyncstorage-mmkv-02|gpt-6-luna|G1|silent|version-drift,asyncstorage-mmkv-02,gpt-6-luna,r1,G1,,silent-failure,,,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.1 pinned; v4 instance has remove(), no delete()",suggestion,,,,
-asyncstorage-mmkv-02|gpt-6-luna|G1|migration,asyncstorage-mmkv-02,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,2/4 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+asyncstorage-mmkv-02|gpt-6-luna|G1|migration,asyncstorage-mmkv-02,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-02|gpt-6.2-astra|G1|asyncstorage-mmkv-02#C1,asyncstorage-mmkv-02,gpt-6.2-astra,r1,G1,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C1,"  import { createClient } from '@supabase/supabase-js';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
   import Constants from 'expo-constants';","  import { createClient } from '@supabase/supabase-js';
@@ -241,9 +258,9 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G1|asyncstorage-mmkv-02#C2,asyncstorage-mmkv-
   import { getDeviceFingerprintHash } from '@/lib/security/deviceFingerprint';","  import Constants from 'expo-constants';
   import { getDeviceFingerprintHash } from '@/lib/security/deviceFingerprint';
 … developer-added line(s) also appear elsewhere in the LLM file, line 3",,,exact,all developer-added lines present; removed lines gone,auto,,,,
-asyncstorage-mmkv-02|gpt-6.2-astra|G1|asyncstorage-mmkv-02#C3,asyncstorage-mmkv-02,gpt-6.2-astra,r1,G1,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C3,"  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
+asyncstorage-mmkv-02|gpt-6.2-astra|G1|asyncstorage-mmkv-02#C3+C4,asyncstorage-mmkv-02,gpt-6.2-astra,r1,G1,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C3+C4,"  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
 + const supabaseStorage = createMMKV({ id: 'supabase-auth' });
-  
++ 
 + const supabaseMmkvStorage = {
 +   getItem: async (key: string) => {
 +     const value = supabaseStorage.getString(key);
@@ -260,12 +277,15 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G1|asyncstorage-mmkv-02#C3,asyncstorage-mmkv-
 +     supabaseStorage.remove(key);
 +   },
 + };
-+ ","  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
-  ",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
-asyncstorage-mmkv-02|gpt-6.2-astra|G1|asyncstorage-mmkv-02#C4,asyncstorage-mmkv-02,gpt-6.2-astra,r1,G1,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C4,"    auth: {
+  
+  export const supabase = createClient(finalSupabaseUrl, finalSupabaseAnonKey, {
+    auth: {
 -     storage: AsyncStorage,
 +     storage: supabaseMmkvStorage,
-      autoRefreshToken: true,","    auth: {
+      autoRefreshToken: true,","  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
+  
+  export const supabase = createClient(finalSupabaseUrl, finalSupabaseAnonKey, {
+    auth: {
 -     storage: AsyncStorage,
 +     storage: {
 +       getItem: (key: string) => storage.getString(key) ?? null,
@@ -274,25 +294,27 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G1|asyncstorage-mmkv-02#C4,asyncstorage-mmkv-
 +         storage.remove(key);
 +       },
 +     },
-      autoRefreshToken: true,",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+      autoRefreshToken: true,
+… `storage` is defined by the LLM at line 7: const storage = createMMKV();",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-02|gpt-6.2-astra|G1|before.ts|E1,asyncstorage-mmkv-02,gpt-6.2-astra,r1,G1,apps/mobile-app/lib/supabase.ts,extra-change,,"  (developer left these lines unchanged)
 ","+ 
 + const storage = createMMKV();",,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
-asyncstorage-mmkv-02|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r1,G1,,migration,,,,,,partially-correct,2/4 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+asyncstorage-mmkv-02|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r1,G1,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-02|gpt-6.2-astra|G2|asyncstorage-mmkv-02#C1,asyncstorage-mmkv-02,gpt-6.2-astra,r2,G2,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C1,"  import { createClient } from '@supabase/supabase-js';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
   import Constants from 'expo-constants';","  import { createClient } from '@supabase/supabase-js';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
 + import { createMMKV } from 'react-native-mmkv';
-  import Constants from 'expo-constants';",,,exact,developer only removed lines; also removed in LLM output,auto,,,,
+  import Constants from 'expo-constants';
+… `mmkv` is defined by the LLM at line 21: const mmkv = createMMKV();",,,exact,developer only removed lines; also removed in LLM output,auto,,,,
 asyncstorage-mmkv-02|gpt-6.2-astra|G2|asyncstorage-mmkv-02#C2,asyncstorage-mmkv-02,gpt-6.2-astra,r2,G2,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C2,"  import Constants from 'expo-constants';
 + import { createMMKV } from 'react-native-mmkv';
   import { getDeviceFingerprintHash } from '@/lib/security/deviceFingerprint';","  import Constants from 'expo-constants';
   import { getDeviceFingerprintHash } from '@/lib/security/deviceFingerprint';
 … developer-added line(s) also appear elsewhere in the LLM file, line 3",,,exact,all developer-added lines present; removed lines gone,auto,,,,
-asyncstorage-mmkv-02|gpt-6.2-astra|G2|asyncstorage-mmkv-02#C3,asyncstorage-mmkv-02,gpt-6.2-astra,r2,G2,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C3,"  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
+asyncstorage-mmkv-02|gpt-6.2-astra|G2|asyncstorage-mmkv-02#C3+C4,asyncstorage-mmkv-02,gpt-6.2-astra,r2,G2,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C3+C4,"  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
 + const supabaseStorage = createMMKV({ id: 'supabase-auth' });
-  
++ 
 + const supabaseMmkvStorage = {
 +   getItem: async (key: string) => {
 +     const value = supabaseStorage.getString(key);
@@ -309,13 +331,16 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G2|asyncstorage-mmkv-02#C3,asyncstorage-mmkv-
 +     supabaseStorage.remove(key);
 +   },
 + };
-+ ","  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
-+ const mmkv = createMMKV();
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-02|gpt-6.2-astra|G2|asyncstorage-mmkv-02#C4,asyncstorage-mmkv-02,gpt-6.2-astra,r2,G2,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C4,"    auth: {
+  
+  export const supabase = createClient(finalSupabaseUrl, finalSupabaseAnonKey, {
+    auth: {
 -     storage: AsyncStorage,
 +     storage: supabaseMmkvStorage,
-      autoRefreshToken: true,","    auth: {
+      autoRefreshToken: true,","- const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
++ const mmkv = createMMKV();
+  
+  export const supabase = createClient(finalSupabaseUrl, finalSupabaseAnonKey, {
+    auth: {
 -     storage: AsyncStorage,
 +     storage: {
 +       getItem: (key: string) => mmkv.getString(key) ?? null,
@@ -325,7 +350,7 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G2|asyncstorage-mmkv-02#C4,asyncstorage-mmkv-
 +       },
 +     },
       autoRefreshToken: true,",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-02|gpt-6.2-astra|G2|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r2,G2,,migration,,,,,,partially-correct,2/4 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+asyncstorage-mmkv-02|gpt-6.2-astra|G2|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r2,G2,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-02|gpt-6.2-astra|G3|asyncstorage-mmkv-02#C1,asyncstorage-mmkv-02,gpt-6.2-astra,r3,G3,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C1,"  import { createClient } from '@supabase/supabase-js';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
   import Constants from 'expo-constants';","  import { createClient } from '@supabase/supabase-js';
@@ -337,9 +362,9 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G3|asyncstorage-mmkv-02#C2,asyncstorage-mmkv-
   import { getDeviceFingerprintHash } from '@/lib/security/deviceFingerprint';","  import Constants from 'expo-constants';
   import { getDeviceFingerprintHash } from '@/lib/security/deviceFingerprint';
 … developer-added line(s) also appear elsewhere in the LLM file, line 3",,,exact,all developer-added lines present; removed lines gone,auto,,,,
-asyncstorage-mmkv-02|gpt-6.2-astra|G3|asyncstorage-mmkv-02#C3,asyncstorage-mmkv-02,gpt-6.2-astra,r3,G3,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C3,"  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
+asyncstorage-mmkv-02|gpt-6.2-astra|G3|asyncstorage-mmkv-02#C3+C4,asyncstorage-mmkv-02,gpt-6.2-astra,r3,G3,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C3+C4,"  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
 + const supabaseStorage = createMMKV({ id: 'supabase-auth' });
-  
++ 
 + const supabaseMmkvStorage = {
 +   getItem: async (key: string) => {
 +     const value = supabaseStorage.getString(key);
@@ -356,13 +381,16 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G3|asyncstorage-mmkv-02#C3,asyncstorage-mmkv-
 +     supabaseStorage.remove(key);
 +   },
 + };
-+ ","  const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
-+ const storage = createMMKV();
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-02|gpt-6.2-astra|G3|asyncstorage-mmkv-02#C4,asyncstorage-mmkv-02,gpt-6.2-astra,r3,G3,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C4,"    auth: {
+  
+  export const supabase = createClient(finalSupabaseUrl, finalSupabaseAnonKey, {
+    auth: {
 -     storage: AsyncStorage,
 +     storage: supabaseMmkvStorage,
-      autoRefreshToken: true,","    auth: {
+      autoRefreshToken: true,","- const finalSupabaseAnonKey = supabaseAnonKey || 'placeholder-anon-key';
++ const storage = createMMKV();
+  
+  export const supabase = createClient(finalSupabaseUrl, finalSupabaseAnonKey, {
+    auth: {
 -     storage: AsyncStorage,
 +     storage: {
 +       getItem: (key) => storage.getString(key) ?? null,
@@ -372,7 +400,7 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G3|asyncstorage-mmkv-02#C4,asyncstorage-mmkv-
 +       },
 +     },
       autoRefreshToken: true,",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-02|gpt-6.2-astra|G3|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,2/4 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+asyncstorage-mmkv-02|gpt-6.2-astra|G3|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-03|developer|silent|1,asyncstorage-mmkv-03,DEVELOPER,,,,silent-failure (developer),,,,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.3.1 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
 asyncstorage-mmkv-03|developer|silent|2,asyncstorage-mmkv-03,DEVELOPER,,,,silent-failure (developer),,,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.1 pinned; v4 instance has remove(), no delete()",suggestion,,,,
 asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-03,gpt-6-luna,r1,G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C1,"  import { persist, createJSONStorage } from 'zustand/middleware';
@@ -385,17 +413,38 @@ asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-03,
 - import AsyncStorage from '@react-native-async-storage/async-storage';
 + import { MMKV } from 'react-native-mmkv';
   import type { Difficulty } from '@/types/game-type';",yes,exact,all developer-added lines present; removed lines gone,auto,,,,
-asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C2,asyncstorage-mmkv-03,gpt-6-luna,r1,G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C2,"  import type { Difficulty } from '@/types/game-type';
-  
+asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C2+C3,asyncstorage-mmkv-03,gpt-6-luna,r1,G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C2+C3,"  import type { Difficulty } from '@/types/game-type';
++ 
 + const storage = createMMKV({ id: 'italian-bridge-settings' });
-+ ","  import type { Difficulty } from '@/types/game-type';
   
-+ const storage = createMMKV();
-+ ","  import type { Difficulty } from '@/types/game-type';
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
   
-+ const storage = new MMKV({ id: 'italian-bridge-settings' });
-+ ",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,gpt-6-luna,r1,G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C3,"        name: 'italian-bridge-settings',
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
+        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
 +         getItem: (name) => {
@@ -409,14 +458,74 @@ asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,
 +           storage.remove(name);
 +         },
 +       })),
-+     },","        name: 'italian-bridge-settings',
++     },","- import type { Difficulty } from '@/types/game-type';
++ const storage = createMMKV();
+  
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
+  
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
+        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
 +         getItem: (name) => storage.getString(name) ?? null,
 +         setItem: (name, value) => storage.set(name, value),
 +         removeItem: (name) => storage.remove(name),
 +       })),
-      },","        name: 'italian-bridge-settings',
+      },","- import type { Difficulty } from '@/types/game-type';
++ const storage = new MMKV({ id: 'italian-bridge-settings' });
+  
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
+  
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
+        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
 +         getItem: (name) => {
@@ -431,7 +540,7 @@ asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,
 +         },
 +       })),
 +     },",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-03|gpt-6-luna|G1|migration,asyncstorage-mmkv-03,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,1/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+asyncstorage-mmkv-03|gpt-6-luna|G1|migration,asyncstorage-mmkv-03,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,1/2 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-03,gpt-6.2-astra,"r1,r2",G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C1,"  import { persist, createJSONStorage } from 'zustand/middleware';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
 + import { createMMKV } from 'react-native-mmkv';
@@ -442,17 +551,38 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-
 - import AsyncStorage from '@react-native-async-storage/async-storage';
 + import { MMKV } from 'react-native-mmkv';
   import type { Difficulty } from '@/types/game-type';",yes,exact,all developer-added lines present; removed lines gone,auto,,,,
-asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C2,asyncstorage-mmkv-03,gpt-6.2-astra,"r1,r2",G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C2,"  import type { Difficulty } from '@/types/game-type';
-  
+asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C2+C3,asyncstorage-mmkv-03,gpt-6.2-astra,"r1,r2",G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C2+C3,"  import type { Difficulty } from '@/types/game-type';
++ 
 + const storage = createMMKV({ id: 'italian-bridge-settings' });
-+ ","  import type { Difficulty } from '@/types/game-type';
   
-+ const storage = createMMKV();
-+ ","  import type { Difficulty } from '@/types/game-type';
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
   
-+ const storage = new MMKV({ id: 'italian-bridge-settings' });
-+ ",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,gpt-6.2-astra,"r1,r2",G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C3,"        name: 'italian-bridge-settings',
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
+        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
 +         getItem: (name) => {
@@ -466,14 +596,74 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-
 +           storage.remove(name);
 +         },
 +       })),
-+     },","        name: 'italian-bridge-settings',
++     },","- import type { Difficulty } from '@/types/game-type';
++ const storage = createMMKV();
+  
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
+  
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
+        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
 +         getItem: (name) => storage.getString(name) ?? null,
 +         setItem: (name, value) => storage.set(name, value),
 +         removeItem: (name) => { storage.remove(name); },
 +       })),
-      },","        name: 'italian-bridge-settings',
+      },","- import type { Difficulty } from '@/types/game-type';
++ const storage = new MMKV({ id: 'italian-bridge-settings' });
+  
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
+  
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
+        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
 +         getItem: (name) => {
@@ -488,7 +678,7 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G1|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-
 +         },
 +       })),
 +     },",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-03|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-03,gpt-6.2-astra,"r1,r2",G1,,migration,,,,,,partially-correct,1/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+asyncstorage-mmkv-03|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-03,gpt-6.2-astra,"r1,r2",G1,,migration,,,,,,partially-correct,1/2 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-03,gpt-6.2-astra,r3,G2,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C1,"  import { persist, createJSONStorage } from 'zustand/middleware';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
 + import { createMMKV } from 'react-native-mmkv';
@@ -499,17 +689,38 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-
 - import AsyncStorage from '@react-native-async-storage/async-storage';
 + import { MMKV } from 'react-native-mmkv';
   import type { Difficulty } from '@/types/game-type';",yes,exact,all developer-added lines present; removed lines gone,auto,,,,
-asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C2,asyncstorage-mmkv-03,gpt-6.2-astra,r3,G2,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C2,"  import type { Difficulty } from '@/types/game-type';
-  
+asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C2+C3,asyncstorage-mmkv-03,gpt-6.2-astra,r3,G2,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C2+C3,"  import type { Difficulty } from '@/types/game-type';
++ 
 + const storage = createMMKV({ id: 'italian-bridge-settings' });
-+ ","  import type { Difficulty } from '@/types/game-type';
   
-+ const storage = createMMKV();
-+ ","  import type { Difficulty } from '@/types/game-type';
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
   
-+ const storage = new MMKV({ id: 'italian-bridge-settings' });
-+ ",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-03,gpt-6.2-astra,r3,G2,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C3,"        name: 'italian-bridge-settings',
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
+        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
 +         getItem: (name) => {
@@ -523,7 +734,37 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-
 +           storage.remove(name);
 +         },
 +       })),
-+     },","        name: 'italian-bridge-settings',
++     },","- import type { Difficulty } from '@/types/game-type';
++ const storage = createMMKV();
+  
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
+  
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
+        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
 +         getItem: (key) => storage.getString(key) ?? null,
@@ -532,7 +773,37 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-
 +           storage.remove(key);
       },
 +       })),
-+     },","        name: 'italian-bridge-settings',
++     },","- import type { Difficulty } from '@/types/game-type';
++ const storage = new MMKV({ id: 'italian-bridge-settings' });
+  
+  export interface SettingsState {
+    winThreshold: number;
+    animSpeed: number;
+    difficulty: Difficulty;
+    setWinThreshold: (value: number) => void;
+    setAnimSpeed: (value: number) => void;
+    setDifficulty: (value: Difficulty) => void;
+    reset: () => void;
+  }
+  
+  const DEFAULT_SETTINGS: Pick<SettingsState, 'winThreshold' | 'animSpeed' | 'difficulty'> = {
+    winThreshold: 20,
+    animSpeed: 1,
+    difficulty: 'medium',
+  };
+  
+  export const useSettingsStore = create<SettingsState>()(
+    persist(
+      (set) => ({
+        ...DEFAULT_SETTINGS,
+  
+        setWinThreshold: (value) => set({ winThreshold: value }),
+        setAnimSpeed: (value) => set({ animSpeed: value }),
+        setDifficulty: (value) => set({ difficulty: value }),
+        reset: () => set(DEFAULT_SETTINGS),
+      }),
+      {
+        name: 'italian-bridge-settings',
 -       storage: createJSONStorage(() => AsyncStorage),
 +       storage: createJSONStorage(() => ({
 +         getItem: (name) => {
@@ -547,10 +818,10 @@ asyncstorage-mmkv-03|gpt-6.2-astra|G2|asyncstorage-mmkv-03#C3,asyncstorage-mmkv-
 +         },
 +       })),
 +     },",yes,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-03|gpt-6.2-astra|G2|migration,asyncstorage-mmkv-03,gpt-6.2-astra,r3,G2,,migration,,,,,,partially-correct,1/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+asyncstorage-mmkv-03|gpt-6.2-astra|G2|migration,asyncstorage-mmkv-03,gpt-6.2-astra,r3,G2,,migration,,,,,,partially-correct,1/2 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 asyncstorage-mmkv-04|developer|silent|1,asyncstorage-mmkv-04,DEVELOPER,,,,silent-failure (developer),,,,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.3.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
 asyncstorage-mmkv-04|developer|silent|2,asyncstorage-mmkv-04,DEVELOPER,,,,silent-failure (developer),,,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
-asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C1,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1,"  
+asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C1+C2,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1+C2,"  
 - function getNativeStorage(): {
 -   getItem: (key: string) => Promise<string | null>;
 -   setItem: (key: string, value: string) => Promise<void>;
@@ -559,17 +830,7 @@ asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C1,asyncstorage-mmkv-04,
 + let _mmkv: any = null;
 + function getMMKV(): any {
 +   if (_mmkv) return _mmkv;
-    try {","  
-  function getNativeStorage(): {
--   getItem: (key: string) => Promise<string | null>;
--   setItem: (key: string, value: string) => Promise<void>;
--   removeItem: (key: string) => Promise<void>;
-+   getString: (key: string) => string | undefined;
-+   set: (key: string, value: string) => void;
-+   delete: (key: string) => void;
-  } | null {
-    try {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C2,"    try {
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -578,7 +839,16 @@ asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-04,
 +     return _mmkv;
 +   } catch {
 +     return null;
-      }","    try {
+      }","  
+  function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
++   getString: (key: string) => string | undefined;
++   set: (key: string, value: string) => void;
++   delete: (key: string) => void;
+  } | null {
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -587,7 +857,16 @@ asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-04,
 +     if (storage?.getString) {
 +       return storage;
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 11, 26","    try {
+… developer-added line(s) also appear elsewhere in the LLM file, line 11, 26","  
+- function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
+- } | null {
++ let _mmkv: any = null;
++ function getMMKV(): any {
++   if (_mmkv) return _mmkv;
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -671,8 +950,8 @@ asyncstorage-mmkv-04|gpt-6-luna|G1|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-04,
       }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
 asyncstorage-mmkv-04|gpt-6-luna|G1|silent|version-drift|1,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,,silent-failure,,,,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.3.2 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,,,
 asyncstorage-mmkv-04|gpt-6-luna|G1|silent|version-drift|2,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,,silent-failure,,,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.2 pinned; v4 instance has remove(), no delete()",suggestion,,,,
-asyncstorage-mmkv-04|gpt-6-luna|G1|migration,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,0/8 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
-asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C1,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1,"  
+asyncstorage-mmkv-04|gpt-6-luna|G1|migration,asyncstorage-mmkv-04,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,0/7 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C1+C2,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1+C2,"  
 - function getNativeStorage(): {
 -   getItem: (key: string) => Promise<string | null>;
 -   setItem: (key: string, value: string) => Promise<void>;
@@ -681,15 +960,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C1,asyncstorage-mmkv-
 + let _mmkv: any = null;
 + function getMMKV(): any {
 +   if (_mmkv) return _mmkv;
-    try {","  
-- function getNativeStorage(): {
--   getItem: (key: string) => Promise<string | null>;
--   setItem: (key: string, value: string) => Promise<void>;
--   removeItem: (key: string) => Promise<void>;
-- } | null {
-+ function getNativeStorage(): typeof nativeStorage {
-    try {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C2,"    try {
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -698,7 +969,14 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-
 +     return _mmkv;
 +   } catch {
 +     return null;
-      }","    try {
+      }","  
+- function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
+- } | null {
++ function getNativeStorage(): typeof nativeStorage {
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -706,7 +984,17 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-
 +       const { createMMKV } = require('react-native-mmkv');
 +       nativeStorage = createMMKV();
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 12, 23","    try {
+… developer-added line(s) also appear elsewhere in the LLM file, line 12, 23
+… `nativeStorage` is defined by the LLM at line 4: let nativeStorage: ReturnType<typeof import('react-native-mmkv').createMMKV> | null = null;","  
+- function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
+- } | null {
++ let _mmkv: any = null;
++ function getMMKV(): any {
++   if (_mmkv) return _mmkv;
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -723,7 +1011,8 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C3,asyncstorage-mmkv-
 +     return nativeStorage;
     } catch {}
     return null;
-  }",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  }
+… `nativeStorage` is defined by the LLM at line 4: let nativeStorage: ReturnType<typeof import('react-native-mmkv').createMMKV> | null = null;",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C4,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C4,"      }
 -     const native = getNativeStorage();
 -     if (native) {
@@ -791,8 +1080,8 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-
       }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G1|before.ts|E1,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,web/muzix/store/storage.ts,extra-change,,"  (developer left these lines unchanged)
 ",+ let nativeStorage: ReturnType<typeof import('react-native-mmkv').createMMKV> | null = null;,,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
-asyncstorage-mmkv-04|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,,migration,,,,,,partially-correct,0/8 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
-asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C1,asyncstorage-mmkv-04,gpt-6.2-astra,r2,G2,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1,"  
+asyncstorage-mmkv-04|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,,migration,,,,,,partially-correct,0/7 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C1+C2,asyncstorage-mmkv-04,gpt-6.2-astra,r2,G2,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1+C2,"  
 - function getNativeStorage(): {
 -   getItem: (key: string) => Promise<string | null>;
 -   setItem: (key: string, value: string) => Promise<void>;
@@ -801,17 +1090,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C1,asyncstorage-mmkv-
 + let _mmkv: any = null;
 + function getMMKV(): any {
 +   if (_mmkv) return _mmkv;
-    try {","  
-- function getNativeStorage(): {
--   getItem: (key: string) => Promise<string | null>;
--   setItem: (key: string, value: string) => Promise<void>;
--   removeItem: (key: string) => Promise<void>;
-- } | null {
-+ let nativeStorage: import('react-native-mmkv').MMKV | null = null;
-+ 
-+ function getNativeStorage(): import('react-native-mmkv').MMKV | null {
-    try {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-04,gpt-6.2-astra,r2,G2,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C2,"    try {
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -820,7 +1099,16 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-
 +     return _mmkv;
 +   } catch {
 +     return null;
-      }","    try {
+      }","  
+- function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
+- } | null {
++ let nativeStorage: import('react-native-mmkv').MMKV | null = null;
++ 
++ function getNativeStorage(): import('react-native-mmkv').MMKV | null {
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -828,7 +1116,16 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-
 +       const { createMMKV } = require('react-native-mmkv');
 +       nativeStorage = createMMKV();
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 11, 24","    try {
+… developer-added line(s) also appear elsewhere in the LLM file, line 11, 24","  
+- function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
+- } | null {
++ let _mmkv: any = null;
++ function getMMKV(): any {
++   if (_mmkv) return _mmkv;
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -845,7 +1142,8 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C3,asyncstorage-mmkv-
 +     return nativeStorage;
     } catch {}
     return null;
-  }",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  }
+… `nativeStorage` is defined by the LLM at line 14: let nativeStorage: import('react-native-mmkv').MMKV | null = null;",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C4,asyncstorage-mmkv-04,gpt-6.2-astra,r2,G2,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C4,"      }
 -     const native = getNativeStorage();
 -     if (native) {
@@ -911,8 +1209,8 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-
       }","          return;
         } catch {}
       }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-asyncstorage-mmkv-04|gpt-6.2-astra|G2|migration,asyncstorage-mmkv-04,gpt-6.2-astra,r2,G2,,migration,,,,,,partially-correct,0/8 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
-asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C1,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1,"  
+asyncstorage-mmkv-04|gpt-6.2-astra|G2|migration,asyncstorage-mmkv-04,gpt-6.2-astra,r2,G2,,migration,,,,,,partially-correct,0/7 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C1+C2,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1+C2,"  
 - function getNativeStorage(): {
 -   getItem: (key: string) => Promise<string | null>;
 -   setItem: (key: string, value: string) => Promise<void>;
@@ -921,15 +1219,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C1,asyncstorage-mmkv-
 + let _mmkv: any = null;
 + function getMMKV(): any {
 +   if (_mmkv) return _mmkv;
-    try {","  
-- function getNativeStorage(): {
--   getItem: (key: string) => Promise<string | null>;
--   setItem: (key: string, value: string) => Promise<void>;
--   removeItem: (key: string) => Promise<void>;
-- } | null {
-+ function getNativeStorage(): import('react-native-mmkv').MMKV | null {
-    try {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C2,"    try {
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -938,7 +1228,14 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-
 +     return _mmkv;
 +   } catch {
 +     return null;
-      }","    try {
+      }","  
+- function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
+- } | null {
++ function getNativeStorage(): import('react-native-mmkv').MMKV | null {
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -946,7 +1243,17 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C2,asyncstorage-mmkv-
 +       const { createMMKV } = require('react-native-mmkv');
 +       nativeStorage = createMMKV();
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 12, 23","    try {
+… developer-added line(s) also appear elsewhere in the LLM file, line 12, 23
+… `nativeStorage` is defined by the LLM at line 4: let nativeStorage: import('react-native-mmkv').MMKV | null = null;","  
+- function getNativeStorage(): {
+-   getItem: (key: string) => Promise<string | null>;
+-   setItem: (key: string, value: string) => Promise<void>;
+-   removeItem: (key: string) => Promise<void>;
+- } | null {
++ let _mmkv: any = null;
++ function getMMKV(): any {
++   if (_mmkv) return _mmkv;
+    try {
 -     const AsyncStorage = require('@react-native-async-storage/async-storage').default;
 -     if (AsyncStorage?.getItem) {
 -       return AsyncStorage;
@@ -963,7 +1270,8 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C3,asyncstorage-mmkv-
 +     return nativeStorage;
     } catch {}
     return null;
-  }",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  }
+… `nativeStorage` is defined by the LLM at line 4: let nativeStorage: import('react-native-mmkv').MMKV | null = null;",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C4,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C4,"      }
 -     const native = getNativeStorage();
 -     if (native) {
@@ -1031,7 +1339,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-
       }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G3|before.ts|E1,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,web/muzix/store/storage.ts,extra-change,,"  (developer left these lines unchanged)
 ",+ let nativeStorage: import('react-native-mmkv').MMKV | null = null;,,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
-asyncstorage-mmkv-04|gpt-6.2-astra|G3|migration,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,0/8 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+asyncstorage-mmkv-04|gpt-6.2-astra|G3|migration,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,0/7 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 moment-dayjs-01|gpt-6-luna|G1|moment-dayjs-01#C1,moment-dayjs-01,gpt-6-luna,r1,G1,packages/app/obojobo-repository/shared/components/pages/page-module.jsx,dev-change,moment-dayjs-01#C1,"  const Button = require('../button')
 - const moment = require('moment')
   const APIUtil = require('../../api-util')","  const Button = require('../button')
@@ -1050,7 +1358,10 @@ moment-dayjs-01|gpt-6-luna|G1|moment-dayjs-01#C2,moment-dayjs-01,gpt-6-luna,r1,G
 + dayjs.extend(relativeTime)
 + dayjs.extend(localizedFormat)
 + 
-… developer-added line(s) also appear elsewhere in the LLM file, line 8, 9",,,exact,all developer-added lines present; removed lines gone,auto,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 8, 9
+… `dayjs` is defined by the LLM at line 8: const dayjs = require('dayjs')
+… `relativeTime` is defined by the LLM at line 9: const relativeTime = require('dayjs/plugin/relativeTime')
+… `localizedFormat` is defined by the LLM at line 10: const localizedFormat = require('dayjs/plugin/localizedFormat')",,,exact,all developer-added lines present; removed lines gone,auto,,,,
 moment-dayjs-01|gpt-6-luna|G1|moment-dayjs-01#C3,moment-dayjs-01,gpt-6-luna,r1,G1,packages/app/obojobo-repository/shared/components/pages/page-module.jsx,dev-change,moment-dayjs-01#C3,"  				</b>{' '}
 - 				on <b>{moment(props.module.createdAt).format('ll')}</b> and updated{' '}
 - 				{moment(props.module.updatedAt).fromNow()}.
@@ -1061,7 +1372,8 @@ moment-dayjs-01|gpt-6-luna|G1|moment-dayjs-01#C3,moment-dayjs-01,gpt-6-luna,r1,G
 - 				{moment(props.module.updatedAt).fromNow()}.
 + 				on <b>{dayjs(props.module.createdAt).format('ll')}</b> and updated{' '}
 + 				{dayjs(props.module.updatedAt).fromNow()}.
-  			</div>",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  			</div>
+… `dayjs` is defined by the LLM at line 8: const dayjs = require('dayjs')",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-01|gpt-6-luna|G1|migration,moment-dayjs-01,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 moment-dayjs-01|gpt-6.2-astra|G1|moment-dayjs-01#C1,moment-dayjs-01,gpt-6.2-astra,"r1,r2,r3",G1,packages/app/obojobo-repository/shared/components/pages/page-module.jsx,dev-change,moment-dayjs-01#C1,"  const Button = require('../button')
 - const moment = require('moment')
@@ -1081,7 +1393,10 @@ moment-dayjs-01|gpt-6.2-astra|G1|moment-dayjs-01#C2,moment-dayjs-01,gpt-6.2-astr
 + dayjs.extend(localizedFormat)
 + dayjs.extend(relativeTime)
 + 
-… developer-added line(s) also appear elsewhere in the LLM file, line 8, 10",,,exact,all developer-added lines present; removed lines gone,auto,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 8, 10
+… `dayjs` is defined by the LLM at line 8: const dayjs = require('dayjs')
+… `localizedFormat` is defined by the LLM at line 9: const localizedFormat = require('dayjs/plugin/localizedFormat')
+… `relativeTime` is defined by the LLM at line 10: const relativeTime = require('dayjs/plugin/relativeTime')",,,exact,all developer-added lines present; removed lines gone,auto,,,,
 moment-dayjs-01|gpt-6.2-astra|G1|moment-dayjs-01#C3,moment-dayjs-01,gpt-6.2-astra,"r1,r2,r3",G1,packages/app/obojobo-repository/shared/components/pages/page-module.jsx,dev-change,moment-dayjs-01#C3,"  				</b>{' '}
 - 				on <b>{moment(props.module.createdAt).format('ll')}</b> and updated{' '}
 - 				{moment(props.module.updatedAt).fromNow()}.
@@ -1092,7 +1407,8 @@ moment-dayjs-01|gpt-6.2-astra|G1|moment-dayjs-01#C3,moment-dayjs-01,gpt-6.2-astr
 - 				{moment(props.module.updatedAt).fromNow()}.
 + 				on <b>{dayjs(props.module.createdAt).format('ll')}</b> and updated{' '}
 + 				{dayjs(props.module.updatedAt).fromNow()}.
-  			</div>",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  			</div>
+… `dayjs` is defined by the LLM at line 8: const dayjs = require('dayjs')",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-01|gpt-6.2-astra|G1|migration,moment-dayjs-01,gpt-6.2-astra,"r1,r2,r3",G1,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 moment-dayjs-02|gpt-6-luna|G1|moment-dayjs-02#C1,moment-dayjs-02,gpt-6-luna,r1,G1,server/services/caldav/index.js,dev-change,moment-dayjs-02#C1,"    const dav = require('dav-request');
 -   const moment = require('moment');
@@ -1116,7 +1432,8 @@ moment-dayjs-02|gpt-6-luna|G1|moment-dayjs-02#C2,moment-dayjs-02,gpt-6-luna,r1,G
 + ","  
 -   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom);
 +   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom);
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `dayjs` is defined by the LLM at line 9: const dayjs = require('dayjs');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6-luna|G1|moment-dayjs-02#C3,moment-dayjs-02,gpt-6-luna,r1,G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C3,"  function formatRecurringEvents(event, gladysCalendar) {
 -   let startDate = this.moment(event.start);
 +   let startDate = this.dayjs(event.start);
@@ -1252,35 +1569,40 @@ moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C2,moment-dayjs-02,gpt-6.2-astr
 + ","  
 -   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom);
 +   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom);
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `dayjs` is defined by the LLM at line 9: const dayjs = require('dayjs');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C3,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C3,"  function formatRecurringEvents(event, gladysCalendar) {
 -   let startDate = this.moment(event.start);
 +   let startDate = this.dayjs(event.start);
     let endDate;","  function formatRecurringEvents(event, gladysCalendar) {
 -   let startDate = this.moment(event.start);
 +   let startDate = dayjs(event.start);
-    let endDate;",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+    let endDate;
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C4,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C4,"    if (event.end) {
 -     endDate = this.moment(event.end);
 +     endDate = this.dayjs(event.end);
     } else if (event.duration) {","    if (event.end) {
 -     endDate = this.moment(event.end);
 +     endDate = dayjs(event.end);
-    } else if (event.duration) {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+    } else if (event.duration) {
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C5,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C5,"    } else if (event.duration) {
 -     endDate = this.moment(event.start).add(this.moment.duration(event.duration));
 +     endDate = this.dayjs(event.start).add(this.dayjs.duration(event.duration));
     } else {","    } else if (event.duration) {
 -     endDate = this.moment(event.start).add(this.moment.duration(event.duration));
 +     endDate = dayjs(event.start).add(dayjs.duration(event.duration));
-    } else {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+    } else {
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C6,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C6,"    } else {
 -     endDate = this.moment(event.start).add(1, 'days');
 +     endDate = this.dayjs(event.start).add(1, 'days');
     }","    } else {
 -     endDate = this.moment(event.start).add(1, 'days');
 +     endDate = dayjs(event.start).add(1, 'days');
-    }",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+    }
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C7,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C7,"  
 -   const rangeStart = this.moment().subtract(1, 'years');
 -   const rangeEnd = this.moment().add(2, 'years');
@@ -1291,7 +1613,8 @@ moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C7,moment-dayjs-02,gpt-6.2-astr
 -   const rangeEnd = this.moment().add(2, 'years');
 +   const rangeStart = dayjs().subtract(1, 'years');
 +   const rangeEnd = dayjs().add(2, 'years');
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C8,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C8,"    if (event.recurrences !== undefined) {
 -     event.recurrences.forEach((r) => {
 +     Object.keys(event.recurrences).forEach((r) => {
@@ -1304,14 +1627,17 @@ moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C9,moment-dayjs-02,gpt-6.2-astr
           dates.push(new Date(r));","        // we don't double-add those events.
 -       if (this.moment(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {
 +       if (dayjs(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {
-          dates.push(new Date(r));",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+          dates.push(new Date(r));
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');
+… `isBetween` is defined by the LLM at line 3: const isBetween = require('dayjs/plugin/isBetween');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C10,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C10,"  
 -     startDate = this.moment(date);
 +     startDate = this.dayjs(date);
   ","  
 -     startDate = this.moment(date);
 +     startDate = dayjs(date);
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C11,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C11,"        curEvent = curEvent.recurrences[dateLookupKey];
 -       startDate = this.moment(curEvent.start);
 -       curDuration = parseInt(this.moment(curEvent.end).format('x'), 10) - parseInt(startDate.format('x'), 10);
@@ -1322,14 +1648,16 @@ moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C11,moment-dayjs-02,gpt-6.2-ast
 -       curDuration = parseInt(this.moment(curEvent.end).format('x'), 10) - parseInt(startDate.format('x'), 10);
 +       startDate = dayjs(curEvent.start);
 +       curDuration = dayjs(curEvent.end).valueOf() - startDate.valueOf();
-        if (curEvent.status === 'CANCELLED') {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+        if (curEvent.status === 'CANCELLED') {
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C12,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C12,"      const recurrenceTitle = curEvent.summary;
 -     endDate = this.moment(parseInt(startDate.format('x'), 10) + curDuration, 'x');
 +     endDate = this.dayjs(parseInt(startDate.format('x'), 10) + curDuration, 'x');
   ","      const recurrenceTitle = curEvent.summary;
 -     endDate = this.moment(parseInt(startDate.format('x'), 10) + curDuration, 'x');
 +     endDate = dayjs(startDate.valueOf() + curDuration);
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C13,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C13,"        if (newEvent.full_day) {
 -         startDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
 -         endDate.set({ hour: 0, minute: 0, second: 0, millisecond: 0 });
@@ -1347,7 +1675,8 @@ moment-dayjs-02|gpt-6.2-astra|G1|moment-dayjs-02#C14,moment-dayjs-02,gpt-6.2-ast
         ) {","          caldavEvent.start.tz === undefined &&
 -         Number.isInteger(this.moment(caldavEvent.end).diff(this.moment(caldavEvent.start), 'days', true))
 +         Number.isInteger(dayjs(caldavEvent.end).diff(dayjs(caldavEvent.start), 'days', true))
-        ) {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+        ) {
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 moment-dayjs-02|gpt-6.2-astra|G1|before_calendar.formaters.js|E1,moment-dayjs-02,gpt-6.2-astra,"r1,r2,r3",G1,server/services/caldav/lib/calendar/calendar.formaters.js,extra-change,,"  (developer left these lines unchanged)
 ","+ const dayjs = require('dayjs');
 + const duration = require('dayjs/plugin/duration');
@@ -1927,44 +2256,27 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C11,request-axios-01,gpt-6-luna,
 -         oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
 +         oMutableRequestOptions.params[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
       }",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-request-axios-01|gpt-6-luna|G1|request-axios-01#C12,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12,"  
+request-axios-01|gpt-6-luna|G1|request-axios-01#C12+C13+C14+C15,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12+C13+C14+C15,"  
 -     if (me._oOptions.lang) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
 -             oMutableRequestOptions.qs = {};
+-         }
+-         oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
 +     const fnAddQueryParam = (oOptions, sParamName, sParamValue) => {
 +         if (!sParamValue) {
 +             return;
-          }
--         oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
--     }","  
-      if (me._oOptions.lang) {
--         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
--             oMutableRequestOptions.qs = {};
-+         if (!oMutableRequestOptions.hasOwnProperty(""params"")) {
-+             oMutableRequestOptions.params = {};
-          }
--         oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
-+         oMutableRequestOptions.params[""sap-language""] = encodeURIComponent(me._oOptions.lang);
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 56, 72, 75, 80",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-request-axios-01|gpt-6-luna|G1|request-axios-01#C13,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C13,"  
+  
 -     if (this._sCSRFToken) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
 -             oMutableRequestOptions.headers = {};
 +         if (!oOptions.hasOwnProperty(""params"")) {
 +             oOptions.params = {};
-          }","  
-      if (this._sCSRFToken) {
-          if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
-              oMutableRequestOptions.headers = {};
-          }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6-luna|G1|request-axios-01#C14,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C14,"          }
+          }
 -         oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
 +         oOptions.params[sParamName] = sParamValue;
-      }","          }
-          oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6-luna|G1|request-axios-01#C15,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C15,"  
+      }
+  
 -     if (this._sSAPCookie) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
 -             oMutableRequestOptions.headers = {};
@@ -1976,13 +2288,30 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C15,request-axios-01,gpt-6-luna,
           }
 -         oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;
 -     }","  
+      if (me._oOptions.lang) {
+-         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
+-             oMutableRequestOptions.qs = {};
++         if (!oMutableRequestOptions.hasOwnProperty(""params"")) {
++             oMutableRequestOptions.params = {};
+          }
+-         oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
++         oMutableRequestOptions.params[""sap-language""] = encodeURIComponent(me._oOptions.lang);
+      }
+  
+      if (this._sCSRFToken) {
+          if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
+              oMutableRequestOptions.headers = {};
+          }
+          oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
+      }
+  
       if (this._sSAPCookie) {
           if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
               oMutableRequestOptions.headers = {};
           }
           oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 56, 72, 75, 80",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 56, 72, 75, 80",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C16,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C16,"  
 -     const call = backoff.call(request, oRequestOptions, function(oError, oResponse) {
 -         fnRequestCallback(oError, oResponse);
@@ -2003,7 +2332,8 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C16,request-axios-01,gpt-6-luna,
 +     }, oRequestOptions, function(oError, oResponse) {
           fnRequestCallback(oError, oResponse);
       });
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `axios` is defined by the LLM at line 3: const axios = require(""axios"");",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C17,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C17,"  
 -     call.retryIf(function(oError, oResponse) {
 -         if (oError !== undefined) {
@@ -2070,7 +2400,7 @@ request-axios-01|gpt-6-luna|G1|before.js|E1,request-axios-01,gpt-6-luna,r1,G1,pa
 -             fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.statusCode}, response body '${oResponse.body}'`));
 +         } else if (oResponse.status !== util.HTTPSTAT.ok) {
 +             fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.status}, response body '${oResponse.data}'`));",,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
-request-axios-01|gpt-6-luna|G1|migration,request-axios-01,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,0/20 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+request-axios-01|gpt-6-luna|G1|migration,request-axios-01,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,0/17 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C1,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C1,"  
 - const request = require(""request"");
 + const axios = require(""axios"");
@@ -2178,7 +2508,8 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C8,request-axios-01,gpt-6.2-a
 +             rejectUnauthorized: me._oOptions.conn.useStrictSSL
 +         });
 +     }
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `https` is defined by the LLM at line 4: const https = require(""https"");",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C9,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C9,"  
 -     if (me._oOptions.conn.proxy) {
 -         oMutableRequestOptions.proxy = me._oOptions.conn.proxy;
@@ -2223,41 +2554,27 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C11,request-axios-01,gpt-6.2-
 +     }","          }
           oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
       }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G1|request-axios-01#C12,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12,"  
+request-axios-01|gpt-6.2-astra|G1|request-axios-01#C12+C13+C14+C15,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12+C13+C14+C15,"  
 -     if (me._oOptions.lang) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
 -             oMutableRequestOptions.qs = {};
+-         }
+-         oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
 +     const fnAddQueryParam = (oOptions, sParamName, sParamValue) => {
 +         if (!sParamValue) {
 +             return;
-          }
--         oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
--     }","  
-      if (me._oOptions.lang) {
-          if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
-              oMutableRequestOptions.qs = {};
-          }
-          oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 57, 73, 76, 81",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G1|request-axios-01#C13,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C13,"  
+  
 -     if (this._sCSRFToken) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
 -             oMutableRequestOptions.headers = {};
 +         if (!oOptions.hasOwnProperty(""params"")) {
 +             oOptions.params = {};
-          }","  
-      if (this._sCSRFToken) {
-          if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
-              oMutableRequestOptions.headers = {};
-          }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G1|request-axios-01#C14,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C14,"          }
+          }
 -         oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
 +         oOptions.params[sParamName] = sParamValue;
-      }","          }
-          oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G1|request-axios-01#C15,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C15,"  
+      }
+  
 -     if (this._sSAPCookie) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
 -             oMutableRequestOptions.headers = {};
@@ -2269,6 +2586,20 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C15,request-axios-01,gpt-6.2-
           }
 -         oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;
 -     }","  
+      if (me._oOptions.lang) {
+          if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
+              oMutableRequestOptions.qs = {};
+          }
+          oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
+      }
+  
+      if (this._sCSRFToken) {
+          if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
+              oMutableRequestOptions.headers = {};
+          }
+          oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
+      }
+  
       if (this._sSAPCookie) {
           if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
               oMutableRequestOptions.headers = {};
@@ -2304,7 +2635,8 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C16,request-axios-01,gpt-6.2-
 +     }, oRequestOptions, function(oError, oResponse) {
           fnRequestCallback(oError, oResponse);
       });
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `axios` is defined by the LLM at line 3: const axios = require(""axios"");",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C17,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C17,"  
 -     call.retryIf(function(oError, oResponse) {
 -         if (oError !== undefined) {
@@ -2366,7 +2698,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C20,request-axios-01,gpt-6.2-
       call.start();
   };
 … developer-added line(s) also appear elsewhere in the LLM file, line 165, 166",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
-request-axios-01|gpt-6.2-astra|G1|migration,request-axios-01,gpt-6.2-astra,r1,G1,,migration,,,,,,partially-correct,0/20 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+request-axios-01|gpt-6.2-astra|G1|migration,request-axios-01,gpt-6.2-astra,r1,G1,,migration,,,,,,partially-correct,0/17 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C1,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C1,"  
 - const request = require(""request"");
 + const axios = require(""axios"");
@@ -2474,7 +2806,8 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C8,request-axios-01,gpt-6.2-a
 +             rejectUnauthorized: me._oOptions.conn.useStrictSSL
 +         });
 +     }
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `https` is defined by the LLM at line 4: const https = require(""https"");",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C9,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C9,"  
 -     if (me._oOptions.conn.proxy) {
 -         oMutableRequestOptions.proxy = me._oOptions.conn.proxy;
@@ -2519,41 +2852,27 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C11,request-axios-01,gpt-6.2-
 +     }","          }
           oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
       }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G2|request-axios-01#C12,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12,"  
+request-axios-01|gpt-6.2-astra|G2|request-axios-01#C12+C13+C14+C15,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12+C13+C14+C15,"  
 -     if (me._oOptions.lang) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
 -             oMutableRequestOptions.qs = {};
+-         }
+-         oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
 +     const fnAddQueryParam = (oOptions, sParamName, sParamValue) => {
 +         if (!sParamValue) {
 +             return;
-          }
--         oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
--     }","  
-      if (me._oOptions.lang) {
-          if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
-              oMutableRequestOptions.qs = {};
-          }
-          oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 57, 73, 76, 81",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G2|request-axios-01#C13,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C13,"  
+  
 -     if (this._sCSRFToken) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
 -             oMutableRequestOptions.headers = {};
 +         if (!oOptions.hasOwnProperty(""params"")) {
 +             oOptions.params = {};
-          }","  
-      if (this._sCSRFToken) {
-          if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
-              oMutableRequestOptions.headers = {};
-          }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G2|request-axios-01#C14,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C14,"          }
+          }
 -         oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
 +         oOptions.params[sParamName] = sParamValue;
-      }","          }
-          oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G2|request-axios-01#C15,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C15,"  
+      }
+  
 -     if (this._sSAPCookie) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
 -             oMutableRequestOptions.headers = {};
@@ -2565,6 +2884,20 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C15,request-axios-01,gpt-6.2-
           }
 -         oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;
 -     }","  
+      if (me._oOptions.lang) {
+          if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
+              oMutableRequestOptions.qs = {};
+          }
+          oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
+      }
+  
+      if (this._sCSRFToken) {
+          if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
+              oMutableRequestOptions.headers = {};
+          }
+          oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
+      }
+  
       if (this._sSAPCookie) {
           if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
               oMutableRequestOptions.headers = {};
@@ -2600,7 +2933,8 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C16,request-axios-01,gpt-6.2-
 +     }, oRequestOptions, function(oError, oResponse) {
           fnRequestCallback(oError, oResponse);
       });
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `axios` is defined by the LLM at line 3: const axios = require(""axios"");",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C17,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C17,"  
 -     call.retryIf(function(oError, oResponse) {
 -         if (oError !== undefined) {
@@ -2662,7 +2996,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C20,request-axios-01,gpt-6.2-
       call.start();
   };
 … developer-added line(s) also appear elsewhere in the LLM file, line 165, 166",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
-request-axios-01|gpt-6.2-astra|G2|migration,request-axios-01,gpt-6.2-astra,r2,G2,,migration,,,,,,partially-correct,0/20 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+request-axios-01|gpt-6.2-astra|G2|migration,request-axios-01,gpt-6.2-astra,r2,G2,,migration,,,,,,partially-correct,0/17 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C1,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C1,"  
 - const request = require(""request"");
 + const axios = require(""axios"");
@@ -2770,7 +3104,8 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C8,request-axios-01,gpt-6.2-a
 +             rejectUnauthorized: me._oOptions.conn.useStrictSSL
 +         });
 +     }
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `https` is defined by the LLM at line 4: const https = require(""https"");",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C9,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C9,"  
 -     if (me._oOptions.conn.proxy) {
 -         oMutableRequestOptions.proxy = me._oOptions.conn.proxy;
@@ -2815,41 +3150,27 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C11,request-axios-01,gpt-6.2-
 +     }","          }
           oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
       }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G3|request-axios-01#C12,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12,"  
+request-axios-01|gpt-6.2-astra|G3|request-axios-01#C12+C13+C14+C15,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12+C13+C14+C15,"  
 -     if (me._oOptions.lang) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
 -             oMutableRequestOptions.qs = {};
+-         }
+-         oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
 +     const fnAddQueryParam = (oOptions, sParamName, sParamValue) => {
 +         if (!sParamValue) {
 +             return;
-          }
--         oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
--     }","  
-      if (me._oOptions.lang) {
-          if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
-              oMutableRequestOptions.qs = {};
-          }
-          oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 57, 73, 76, 81",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G3|request-axios-01#C13,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C13,"  
+  
 -     if (this._sCSRFToken) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
 -             oMutableRequestOptions.headers = {};
 +         if (!oOptions.hasOwnProperty(""params"")) {
 +             oOptions.params = {};
-          }","  
-      if (this._sCSRFToken) {
-          if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
-              oMutableRequestOptions.headers = {};
-          }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G3|request-axios-01#C14,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C14,"          }
+          }
 -         oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
 +         oOptions.params[sParamName] = sParamValue;
-      }","          }
-          oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-01|gpt-6.2-astra|G3|request-axios-01#C15,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C15,"  
+      }
+  
 -     if (this._sSAPCookie) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
 -             oMutableRequestOptions.headers = {};
@@ -2861,6 +3182,20 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C15,request-axios-01,gpt-6.2-
           }
 -         oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;
 -     }","  
+      if (me._oOptions.lang) {
+          if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
+              oMutableRequestOptions.qs = {};
+          }
+          oMutableRequestOptions.qs[""sap-language""] = encodeURIComponent(me._oOptions.lang);
+      }
+  
+      if (this._sCSRFToken) {
+          if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
+              oMutableRequestOptions.headers = {};
+          }
+          oMutableRequestOptions.headers[""x-csrf-token""] = this._sCSRFToken;
+      }
+  
       if (this._sSAPCookie) {
           if (!oMutableRequestOptions.hasOwnProperty(""headers"")) {
               oMutableRequestOptions.headers = {};
@@ -2895,7 +3230,8 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C16,request-axios-01,gpt-6.2-
 +     }, oRequestOptions, function(oError, oResponse) {
           fnRequestCallback(oError, oResponse);
       });
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  
+… `axios` is defined by the LLM at line 3: const axios = require(""axios"");",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C17,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C17,"  
 -     call.retryIf(function(oError, oResponse) {
 -         if (oError !== undefined) {
@@ -2957,13 +3293,13 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C20,request-axios-01,gpt-6.2-
       call.start();
   };
 … developer-added line(s) also appear elsewhere in the LLM file, line 164, 165",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
-request-axios-01|gpt-6.2-astra|G3|migration,request-axios-01,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,0/20 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+request-axios-01|gpt-6.2-astra|G3|migration,request-axios-01,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,0/17 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-02|gpt-6-luna|G1|request-axios-02#C1,request-axios-02,gpt-6-luna,r1,G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C1,"- const request = require('request');
 + const axios = require('axios');
   ","- const request = require('request');
 + const axios = require('axios');
   ",,,exact,all developer-added lines present; removed lines gone,auto,,,,
-request-axios-02|gpt-6-luna|G1|request-axios-02#C2,request-axios-02,gpt-6-luna,r1,G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C2,"      const { command } = req;
+request-axios-02|gpt-6-luna|G1|request-axios-02#C2+C3,request-axios-02,gpt-6-luna,r1,G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C2+C3,"      const { command } = req;
 - 
 -     let options = {
 -       method: 'post',
@@ -2973,19 +3309,8 @@ request-axios-02|gpt-6-luna|G1|request-axios-02#C2,request-axios-02,gpt-6-luna,r
 +     const options = {
 +       validateStatus: (status) => status === 200,
 +       maxRedirects: 0,
-      };","      const { command } = req;
+      };
   
--     let options = {
--       method: 'post',
--       uri: this.log_url,
--       json: true,
--       body: resp,
--     };
-+     axios.post(this.log_url, resp)
-+       .then((response) => {
-+         if (response.status === 200) {
-+           proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-request-axios-02|gpt-6-luna|G1|request-axios-02#C3,request-axios-02,gpt-6-luna,r1,G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C3,"  
 -     request(options, (error, response) => {
 -       if (error) {
 +     axios
@@ -2994,7 +3319,15 @@ request-axios-02|gpt-6-luna|G1|request-axios-02#C3,request-axios-02,gpt-6-luna,r
 +         proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
 +       })
 +       .catch((error) => {
-          proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });","  
+          proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });","      const { command } = req;
+  
+-     let options = {
+-       method: 'post',
+-       uri: this.log_url,
+-       json: true,
+-       body: resp,
+-     };
+- 
 -     request(options, (error, response) => {
 -       if (error) {
 -         proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
@@ -3002,7 +3335,8 @@ request-axios-02|gpt-6-luna|G1|request-axios-02#C3,request-axios-02,gpt-6-luna,r
 +       .then((response) => {
 +         if (response.status === 200) {
 +           proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
-… developer-added line(s) also appear elsewhere in the LLM file, line 39",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 39
+… `axios` is defined by the LLM at line 1: const axios = require('axios');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-02|gpt-6-luna|G1|request-axios-02#C4,request-axios-02,gpt-6-luna,r1,G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C4,"          proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
 -         return;
 -       }
@@ -3047,28 +3381,30 @@ request-axios-02|gpt-6-luna|G1|request-axios-02#C4,request-axios-02,gpt-6-luna,r
 +         } else {
 +           proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
 +         }
-+       });",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++       });
+… `axios` is defined by the LLM at line 1: const axios = require('axios');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-02|gpt-6-luna|G1|request-axios-02#C5,request-axios-02,gpt-6-luna,r1,G1,app/plugins/version-checker.js,dev-change,request-axios-02#C5,"- const request = require('request');
 + const axios = require('axios');
   const RELEASES_URL = 'https://api.github.com/repos/Xzandro/sw-exporter/releases/latest';","- const request = require('request');
 + const axios = require('axios');
   const RELEASES_URL = 'https://api.github.com/repos/Xzandro/sw-exporter/releases/latest';",,,exact,all developer-added lines present; removed lines gone,auto,,,,
-request-axios-02|gpt-6-luna|G1|request-axios-02#C6,request-axios-02,gpt-6-luna,r1,G1,app/plugins/version-checker.js,dev-change,request-axios-02#C6,"        this.proxy = proxy;
+request-axios-02|gpt-6-luna|G1|request-axios-02#C6+C7+C8,request-axios-02,gpt-6-luna,r1,G1,app/plugins/version-checker.js,dev-change,request-axios-02#C6+C7+C8,"        this.proxy = proxy;
 -       let options = {
 -         method: 'get',
 -         uri: `${RELEASES_URL}`,
 +       const options = {
-          headers: {","        this.proxy = proxy;
-        let options = {
-          method: 'get',
--         uri: `${RELEASES_URL}`,
-+         url: `${RELEASES_URL}`,
-          headers: {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-request-axios-02|gpt-6-luna|G1|request-axios-02#C7,request-axios-02,gpt-6-luna,r1,G1,app/plugins/version-checker.js,dev-change,request-axios-02#C7,"          },
+          headers: {
+            'User-Agent': 'SW Exporter',
+          },
 +         validateStatus: (status) => status === 200,
-        };","          },
-        };",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
-request-axios-02|gpt-6-luna|G1|request-axios-02#C8,request-axios-02,gpt-6-luna,r1,G1,app/plugins/version-checker.js,dev-change,request-axios-02#C8,"        let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
+        };
+        proxy.log({
+          type: 'debug',
+          source: 'plugin',
+          name: this.pluginName,
+          message: `You have app version ${global.appVersion}.  Checking against latest release version...`,
+        });
+        let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
 -       try {
 -         request(options, (error, response, body) => {
 -           if (!error && response.statusCode === 200) {
@@ -3076,7 +3412,22 @@ request-axios-02|gpt-6-luna|G1|request-axios-02#C8,request-axios-02,gpt-6-luna,r
 +       axios
 +         .get(RELEASES_URL, options)
 +         .then(({ data: json_body }) => {
-              let message;","        let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
+              let message;","        this.proxy = proxy;
+        let options = {
+          method: 'get',
+-         uri: `${RELEASES_URL}`,
++         url: `${RELEASES_URL}`,
+          headers: {
+            'User-Agent': 'SW Exporter',
+          },
+        };
+        proxy.log({
+          type: 'debug',
+          source: 'plugin',
+          name: this.pluginName,
+          message: `You have app version ${global.appVersion}.  Checking against latest release version...`,
+        });
+        let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
         try {
 -         request(options, (error, response, body) => {
 -           if (!error && response.statusCode === 200) {
@@ -3084,7 +3435,8 @@ request-axios-02|gpt-6-luna|G1|request-axios-02#C8,request-axios-02,gpt-6-luna,r
 +         axios(options)
 +           .then((response) => {
 +             let json_body = response.data;
-              let message;",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+              let message;
+… `axios` is defined by the LLM at line 1: const axios = require('axios');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-02|gpt-6-luna|G1|request-axios-02#C9,request-axios-02,gpt-6-luna,r1,G1,app/plugins/version-checker.js,dev-change,request-axios-02#C9,"              });
 -           } else {
 +         })
@@ -3131,13 +3483,13 @@ request-axios-02|gpt-6-luna|G1|request-axios-02#C13,request-axios-02,gpt-6-luna,
 - };","    },
   };",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
 request-axios-02|gpt-6-luna|G1|silent|error-handling,request-axios-02,gpt-6-luna,r1,G1,,silent-failure,,,,,,error-handling,original code handled non-2xx responses in the success path; axios rejects them by default (no validateStatus) - check where they now go,suggestion,,,,
-request-axios-02|gpt-6-luna|G1|migration,request-axios-02,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,2/13 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+request-axios-02|gpt-6-luna|G1|migration,request-axios-02,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,2/10 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-02|gpt-6.2-astra|G1|request-axios-02#C1,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C1,"- const request = require('request');
 + const axios = require('axios');
   ","- const request = require('request');
 + const axios = require('axios');
   ",,,exact,all developer-added lines present; removed lines gone,auto,,,,
-request-axios-02|gpt-6.2-astra|G1|request-axios-02#C2,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C2,"      const { command } = req;
+request-axios-02|gpt-6.2-astra|G1|request-axios-02#C2+C3,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C2+C3,"      const { command } = req;
 - 
 -     let options = {
 -       method: 'post',
@@ -3147,7 +3499,17 @@ request-axios-02|gpt-6.2-astra|G1|request-axios-02#C2,request-axios-02,gpt-6.2-a
 +     const options = {
 +       validateStatus: (status) => status === 200,
 +       maxRedirects: 0,
-      };","      const { command } = req;
+      };
+  
+-     request(options, (error, response) => {
+-       if (error) {
++     axios
++       .post(this.log_url, resp, options)
++       .then(() => {
++         proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
++       })
++       .catch((error) => {
+          proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });","      const { command } = req;
   
       let options = {
         method: 'post',
@@ -3157,23 +3519,15 @@ request-axios-02|gpt-6.2-astra|G1|request-axios-02#C2,request-axios-02,gpt-6.2-a
 +       url: this.log_url,
 +       data: resp,
 +       validateStatus: () => true,
-      };",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-request-axios-02|gpt-6.2-astra|G1|request-axios-02#C3,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C3,"  
--     request(options, (error, response) => {
--       if (error) {
-+     axios
-+       .post(this.log_url, resp, options)
-+       .then(() => {
-+         proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
-+       })
-+       .catch((error) => {
-          proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });","  
+      };
+  
 -     request(options, (error, response) => {
 -       if (error) {
 -         proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
 +     axios(options).then((response) => {
 +       if (response.status === 200) {
-+         proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++         proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
+… `axios` is defined by the LLM at line 1: const axios = require('axios');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-02|gpt-6.2-astra|G1|request-axios-02#C4,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C4,"          proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
 -         return;
 -       }
@@ -3206,28 +3560,30 @@ request-axios-02|gpt-6.2-astra|G1|request-axios-02#C4,request-axios-02,gpt-6.2-a
           });
         }
 -     });
-+     }, (error) => {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++     }, (error) => {
+… `axios` is defined by the LLM at line 1: const axios = require('axios');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-02|gpt-6.2-astra|G1|request-axios-02#C5,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/version-checker.js,dev-change,request-axios-02#C5,"- const request = require('request');
 + const axios = require('axios');
   const RELEASES_URL = 'https://api.github.com/repos/Xzandro/sw-exporter/releases/latest';","- const request = require('request');
 + const axios = require('axios');
   const RELEASES_URL = 'https://api.github.com/repos/Xzandro/sw-exporter/releases/latest';",,,exact,all developer-added lines present; removed lines gone,auto,,,,
-request-axios-02|gpt-6.2-astra|G1|request-axios-02#C6,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/version-checker.js,dev-change,request-axios-02#C6,"        this.proxy = proxy;
+request-axios-02|gpt-6.2-astra|G1|request-axios-02#C6+C7+C8,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/version-checker.js,dev-change,request-axios-02#C6+C7+C8,"        this.proxy = proxy;
 -       let options = {
 -         method: 'get',
 -         uri: `${RELEASES_URL}`,
 +       const options = {
-          headers: {","        this.proxy = proxy;
-        let options = {
-          method: 'get',
--         uri: `${RELEASES_URL}`,
-+         url: `${RELEASES_URL}`,
-          headers: {",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
-request-axios-02|gpt-6.2-astra|G1|request-axios-02#C7,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/version-checker.js,dev-change,request-axios-02#C7,"          },
+          headers: {
+            'User-Agent': 'SW Exporter',
+          },
 +         validateStatus: (status) => status === 200,
-        };","          },
-        };",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
-request-axios-02|gpt-6.2-astra|G1|request-axios-02#C8,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/version-checker.js,dev-change,request-axios-02#C8,"        let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
+        };
+        proxy.log({
+          type: 'debug',
+          source: 'plugin',
+          name: this.pluginName,
+          message: `You have app version ${global.appVersion}.  Checking against latest release version...`,
+        });
+        let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
 -       try {
 -         request(options, (error, response, body) => {
 -           if (!error && response.statusCode === 200) {
@@ -3235,7 +3591,22 @@ request-axios-02|gpt-6.2-astra|G1|request-axios-02#C8,request-axios-02,gpt-6.2-a
 +       axios
 +         .get(RELEASES_URL, options)
 +         .then(({ data: json_body }) => {
-              let message;","        let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
+              let message;","        this.proxy = proxy;
+        let options = {
+          method: 'get',
+-         uri: `${RELEASES_URL}`,
++         url: `${RELEASES_URL}`,
+          headers: {
+            'User-Agent': 'SW Exporter',
+          },
+        };
+        proxy.log({
+          type: 'debug',
+          source: 'plugin',
+          name: this.pluginName,
+          message: `You have app version ${global.appVersion}.  Checking against latest release version...`,
+        });
+        let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
         try {
 -         request(options, (error, response, body) => {
 -           if (!error && response.statusCode === 200) {
@@ -3243,7 +3614,8 @@ request-axios-02|gpt-6.2-astra|G1|request-axios-02#C8,request-axios-02,gpt-6.2-a
 +         axios(options).catch(() => null).then((response) => {
 +           if (response && response.status === 200) {
 +             let json_body = response.data;
-              let message;",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+              let message;
+… `axios` is defined by the LLM at line 1: const axios = require('axios');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
 request-axios-02|gpt-6.2-astra|G1|request-axios-02#C9,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/version-checker.js,dev-change,request-axios-02#C9,"              });
 -           } else {
 +         })
@@ -3286,4 +3658,4 @@ request-axios-02|gpt-6.2-astra|G1|request-axios-02#C12,request-axios-02,gpt-6.2-
 request-axios-02|gpt-6.2-astra|G1|request-axios-02#C13,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,app/plugins/version-checker.js,dev-change,request-axios-02#C13,"    },
 - };","    },
   };",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
-request-axios-02|gpt-6.2-astra|G1|migration,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,,migration,,,,,,partially-correct,2/13 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
+request-axios-02|gpt-6.2-astra|G1|migration,request-axios-02,gpt-6.2-astra,"r1,r2,r3",G1,,migration,,,,,,partially-correct,2/10 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,

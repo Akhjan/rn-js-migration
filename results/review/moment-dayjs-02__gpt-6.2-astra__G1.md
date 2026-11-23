@@ -66,6 +66,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 -   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom);
 +   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom);
   
+… `dayjs` is defined by the LLM at line 9: const dayjs = require('dayjs');
 ```
 
 
@@ -120,6 +121,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 -   let startDate = this.moment(event.start);
 +   let startDate = dayjs(event.start);
     let endDate;
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');
 ```
 
 
@@ -145,6 +147,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 -     endDate = this.moment(event.end);
 +     endDate = dayjs(event.end);
     } else if (event.duration) {
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');
 ```
 
 
@@ -170,6 +173,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 -     endDate = this.moment(event.start).add(this.moment.duration(event.duration));
 +     endDate = dayjs(event.start).add(dayjs.duration(event.duration));
     } else {
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');
 ```
 
 
@@ -195,6 +199,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 -     endDate = this.moment(event.start).add(1, 'days');
 +     endDate = dayjs(event.start).add(1, 'days');
     }
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');
 ```
 
 
@@ -225,6 +230,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 +   const rangeStart = dayjs().subtract(1, 'years');
 +   const rangeEnd = dayjs().add(2, 'years');
   
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');
 ```
 
 
@@ -274,6 +280,8 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 -       if (this.moment(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {
 +       if (dayjs(new Date(r)).isBetween(rangeStart, rangeEnd) !== true) {
           dates.push(new Date(r));
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');
+… `isBetween` is defined by the LLM at line 3: const isBetween = require('dayjs/plugin/isBetween');
 ```
 
 
@@ -299,6 +307,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 -     startDate = this.moment(date);
 +     startDate = dayjs(date);
   
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');
 ```
 
 
@@ -329,6 +338,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 +       startDate = dayjs(curEvent.start);
 +       curDuration = dayjs(curEvent.end).valueOf() - startDate.valueOf();
         if (curEvent.status === 'CANCELLED') {
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');
 ```
 
 
@@ -354,6 +364,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 -     endDate = this.moment(parseInt(startDate.format('x'), 10) + curDuration, 'x');
 +     endDate = dayjs(startDate.valueOf() + curDuration);
   
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');
 ```
 
 
@@ -409,6 +420,7 @@ Pinned: {"moment": {"before": "^2.24.0", "after": null}, "dayjs": {"before": nul
 -         Number.isInteger(this.moment(caldavEvent.end).diff(this.moment(caldavEvent.start), 'days', true))
 +         Number.isInteger(dayjs(caldavEvent.end).diff(dayjs(caldavEvent.start), 'days', true))
         ) {
+… `dayjs` is defined by the LLM at line 1: const dayjs = require('dayjs');
 ```
 
 
