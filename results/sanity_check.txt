@@ -1,0 +1,23 @@
+SANITY CHECK (results/manual_review.csv)
+migrations: 10 (reserves not scored: ['asyncstorage-mmkv-05', 'moment-dayjs-05'])
+developer code changes: 93 (1 pre-excluded as non-migration)
+review rows: 305  (needed a human label: 231, auto-matched exact: 74, of which human-checked: 6)
+labels per category:
+  dev-change                   alternative                    69
+  dev-change                   exact                          38
+  dev-change                   exact [auto]                   66
+  dev-change                   excluded                       46
+  dev-change                   excluded [auto]                2
+  dev-change                   not-attempted                  9
+  dev-change                   wrong-api                      12
+  extra-change                 migration-equivalent           1
+  extra-change                 non-refactoring                3
+  extra-change                 refactoring-only               4
+  migration                    correct                        16
+  migration                    correct-with-extra-changes     2
+  migration                    partially-correct              9
+  silent-failure               no                             1
+  silent-failure               yes                            16
+  silent-failure (developer)   yes                            11
+rows with missing labels: 0
+silent failures marked yes without a type: 0

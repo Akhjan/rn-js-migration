@@ -12,6 +12,32 @@ RES = os.path.join(ROOT, "results")
 CORRECT = {"exact", "alternative", "refactored"}
 INCORRECT = {"wrong-api", "not-attempted", "removed-incorrectly"}
 PAIRS = ["asyncstorage-mmkv", "moment-dayjs", "request-axios"]
+D_ = "data/"
+EXAMPLES = [
+ {"title": "moment-dayjs-02 (Gladys) · `gpt-6-luna` · missing-plugin/config",
+  "why": "The developer registers the dayjs plugins the code needs; Luna registers none in any of the three files but keeps the calls that need them.",
+  "blocks": [("developer, caldav/index.js", D_ + "moment-dayjs-02/after_caldav-index.js", ["dayjs.extend(duration);", "dayjs.extend(advancedFormat);"], "-"),
+             ("gpt-6-luna, calendar.formaters.js (no dayjs.extend in any Luna file)", D_ + "moment-dayjs-02/llm/gpt-6-luna_calendar.formaters.r1.js",
+              ["this.dayjs.duration(event.duration)", "parseInt(endDate.format('x'), 10)"], "+")],
+  "evidence": "Wired as in the app, 5 of 6 project tests fail (`this.dayjs.duration is not a function`, `isBetween is not a function`, `Invalid time value` from `format('x')` returning \"x\"); the project's own test suite passes because the test file registers the plugins itself (scripts/run_gladys_tests.sh)."},
+ {"title": "asyncstorage-mmkv-02 · `gpt-6-luna` · version-drift",
+  "why": "react-native-mmkv 4.3.1 is installed. The developer uses the v4 API throughout; Luna creates the instance with v4's createMMKV() but removes keys with v3's delete().",
+  "blocks": [("developer", D_ + "asyncstorage-mmkv-02/after.ts", ["createMMKV({ id: 'supabase-auth' })", "supabaseStorage.remove(key);"], "-"),
+             ("gpt-6-luna", D_ + "asyncstorage-mmkv-02/llm/gpt-6-luna.r1.ts", ["const storage = createMMKV();", "storage.delete(key);"], "+")],
+  "evidence": "Per the react-native-mmkv 4.x type definitions the instance has remove() and no delete(), so this line throws a TypeError whenever Supabase removes a stored key (e.g. on sign-out). Parses fine. (Not executed; based on the published types.)"},
+ {"title": "request-axios-01 · `gpt-6.2-astra` (all 3 runs) · other",
+  "why": "With request, an array cookie header worked. axios 0.19.2 merges an array header into an object. The developer joins the cookies into one string; Astra keeps the array.",
+  "blocks": [("developer", D_ + "request-axios-01/after.js", ['this._sSAPCookie = "";', 'this._sSAPCookie += oResponse.headers["set-cookie"][i] + ";";'], "-"),
+             ("gpt-6.2-astra", D_ + "request-axios-01/llm/gpt-6.2-astra.r1.js", ['this._sSAPCookie = oResponse.headers["set-cookie"];', 'headers["cookie"] = this._sSAPCookie;'], "+")],
+  "evidence": "Against a local server the request carries `cookie: [object Object]` (scripts/run_adt_harness.sh), so the SAP session is lost and CSRF-protected uploads would be rejected. The only silent failure found in Astra's output."},
+]
+UNFIT_OBSERVATIONS = [
+ ("Target-library version drift", "asyncstorage-mmkv-01/-03/-04 (23 version-corrected rows): the needed change depends on which version of the *target* library is installed (v3 `new MMKV`/`delete` vs v4 `createMMKV`/`remove`). The taxonomy maps source to target APIs and has no axis for the target's own version."),
+ ("Plugin registration as a prerequisite", "moment-dayjs (e.g. -02 C1/C2, -01 C1): `dayjs.extend(plugin)` adds no call-site mapping; it enables other mapped calls elsewhere (even in another file). It fits no element type well (closest: config), and its absence only shows at the call sites."),
+ ("Behavioural defaults", "request-axios-01 C19 / -02 C2+C3: `validateStatus` exists because request resolves on every HTTP status and axios rejects non-2xx. It is a 0:1 configuration change that encodes an error-handling difference, not an API replacement."),
+ ("Data-representation differences", "request-axios-01 C5: joining `set-cookie` into a string is needed because axios 0.19.2 serialises array headers differently; no API element changes."),
+ ("Immutability", "moment-dayjs-02 C13: `startDate.set(...)` becomes `startDate = startDate.set(...)`. Same API name and arguments; the change is a new assignment because dayjs objects are immutable."),
+]
 
 
 def rows():
@@ -128,7 +154,7 @@ def main():
         dmt = {(r["migration"], silent_final(r)[1]) for r in dev_sil if silent_final(r)[0] and r["migration"].startswith(p)}
         cells.append(", ".join(f"{t} ×{n}" for t, n in collections.Counter(t for _, t in dmt).items()) or "0")
         w(f"| {p} | " + " | ".join(cells) + " |")
-    w("\n**Per migration** (✓ = silent-failure candidate in that output; runs in brackets):\n")
+    w("\n**Per migration** (confirmed silent failures by type; runs in brackets):\n")
     w("| migration | " + " | ".join(f"`{m}`" for m in models) + " | developer |\n|---|" + "---|" * (len(models) + 1))
     for mid in sorted({r["migration"] for r in R}):
         cells = []
@@ -139,34 +165,24 @@ def main():
         cells.append(", ".join(ds) or "–")
         w(f"| {mid} | " + " | ".join(cells) + " |")
 
-    # (c) examples
+    # (c) examples: curated; every code line is read from the data files, never typed here
     w("\n## (c) Silent-failure examples\n")
-    w("_Auto-selected (one per type where possible); replace with the clearest cases after manual review._\n")
-    picked, seen_types = [], set()
-    dev_has = {(r["migration"], silent_final(r)[1]) for r in dev_sil if silent_final(r)[0]}
-    for r in sorted(sil, key=lambda r: ((r["migration"], silent_final(r)[1]) in dev_has, r["model"] != models[0])):
-        t = silent_final(r)[1]
-        if silent_final(r)[0] and t not in seen_types:
-            seen_types.add(t); picked.append(r)
-        if len(picked) == 3:
-            break
-    for r in picked:
-        mid, m, g = r["migration"], r["model"], r["output_group"]
-        w(f"### {mid} · `{m}` · {silent_final(r)[1]} (runs {r['runs']})\n")
-        w(f"{r['suggested_reason']}\n")
-        meta = metas[mid]
-        for f in meta["files"]:
-            ext = os.path.splitext(f["before_file"])[1]
-            suffix = f["before_file"][len("before"):-len(ext)]
-            k = r["runs"].split(",")[0].lstrip("r")
-            p = os.path.join(ROOT, "data", mid, "llm", f"{m}{suffix}.r{k}{ext}")
-            if not os.path.exists(p):
-                continue
-            dev = open(os.path.join(ROOT, "data", mid, f["after_file"])).read().splitlines()
-            llm = open(p).read().splitlines()
-            diff = list(difflib.unified_diff(dev, llm, "developer", m, n=1, lineterm=""))
-            if len(diff) > 2:
-                w(f"`{f['path']}`: developer vs LLM\n```diff\n" + "\n".join(diff[:40]) + ("\n…" if len(diff) > 40 else "") + "\n```\n")
+    w("Three confirmed silent failures. In each diff, `-` lines are the developer's (reference) code and `+` lines the LLM's; "
+      "every line is copied from the file named, line number in brackets.\n")
+    for ex in EXAMPLES:
+        w(f"### {ex['title']}\n")
+        w(ex["why"] + "\n")
+        lines = []
+        for blabel, path, needles, sign in ex["blocks"]:
+            src = open(os.path.join(ROOT, path)).read().splitlines()
+            lines.append(f"# {blabel} ({path.split('data/')[-1]})")
+            for nd in needles:
+                hit = next(((i, l) for i, l in enumerate(src, 1) if nd in l), None)
+                if hit is None:
+                    raise SystemExit(f"example line not found: {nd!r} in {path}")
+                lines.append(f"{sign} {hit[1].strip()}    [{hit[0]}]")
+        w("```diff\n" + "\n".join(lines) + "\n```\n")
+        w(ex["evidence"] + "\n")
 
     # migration-level status
     w("## Migration-level status\n")
@@ -186,20 +202,44 @@ def main():
                          + f", {sum(nruns(r) for r in cc if not label(r)[1])} pending")
         w(f"| {p} | " + " | ".join(cells) + " |")
 
-    # by taxonomy
+    # by taxonomy (automatic tags; the reviewer did not confirm taxonomy tags)
     dev = {d["change_id"]: d for d in csv.DictReader(open(os.path.join(RES, "dev_changes.csv")))}
-    w("\n## Code changes correct by PyMigTax-style category (suggested tags; confirmed-correct only)\n")
-    for dim, col in [("program element", "tax_element"), ("cardinality", "tax_cardinality")]:
-        w(f"\n**{dim}**\n\n| {dim} | n changes | " + " | ".join(f"`{m}`" for m in models) + " |\n|---|---|" + "---|" * len(models))
-        cats = collections.Counter((dev[c].get("final_" + col.split("_")[1]) or dev[c][col]) for c in dev
-                                   if dev[c]["excluded_non_migration"] != "True" and not metas[dev[c]["migration"]].get("reserve"))
+    reviewed_tags = sum(1 for d in dev.values() if d["final_element"] or d["final_cardinality"] or d["final_properties"] or d["fits_taxonomy"])
+    w("\n## Code changes correct by PyMigTax-style category\n")
+    w(f"_Tags are automatic suggestions from score.py; {reviewed_tags} of {len(dev)} developer changes have reviewer-confirmed tags. "
+      "Excluded (non-migration) changes are left out._\n")
+    tag = lambda c, col: dev[c].get("final_" + col.split("_")[1]) or dev[c][col]
+    for dim, col in [("program element", "tax_element"), ("cardinality", "tax_cardinality"), ("property", "tax_properties")]:
+        w(f"\n**{dim}**\n\n| {dim} | " + " | ".join(f"`{m}` correct" for m in models) + " |\n|---|" + "---|" * len(models))
+        cats = collections.Counter()
+        for c in dev:
+            for t in (tag(c, col).split("; ") if col == "tax_properties" else [tag(c, col)]):
+                cats[t or "(none)"] += 1
         for cat, n in cats.most_common():
             cells = []
             for m in models:
-                cc = [r for r in R if r["model"] == m and r["item_type"] == "dev-change" and r["change_id"] in dev
-                      and (dev[r["change_id"]].get("final_" + col.split("_")[1]) or dev[r["change_id"]][col]) == cat and label(r)[0] != "excluded"]
+                cc = [r for r in R if r["model"] == m and r["item_type"] == "dev-change" and r["change_id"] in dev and label(r)[0] != "excluded"
+                      and cat in ((tag(r["change_id"], col).split("; ") or ["(none)"]) if col == "tax_properties" else [tag(r["change_id"], col)])
+                      or (r["model"] == m and r["item_type"] == "dev-change" and r["change_id"] in dev and label(r)[0] != "excluded"
+                          and cat == "(none)" and not tag(r["change_id"], col))]
                 cells.append(pct(sum(nruns(r) for r in cc if label(r)[1] and label(r)[0] in CORRECT), sum(nruns(r) for r in cc)))
-            w(f"| {cat} | {n} | " + " | ".join(cells) + " |")
+            w(f"| {cat} | " + " | ".join(cells) + " |")
+
+    # doesn't fit PyMigTax
+    w("\n## Changes that don't fit PyMigTax\n")
+    unfit = [d for d in dev.values() if d["fits_taxonomy"].strip().lower() in ("no", "n", "false", "0")]
+    if unfit:
+        w("Tagged by the reviewer as not fitting:\n")
+        for d in unfit:
+            w(f"- `{d['change_id']}` ({d['file']}): {d['notes'] or 'no note'}")
+    else:
+        w(f"**Reviewer-tagged: none.** The `fits_taxonomy` column in results/dev_changes.csv is empty for all {len(dev)} "
+          "developer changes (the review page did not ask for taxonomy tags), so there is no reviewer-tagged list.\n")
+    w("\nAnalyst observations (not reviewer-tagged), change kinds the taxonomy's element/cardinality/property axes "
+      "describe poorly:\n")
+    for o in UNFIT_OBSERVATIONS:
+        w(f"- **{o[0]}**: {o[1]}")
+    w("")
 
     # consistency
     w("\n## Run-to-run consistency\n")
@@ -234,20 +274,54 @@ def main():
 
     # threats
     w("## Threats to validity\n")
-    w("- **Small n:** 10 migrations (4 RN/MMKV, 4 moment→dayjs, 2 request→axios); 15 files. Pilot only.\n"
-      "- **Memorization:** commits dated before a model's training cutoff (7 of 10) may be in its training data; "
-      "see the before/after-cutoff table. Post-cutoff: asyncstorage-mmkv-04, moment-dayjs-03, request-axios-02.\n"
-      "- **Single annotator;** labels other than `exact` start as heuristic suggestions.\n"
-      "- **Silent failures are parse-silent only:** no type check or tests in project context (only Gladys has "
-      "relevant tests). Heuristics can miss failures and raise false candidates.\n"
-      "- **Ground truth:** 3 of 4 MMKV developer migrations use the v3 API against a pinned v4 (developer silent "
-      "failures); code-change labels are still relative to the developer version.\n"
-      "- **Sampling:** temperature 0 only for the small model; the frontier model has no temperature control "
-      "(3 runs each, consistency reported).\n"
-      "- **Library version drift** between commit time and model knowledge; **unmarked AI-assisted commits** may "
-      "remain in the dataset.\n")
+    w("- **Small n:** 10 migrations (4 React Native/MMKV, 4 moment→dayjs, 2 request→axios; 15 files), 2 models. A pilot; "
+      "no statistical claims.\n"
+      "- **Memorization:** 7 of 10 commits predate both models' training cutoff (2026-05-18) and may be in their training data; "
+      "post-cutoff: asyncstorage-mmkv-04, moment-dayjs-03, request-axios-02 (see the before/after-cutoff table).\n"
+      "- **Single annotator:** all 231 non-automatic labels are one reviewer's. The review page showed suggested labels, which "
+      "can anchor judgement; one suggestion was found to be wrong during the consistency check (Luna's `dayjs/plugin/diff`) "
+      "and 17 labels were revised by the reviewer after that check (results/label_corrections.json).\n"
+      "- **Ground truth:** 3 of 4 MMKV developer migrations use the v3 API against an installed v4. Code changes there are judged "
+      "against a version-corrected reference (only the API names changed); the developer's versions are reported as developer "
+      "silent failures. Without the correction, an LLM repeating the developer's bug would have scored as correct.\n"
+      "- **What 'silent' was checked against:** parsing for all outputs; no type check in project context. Behaviour was "
+      "executed for 3 migrations only (Gladys tests, request-axios-01 and -02 harnesses); other silent failures come from "
+      "heuristics, published type definitions and repository history, so some may be missed.\n"
+      "- **One file per prompt** (as in the original protocol): models cannot see callers in other files (e.g. Luna updated the "
+      "caller inside AdtClient.js, but 8 callers elsewhere still read `statusCode`). This penalises cross-file migrations.\n"
+      "- **Taxonomy tags are automatic**, not reviewer-confirmed; category breakdowns are indicative only.\n"
+      "- **Sampling:** the small model ran at temperature 0 (1 run); the frontier model accepts no temperature, so it ran 3 times "
+      "per file (run-to-run consistency reported).\n"
+      "- **Dataset:** commits explicitly marked as AI-written were excluded, but unmarked AI-assisted commits may remain; library "
+      "versions at commit time differ from what each model knows best.\n")
     open(os.path.join(RES, "summary.md"), "w").write("\n".join(out))
+    sanity(R, metas)
     print("wrote results/summary.md" + (f" (PRELIMINARY: {unreviewed} unreviewed items)" if unreviewed else ""))
+
+
+def sanity(R, metas):
+    lines = ["SANITY CHECK (results/manual_review.csv)"]
+    main = sorted(m for m, v in metas.items() if not v.get("reserve"))
+    devc = list(csv.DictReader(open(os.path.join(RES, "dev_changes.csv"))))
+    lines.append(f"migrations: {len(main)} (reserves not scored: {sorted(m for m, v in metas.items() if v.get('reserve'))})")
+    lines.append(f"developer code changes: {len(devc)} ({sum(d['excluded_non_migration'] == 'True' for d in devc)} pre-excluded as non-migration)")
+    lines.append(f"review rows: {len(R)}  (needed a human label: {sum(r['label_status'] == 'suggestion' for r in R)}, "
+                 f"auto-matched exact: {sum(r['label_status'] == 'auto' for r in R)}, of which human-checked: "
+                 f"{sum(r['label_status'] == 'auto' and bool(r['final_label'].strip()) for r in R)})")
+    by = collections.Counter()
+    for r in R:
+        v = r["final_silent_failure"] if r["item_type"].startswith("silent") else (r["final_label"] or (r["suggested_label"] + " [auto]" if r["label_status"] == "auto" else ""))
+        by[(r["item_type"], v or "MISSING")] += 1
+    lines.append("labels per category:")
+    for (t, v), n in sorted(by.items()):
+        lines.append(f"  {t:28} {v:30} {n}")
+    missing = [r["item_id"] for r in R if r["label_status"] == "suggestion" and not (r["final_label"].strip() or r["final_silent_failure"].strip())]
+    lines.append(f"rows with missing labels: {len(missing)}" + ("" if not missing else "\n  " + "\n  ".join(missing)))
+    bad = [r["item_id"] for r in R if r["item_type"].startswith("silent") and r["final_silent_failure"] == "yes" and not (r["final_silent_type"] or r["suggested_label"])]
+    lines.append(f"silent failures marked yes without a type: {len(bad)}")
+    txt = "\n".join(lines)
+    print(txt)
+    open(os.path.join(RES, "sanity_check.txt"), "w").write(txt + "\n")
 
 
 if __name__ == "__main__":

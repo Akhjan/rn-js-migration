@@ -346,3 +346,13 @@ PI: developer and LLMs went in completely different directions; how to review th
   correct or correct-with-extra-changes Astra 90% (27/30 runs), Luna 40% (4/10); runs with >=1 confirmed silent
   failure Astra 10% (3/30, all the request-axios-01 cookie), Luna 60% (6/10). Developer versions: 7 confirmed
   silent failures across 4 migrations.
+
+## 2026-11-24: Phase 5 (final)
+- summary.md recomputed from the reviewer's final labels only (no labels changed in this step; automatic `exact`
+  rows count as correct per the protocol). Added: curated silent-failure examples (lines copied from the data
+  files, 4 code lines each), property breakdown, "doesn't fit PyMigTax" section (reviewer-tagged: none, the
+  fits_taxonomy column is empty for all 93 changes; analyst observations listed separately), updated threats.
+- Sanity check (results/sanity_check.txt): 10 migrations, 93 developer changes, 305 review rows (231 human-labelled,
+  74 automatic exact of which 6 human-checked), 0 rows with missing labels, 0 silent failures without a type.
+- Example 2 (MMKV-02 Luna `.delete()`) is based on the published v4 types, not executed; stated in the summary.
+- README rewritten with results, "How this was built" and full re-run steps.
