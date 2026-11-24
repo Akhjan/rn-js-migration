@@ -305,3 +305,8 @@ PI: developer and LLMs went in completely different directions; how to review th
   the model, one file per prompt) still read statusCode/body; C20 stays wrong-api with that caveat; the caller edit
   is suggested migration-equivalent (new `extra_notes` in analyst_findings.json). By the agreed rule Luna's status
   is partially-correct (3 required changes correct, 6 not), not incorrect as I said earlier.
+- request-axios-02 swag-logger (PI question: library difference?). No: axios 1.20.0 (lockfile). Ran original,
+  developer, Astra r1, Luna r1 against 200/500/302 (scripts/swag_harness.cjs). Astra and Luna reproduce the
+  original's log messages and redirect behaviour (validateStatus: () => true, status check kept in .then); the
+  developer moved the check into validateStatus === 200 and added maxRedirects: 0, so 500 logs axios's message and a
+  302 logs an error. Both are valid translations; the developer's version changes behaviour on purpose. Label: alternative.
