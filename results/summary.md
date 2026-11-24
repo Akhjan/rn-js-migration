@@ -14,8 +14,8 @@ For MMKV -01/-03/-04 the reference is version-corrected (the developer's v3 call
 
 | model | correct (confirmed) | incorrect (confirmed) | pending review | migrations fully correct (confirmed)* | correct, excluding version-corrected changes |
 |---|---|---|---|---|---|
-| `gpt-6.2-astra` | 38% (96/252) | 0% (0/252) | 62% (156/252) | 0% (0/30) | 38% (87/231) |
-| `gpt-6-luna` | 42% (35/84) | 0% (0/84) | 58% (49/84) | 0% (0/10) | 44% (34/77) |
+| `gpt-6.2-astra` | 41% (96/234) | 0% (0/234) | 59% (138/234) | 0% (0/30) | 41% (87/213) |
+| `gpt-6-luna` | 45% (35/78) | 0% (0/78) | 55% (43/78) | 0% (0/10) | 48% (34/71) |
 
 **Version-corrected changes** (where the developer's committed code would not run on the installed library):
 
@@ -264,7 +264,7 @@ original code handled non-2xx responses in the success path; axios rejects them 
 |---|---|---|
 | asyncstorage-mmkv | 47% (27/57), 30 pending | 16% (3/19), 16 pending |
 | moment-dayjs | 51% (63/123), 60 pending | 73% (30/41), 11 pending |
-| request-axios | 8% (6/72), 66 pending | 8% (2/24), 22 pending |
+| request-axios | 11% (6/54), 48 pending | 11% (2/18), 16 pending |
 
 ## Code changes correct by PyMigTax-style category (suggested tags; confirmed-correct only)
 
@@ -273,9 +273,9 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | program element | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
-| function call | 61 | 35% (60/171) | 39% (22/57) |
-| attribute/other | 12 | 12% (3/24) | 12% (1/8) |
-| import | 11 | 73% (24/33) | 73% (8/11) |
+| function call | 61 | 38% (60/159) | 42% (22/53) |
+| attribute/other | 12 | 14% (3/21) | 14% (1/7) |
+| import | 11 | 80% (24/30) | 80% (8/10) |
 | config/plugin registration | 4 | 75% (9/12) | 75% (3/4) |
 | JSX expression | 2 | 0% (0/6) | 0% (0/2) |
 | constructor call | 2 | 0% (0/6) | 50% (1/2) |
@@ -285,9 +285,9 @@ original code handled non-2xx responses in the success path; axios rejects them 
 | cardinality | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
 | 1:1 | 44 | 62% (72/117) | 67% (26/39) |
-| n:m | 24 | 10% (6/63) | 14% (3/21) |
-| 1:n | 11 | 18% (6/33) | 18% (2/11) |
-| 1:0 | 10 | 20% (6/30) | 20% (2/10) |
+| n:m | 24 | 11% (6/54) | 17% (3/18) |
+| 1:n | 11 | 20% (6/30) | 20% (2/10) |
+| 1:0 | 10 | 25% (6/24) | 25% (2/8) |
 | 0:1 | 3 | 67% (6/9) | 67% (2/3) |
 
 ## Run-to-run consistency
@@ -299,8 +299,8 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | model | cutoff | confirmed-correct code changes, commits before cutoff | after cutoff |
 |---|---|---|---|
-| `gpt-6.2-astra` | 2026-05-18 | 36% (63/174) | 42% (33/78) |
-| `gpt-6-luna` | 2026-05-18 | 41% (24/58) | 42% (11/26) |
+| `gpt-6.2-astra` | 2026-05-18 | 40% (63/156) | 42% (33/78) |
+| `gpt-6-luna` | 2026-05-18 | 46% (24/52) | 42% (11/26) |
 
 ## API usage and cost
 

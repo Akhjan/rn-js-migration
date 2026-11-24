@@ -1576,7 +1576,7 @@
         },
         {
          "change_id": "request-axios-01#C2",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -1596,7 +1596,7 @@
         },
         {
          "change_id": "request-axios-01#C6",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -1611,17 +1611,17 @@
         },
         {
          "change_id": "request-axios-01#C9",
-         "label": "not-attempted",
+         "label": "wrong-api",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C10",
-         "label": "alternative",
+         "label": "wrong-api",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C11",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -1631,27 +1631,27 @@
         },
         {
          "change_id": "request-axios-01#C16",
-         "label": "alternative",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C17",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C18",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C19",
-         "label": "not-attempted",
+         "label": "wrong-api",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C20",
-         "label": "not-attempted",
+         "label": "wrong-api",
          "status": "suggestion"
         }
        ],
@@ -1718,7 +1718,7 @@
         },
         {
          "change_id": "request-axios-01#C2",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -1738,7 +1738,7 @@
         },
         {
          "change_id": "request-axios-01#C6",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -1758,42 +1758,42 @@
         },
         {
          "change_id": "request-axios-01#C10",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C11",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C12+C13+C14+C15",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C16",
          "label": "alternative",
          "status": "suggestion"
         },
         {
+         "change_id": "request-axios-01#C11",
+         "label": "excluded",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C12+C13+C14+C15",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C16",
+         "label": "excluded",
+         "status": "suggestion"
+        },
+        {
          "change_id": "request-axios-01#C17",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C18",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C19",
-         "label": "not-attempted",
+         "label": "alternative",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C20",
-         "label": "not-attempted",
+         "label": "alternative",
          "status": "suggestion"
         }
        ],
@@ -1825,7 +1825,7 @@
         },
         {
          "change_id": "request-axios-01#C2",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -1845,7 +1845,7 @@
         },
         {
          "change_id": "request-axios-01#C6",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -1865,42 +1865,42 @@
         },
         {
          "change_id": "request-axios-01#C10",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C11",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C12+C13+C14+C15",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C16",
          "label": "alternative",
          "status": "suggestion"
         },
         {
+         "change_id": "request-axios-01#C11",
+         "label": "excluded",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C12+C13+C14+C15",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C16",
+         "label": "excluded",
+         "status": "suggestion"
+        },
+        {
          "change_id": "request-axios-01#C17",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C18",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C19",
-         "label": "not-attempted",
+         "label": "alternative",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C20",
-         "label": "not-attempted",
+         "label": "alternative",
          "status": "suggestion"
         }
        ],
@@ -1932,7 +1932,7 @@
         },
         {
          "change_id": "request-axios-01#C2",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -1952,7 +1952,7 @@
         },
         {
          "change_id": "request-axios-01#C6",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
@@ -1972,42 +1972,42 @@
         },
         {
          "change_id": "request-axios-01#C10",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C11",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C12+C13+C14+C15",
-         "label": "not-attempted",
-         "status": "suggestion"
-        },
-        {
-         "change_id": "request-axios-01#C16",
          "label": "alternative",
          "status": "suggestion"
         },
         {
+         "change_id": "request-axios-01#C11",
+         "label": "excluded",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C12+C13+C14+C15",
+         "label": "alternative",
+         "status": "suggestion"
+        },
+        {
+         "change_id": "request-axios-01#C16",
+         "label": "excluded",
+         "status": "suggestion"
+        },
+        {
          "change_id": "request-axios-01#C17",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C18",
-         "label": "not-attempted",
+         "label": "excluded",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C19",
-         "label": "not-attempted",
+         "label": "alternative",
          "status": "suggestion"
         },
         {
          "change_id": "request-axios-01#C20",
-         "label": "not-attempted",
+         "label": "alternative",
          "status": "suggestion"
         }
        ],

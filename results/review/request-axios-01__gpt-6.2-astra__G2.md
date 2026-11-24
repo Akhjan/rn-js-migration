@@ -10,7 +10,7 @@ Pinned: {"request": {"before": "^2.88.0", "after": null}, "axios": {"before": nu
 ## File `packages/ui5-nwabap-deployer-core/lib/AdtClient.js`  (parses: True)
 
 
-### request-axios-01#C1: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-01#C1: alternative (suggestion): [analyst note] Imports. axios replaces request (required); retry-axios is part of the developer's separate backoff -> retry-axios swap (not required by this migration). | imports axios (and https for the SSL agent); keeps backoff, which still works
 
 **Before**
 ```
@@ -38,7 +38,7 @@ const request = require("request");
 ```
 
 
-### request-axios-01#C2: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-01#C2: excluded (suggestion): [analyst note] Removes the backoff import. The developer also swapped the retry library (backoff -> retry-axios); backoff works with any function, so this is not required by request -> axios. | not part of the request -> axios migration
 
 **Before**
 ```
@@ -133,7 +133,7 @@ const backoff = require("backoff");
 ```
 
 
-### request-axios-01#C5: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-01#C5: not-attempted (suggestion): [analyst note] Required by axios 0.19.2: request accepted an array cookie header, axios merges it into an object sent as '[object Object]' (verified by harness). The developer's join loop is the fix. | keeps the array; session cookie lost
 
 **Before**
 ```
@@ -161,7 +161,7 @@ const backoff = require("backoff");
 ```
 
 
-### request-axios-01#C6: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-01#C6: excluded (suggestion): [analyst note] The developer made sendRequest async to use await with axios. A design choice of their rewrite, not required: the callback + backoff structure still works with axios. | keeps the callback structure, which works
 
 **Before**
 ```
@@ -192,7 +192,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C7: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-01#C7: alternative (suggestion): [analyst note] Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite). | auth -> {username, password} on the existing options object
 
 **Before**
 ```
@@ -243,7 +243,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C8: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-01#C8: alternative (suggestion): [analyst note] Mixed card: '-' removes request's strictSSL option (required: axios needs an https.Agent with rejectUnauthorized; the developer adds it in C7 but reads the wrong field, _oOptions.useStrictSSL, verified bug); '+' starts the developer's proxy-URL parsing (judged in C9/C10). Judge whether strictSSL became an httpsAgent from conn.useStrictSSL. | httpsAgent({rejectUnauthorized: conn.useStrictSSL}), correct field
 
 **Before**
 ```
@@ -274,7 +274,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C9: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-01#C9: alternative (suggestion): [analyst note] Required: request takes the proxy as a URL string, axios 0.19 needs {host, port}. (The developer reads _oOptions.proxy, the wrong field; verified bug.) | parses conn.proxy with new URL into {protocol, host, port}
 
 **Before**
 ```
@@ -315,7 +315,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C10: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-01#C10: alternative (suggestion): [analyst note] This card joins two unrelated developer edits that sit next to each other: (1) the '-' lines delete the sap-client block, a developer bug (sap-client no longer sent; verified by harness, fixed later in c8d2739), so an LLM that KEEPS these lines is right; (2) the '+' lines add proxy authentication (axios needs proxy.auth from the proxy URL). Judge the LLM on (2) only. | keeps sap-client (correct) and sets proxy.auth from the proxy URL a few lines above (lines 119-121)
 
 **Before**
 ```
@@ -348,7 +348,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C11: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-01#C11: excluded (suggestion): [analyst note] Mixed card: '-' deletes the sap-client assignment (developer bug, verified, fixed later in c8d2739); '+' is a try/catch around the developer's own proxy-URL parsing. Nothing here is required beyond C9/C10; keeping sap-client is correct. | keeps sap-client (correct)
 
 **Before**
 ```
@@ -375,7 +375,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C12+C13+C14+C15: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-01#C12+C13+C14+C15: alternative (suggestion): [analyst note] Required: request's qs -> axios params. The developer wraps it in a helper function (their refactoring). | maps qs to params when calling axios (params: oOptions.qs)
 
 **Before**
 ```
@@ -459,7 +459,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C16: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-01#C16: excluded (suggestion): [analyst note] Mixed card: '-' removes the backoff.call wrapper (part of the developer's retry-library swap, not required); '+' is a header helper function (refactoring of code that still works). | keeps backoff and the original header code, which work
 
 **Before**
 ```
@@ -508,7 +508,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C17: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-01#C17: excluded (suggestion): [analyst note] Mixed card: '-' removes backoff's retryIf (retry-library swap, not required); '+' calls the developer's header helper (refactoring). | not required
 
 **Before**
 ```
@@ -550,7 +550,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C18: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-01#C18: excluded (suggestion): [analyst note] Removal of the end of backoff's retryIf callback (retry-library swap, not required). | not required
 
 **Before**
 ```
@@ -577,7 +577,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C19: not-attempted (suggestion): LLM left these lines exactly as in the original file
+### request-axios-01#C19: alternative (suggestion): [analyst note] Mixed card: '-' removes backoff's retry strategy (not required); '+' adds validateStatus, which IS required: request resolves on every HTTP status, axios rejects non-2xx, and callers treat 404 as a normal answer. Judge the LLM on validateStatus. | validateStatus: () => true (all statuses resolve)
 
 **Before**
 ```
@@ -612,7 +612,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C20: not-attempted (suggestion): LLM left these lines exactly as in the original file
+### request-axios-01#C20: alternative (suggestion): [analyst note] Mixed card: '-' removes backoff's failAfter/start (not required); '+' is the axios call plus response aliases, required: callers read oResponse.statusCode and oResponse.body (axios has status and data). The developer's catch block reads error.response.data without a guard (crashes on network errors; verified). | axios call inside backoff; adds statusCode/body aliases; network errors go back through backoff
 
 **Before**
 ```

@@ -2107,12 +2107,12 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C1,request-axios-01,gpt-6-luna,r
   const util = require(""./FileStoreUtil"");","  
 - const request = require(""request"");
 + const axios = require(""axios"");
-  const util = require(""./FileStoreUtil"");",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  const util = require(""./FileStoreUtil"");",,,alternative,"[analyst note] Imports. axios replaces request (required); retry-axios is part of the developer's separate backoff -> retry-axios swap (not required by this migration). | imports axios; keeps backoff, which still works",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C2,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C2,"  const util = require(""./FileStoreUtil"");
 - const backoff = require(""backoff"");
   const ADT_BASE_URL = ""/sap/bc/adt/"";","  const util = require(""./FileStoreUtil"");
   const backoff = require(""backoff"");
-  const ADT_BASE_URL = ""/sap/bc/adt/"";",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  const ADT_BASE_URL = ""/sap/bc/adt/"";",,,excluded,"[analyst note] Removes the backoff import. The developer also swapped the retry library (backoff -> retry-axios); backoff works with any function, so this is not required by request -> axios. | not part of the request -> axios migration",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C3,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C3,"   * @param {object} oConnection
 -  * @param {string} oConnection.server
 -  * @param {string} oConnection.client
@@ -2152,7 +2152,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C5,request-axios-01,gpt-6-luna,r
 + 
               fnCallback(null);","              this._sCSRFToken = oResponse.headers[""x-csrf-token""];
               this._sSAPCookie = oResponse.headers[""set-cookie""];
-              fnCallback(null);",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+              fnCallback(null);",,,not-attempted,"[analyst note] Required by axios 0.19.2: request accepted an array cookie header, axios merges it into an object sent as '[object Object]' (verified by harness). The developer's join loop is the fix. | keeps the array; session cookie lost",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C6,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C6,"   */
 - AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 -     const me = this;
@@ -2163,7 +2163,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C6,request-axios-01,gpt-6-luna,r
   AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
       const me = this;
       const oMutableRequestOptions = oRequestOptions;
-  ",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  ",,,excluded,"[analyst note] The developer made sendRequest async to use await with axios. A design choice of their rewrite, not required: the callback + backoff structure still works with axios. | keeps the callback structure, which works",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C7,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C7,"  
 -     if (me._oOptions.auth) {
 -         oMutableRequestOptions.auth = {
@@ -2192,7 +2192,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C7,request-axios-01,gpt-6-luna,r
 -             sendImmediately: true
 +             username: me._oOptions.auth.user,
 +             password: me._oOptions.auth.pwd
-          };",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+          };",,,alternative,"[analyst note] Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite). | auth -> {username, password} on the existing options object",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C8,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C8,"  
 -     oMutableRequestOptions.strictSSL = me._oOptions.conn.useStrictSSL;
 +     if (that._oOptions.proxy) {
@@ -2203,7 +2203,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C8,request-axios-01,gpt-6-luna,r
 +     oMutableRequestOptions.httpsAgent = new (require(""https"").Agent)({
 +         rejectUnauthorized: me._oOptions.conn.useStrictSSL
 +     });
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  ",,,alternative,"[analyst note] Mixed card: '-' removes request's strictSSL option (required: axios needs an https.Agent with rejectUnauthorized; the developer adds it in C7 but reads the wrong field, _oOptions.useStrictSSL, verified bug); '+' starts the developer's proxy-URL parsing (judged in C9/C10). Judge whether strictSSL became an httpsAgent from conn.useStrictSSL. | httpsAgent({rejectUnauthorized: conn.useStrictSSL}), correct field",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C9,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C9,"  
 -     if (me._oOptions.conn.proxy) {
 -         oMutableRequestOptions.proxy = me._oOptions.conn.proxy;
@@ -2213,7 +2213,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C9,request-axios-01,gpt-6-luna,r
       }","  
       if (me._oOptions.conn.proxy) {
           oMutableRequestOptions.proxy = me._oOptions.conn.proxy;
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+      }",,,wrong-api,"[analyst note] Required: request takes the proxy as a URL string, axios 0.19 needs {host, port}. (The developer reads _oOptions.proxy, the wrong field; verified bug.) | passes the proxy URL string; axios ignores/misreads it",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C10,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C10,"  
 -     if (me._oOptions.conn.client) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
@@ -2228,7 +2228,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C10,request-axios-01,gpt-6-luna,
 -             oMutableRequestOptions.qs = {};
 +         if (!oMutableRequestOptions.hasOwnProperty(""params"")) {
 +             oMutableRequestOptions.params = {};
-          }",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+          }",,,wrong-api,"[analyst note] This card joins two unrelated developer edits that sit next to each other: (1) the '-' lines delete the sap-client block, a developer bug (sap-client no longer sent; verified by harness, fixed later in c8d2739), so an LLM that KEEPS these lines is right; (2) the '+' lines add proxy authentication (axios needs proxy.auth from the proxy URL). Judge the LLM on (2) only. | keeps sap-client (correct) but passes the proxy as a string and never sets proxy.auth",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C11,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C11,"          }
 -         oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
       }
@@ -2238,7 +2238,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C11,request-axios-01,gpt-6-luna,
 +     }","          }
 -         oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
 +         oMutableRequestOptions.params[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
-      }",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+      }",,,excluded,"[analyst note] Mixed card: '-' deletes the sap-client assignment (developer bug, verified, fixed later in c8d2739); '+' is a try/catch around the developer's own proxy-URL parsing. Nothing here is required beyond C9/C10; keeping sap-client is correct. | keeps sap-client (correct)",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C12+C13+C14+C15,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12+C13+C14+C15,"  
 -     if (me._oOptions.lang) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
@@ -2294,7 +2294,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C12+C13+C14+C15,request-axios-01
           }
           oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 56, 72, 75, 80",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 56, 72, 75, 80",,,alternative,[analyst note] Required: request's qs -> axios params. The developer wraps it in a helper function (their refactoring). | writes sap-client/sap-language into params directly,suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C16,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C16,"  
 -     const call = backoff.call(request, oRequestOptions, function(oError, oResponse) {
 -         fnRequestCallback(oError, oResponse);
@@ -2315,7 +2315,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C16,request-axios-01,gpt-6-luna,
 +     }, oRequestOptions, function(oError, oResponse) {
           fnRequestCallback(oError, oResponse);
       });
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  ",,,excluded,"[analyst note] Mixed card: '-' removes the backoff.call wrapper (part of the developer's retry-library swap, not required); '+' is a header helper function (refactoring of code that still works). | keeps backoff and the original header code, which work",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C17,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C17,"  
 -     call.retryIf(function(oError, oResponse) {
 -         if (oError !== undefined) {
@@ -2336,7 +2336,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C17,request-axios-01,gpt-6-luna,
           if (oError !== undefined) {
               me._oLogger.log(""Connection error has occurred, retrying ("" + call.getNumRetries() + ""): "" + JSON.stringify(oError));
               return true;
-          }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+          }",,,excluded,"[analyst note] Mixed card: '-' removes backoff's retryIf (retry-library swap, not required); '+' calls the developer's header helper (refactoring). | not required",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C18,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C18,"          }
 -         return false;
 -     });
@@ -2344,7 +2344,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C18,request-axios-01,gpt-6-luna,
   ","          }
           return false;
       });
-  ",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  ",,,excluded,"[analyst note] Removal of the end of backoff's retryIf callback (retry-library swap, not required). | not required",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C19,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C19,"  
 -     call.setStrategy(new backoff.ExponentialStrategy({
 -         initialDelay: 500,
@@ -2358,7 +2358,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C19,request-axios-01,gpt-6-luna,
           initialDelay: 500,
           maxDelay: 5000
       }));
-  ",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
+  ",,,wrong-api,"[analyst note] Mixed card: '-' removes backoff's retry strategy (not required); '+' adds validateStatus, which IS required: request resolves on every HTTP status, axios rejects non-2xx, and callers treat 404 as a normal answer. Judge the LLM on validateStatus. | no validateStatus: 404 rejects and is retried (verified by harness)",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C20,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C20,"  
 -     call.failAfter(10);
 - 
@@ -2375,7 +2375,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C20,request-axios-01,gpt-6-luna,
       call.failAfter(10);
   
       call.start();
-  };",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
+  };",,,wrong-api,"[analyst note] Mixed card: '-' removes backoff's failAfter/start (not required); '+' is the axios call plus response aliases, required: callers read oResponse.statusCode and oResponse.body (axios has status and data). The developer's catch block reads error.response.data without a guard (crashes on network errors; verified). | axios call without statusCode/body aliases; callers see undefined status",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|before.js|E1,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,extra-change,,"  (developer left these lines unchanged)
           } else if (oResponse.statusCode !== util.HTTPSTAT.ok) {
               fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.statusCode}, response body '${oResponse.body}'`));","-         } else if (oResponse.statusCode !== util.HTTPSTAT.ok) {
@@ -2396,12 +2396,12 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C1,request-axios-01,gpt-6.2-a
 - const request = require(""request"");
 + const axios = require(""axios"");
 + const https = require(""https"");
-  const util = require(""./FileStoreUtil"");",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  const util = require(""./FileStoreUtil"");",,,alternative,"[analyst note] Imports. axios replaces request (required); retry-axios is part of the developer's separate backoff -> retry-axios swap (not required by this migration). | imports axios (and https for the SSL agent); keeps backoff, which still works",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C2,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C2,"  const util = require(""./FileStoreUtil"");
 - const backoff = require(""backoff"");
   const ADT_BASE_URL = ""/sap/bc/adt/"";","  const util = require(""./FileStoreUtil"");
   const backoff = require(""backoff"");
-  const ADT_BASE_URL = ""/sap/bc/adt/"";",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  const ADT_BASE_URL = ""/sap/bc/adt/"";",,,excluded,"[analyst note] Removes the backoff import. The developer also swapped the retry library (backoff -> retry-axios); backoff works with any function, so this is not required by request -> axios. | not part of the request -> axios migration",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C3,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C3,"   * @param {object} oConnection
 -  * @param {string} oConnection.server
 -  * @param {string} oConnection.client
@@ -2441,7 +2441,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C5,request-axios-01,gpt-6.2-a
 + 
               fnCallback(null);","              this._sCSRFToken = oResponse.headers[""x-csrf-token""];
               this._sSAPCookie = oResponse.headers[""set-cookie""];
-              fnCallback(null);",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+              fnCallback(null);",,,not-attempted,"[analyst note] Required by axios 0.19.2: request accepted an array cookie header, axios merges it into an object sent as '[object Object]' (verified by harness). The developer's join loop is the fix. | keeps the array; session cookie lost",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C6,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C6,"   */
 - AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 -     const me = this;
@@ -2452,7 +2452,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C6,request-axios-01,gpt-6.2-a
   AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
       const me = this;
       const oMutableRequestOptions = oRequestOptions;
-  ",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  ",,,excluded,"[analyst note] The developer made sendRequest async to use await with axios. A design choice of their rewrite, not required: the callback + backoff structure still works with axios. | keeps the callback structure, which works",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C7,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C7,"  
 -     if (me._oOptions.auth) {
 -         oMutableRequestOptions.auth = {
@@ -2481,7 +2481,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C7,request-axios-01,gpt-6.2-a
 -             sendImmediately: true
 +             username: me._oOptions.auth.user,
 +             password: me._oOptions.auth.pwd
-          };",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+          };",,,alternative,"[analyst note] Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite). | auth -> {username, password} on the existing options object",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C8,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C8,"  
 -     oMutableRequestOptions.strictSSL = me._oOptions.conn.useStrictSSL;
 +     if (that._oOptions.proxy) {
@@ -2494,7 +2494,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C8,request-axios-01,gpt-6.2-a
 +             rejectUnauthorized: me._oOptions.conn.useStrictSSL
 +         });
 +     }
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  ",,,alternative,"[analyst note] Mixed card: '-' removes request's strictSSL option (required: axios needs an https.Agent with rejectUnauthorized; the developer adds it in C7 but reads the wrong field, _oOptions.useStrictSSL, verified bug); '+' starts the developer's proxy-URL parsing (judged in C9/C10). Judge whether strictSSL became an httpsAgent from conn.useStrictSSL. | httpsAgent({rejectUnauthorized: conn.useStrictSSL}), correct field",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C9,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C9,"  
 -     if (me._oOptions.conn.proxy) {
 -         oMutableRequestOptions.proxy = me._oOptions.conn.proxy;
@@ -2516,7 +2516,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C9,request-axios-01,gpt-6.2-a
 +                 password: decodeURIComponent(oProxy.password)
 +             };
 +         }
-+     }",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++     }",,,alternative,"[analyst note] Required: request takes the proxy as a URL string, axios 0.19 needs {host, port}. (The developer reads _oOptions.proxy, the wrong field; verified bug.) | parses conn.proxy with new URL into {protocol, host, port}",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C10,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C10,"  
 -     if (me._oOptions.conn.client) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
@@ -2529,7 +2529,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C10,request-axios-01,gpt-6.2-
       if (me._oOptions.conn.client) {
           if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
               oMutableRequestOptions.qs = {};
-          }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+          }",,,alternative,"[analyst note] This card joins two unrelated developer edits that sit next to each other: (1) the '-' lines delete the sap-client block, a developer bug (sap-client no longer sent; verified by harness, fixed later in c8d2739), so an LLM that KEEPS these lines is right; (2) the '+' lines add proxy authentication (axios needs proxy.auth from the proxy URL). Judge the LLM on (2) only. | keeps sap-client (correct) and sets proxy.auth from the proxy URL a few lines above (lines 119-121)",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C11,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C11,"          }
 -         oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
       }
@@ -2538,7 +2538,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C11,request-axios-01,gpt-6.2-
 +         }
 +     }","          }
           oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+      }",,,excluded,"[analyst note] Mixed card: '-' deletes the sap-client assignment (developer bug, verified, fixed later in c8d2739); '+' is a try/catch around the developer's own proxy-URL parsing. Nothing here is required beyond C9/C10; keeping sap-client is correct. | keeps sap-client (correct)",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C12+C13+C14+C15,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12+C13+C14+C15,"  
 -     if (me._oOptions.lang) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
@@ -2591,7 +2591,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C12+C13+C14+C15,request-axios
           }
           oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 57, 73, 76, 81",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 57, 73, 76, 81",,,alternative,[analyst note] Required: request's qs -> axios params. The developer wraps it in a helper function (their refactoring). | maps qs to params when calling axios (params: oOptions.qs),suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C16,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C16,"  
 -     const call = backoff.call(request, oRequestOptions, function(oError, oResponse) {
 -         fnRequestCallback(oError, oResponse);
@@ -2620,7 +2620,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C16,request-axios-01,gpt-6.2-
 +     }, oRequestOptions, function(oError, oResponse) {
           fnRequestCallback(oError, oResponse);
       });
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  ",,,excluded,"[analyst note] Mixed card: '-' removes the backoff.call wrapper (part of the developer's retry-library swap, not required); '+' is a header helper function (refactoring of code that still works). | keeps backoff and the original header code, which work",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C17,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C17,"  
 -     call.retryIf(function(oError, oResponse) {
 -         if (oError !== undefined) {
@@ -2641,7 +2641,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C17,request-axios-01,gpt-6.2-
           if (oError !== undefined) {
               me._oLogger.log(""Connection error has occurred, retrying ("" + call.getNumRetries() + ""): "" + JSON.stringify(oError));
               return true;
-          }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+          }",,,excluded,"[analyst note] Mixed card: '-' removes backoff's retryIf (retry-library swap, not required); '+' calls the developer's header helper (refactoring). | not required",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C18,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C18,"          }
 -         return false;
 -     });
@@ -2649,7 +2649,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C18,request-axios-01,gpt-6.2-
   ","          }
           return false;
       });
-  ",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  ",,,excluded,"[analyst note] Removal of the end of backoff's retryIf callback (retry-library swap, not required). | not required",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C19,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C19,"  
 -     call.setStrategy(new backoff.ExponentialStrategy({
 -         initialDelay: 500,
@@ -2663,7 +2663,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C19,request-axios-01,gpt-6.2-
           initialDelay: 500,
           maxDelay: 5000
       }));
-  ",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
+  ",,,alternative,"[analyst note] Mixed card: '-' removes backoff's retry strategy (not required); '+' adds validateStatus, which IS required: request resolves on every HTTP status, axios rejects non-2xx, and callers treat 404 as a normal answer. Judge the LLM on validateStatus. | validateStatus: () => true (all statuses resolve)",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C20,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C20,"  
 -     call.failAfter(10);
 - 
@@ -2681,7 +2681,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C20,request-axios-01,gpt-6.2-
   
       call.start();
   };
-… developer-added line(s) also appear elsewhere in the LLM file, line 165, 166",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 165, 166",,,alternative,"[analyst note] Mixed card: '-' removes backoff's failAfter/start (not required); '+' is the axios call plus response aliases, required: callers read oResponse.statusCode and oResponse.body (axios has status and data). The developer's catch block reads error.response.data without a guard (crashes on network errors; verified). | axios call inside backoff; adds statusCode/body aliases; network errors go back through backoff",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|silent|other,request-axios-01,gpt-6.2-astra,r1,G1,,silent-failure,,,,,,other,"[verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring.",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|migration,request-axios-01,gpt-6.2-astra,r1,G1,,migration,,,,,,partially-correct,0/17 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C1,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C1,"  
@@ -2693,12 +2693,12 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C1,request-axios-01,gpt-6.2-a
 - const request = require(""request"");
 + const axios = require(""axios"");
 + const https = require(""https"");
-  const util = require(""./FileStoreUtil"");",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  const util = require(""./FileStoreUtil"");",,,alternative,"[analyst note] Imports. axios replaces request (required); retry-axios is part of the developer's separate backoff -> retry-axios swap (not required by this migration). | imports axios (and https for the SSL agent); keeps backoff, which still works",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C2,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C2,"  const util = require(""./FileStoreUtil"");
 - const backoff = require(""backoff"");
   const ADT_BASE_URL = ""/sap/bc/adt/"";","  const util = require(""./FileStoreUtil"");
   const backoff = require(""backoff"");
-  const ADT_BASE_URL = ""/sap/bc/adt/"";",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  const ADT_BASE_URL = ""/sap/bc/adt/"";",,,excluded,"[analyst note] Removes the backoff import. The developer also swapped the retry library (backoff -> retry-axios); backoff works with any function, so this is not required by request -> axios. | not part of the request -> axios migration",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C3,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C3,"   * @param {object} oConnection
 -  * @param {string} oConnection.server
 -  * @param {string} oConnection.client
@@ -2738,7 +2738,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C5,request-axios-01,gpt-6.2-a
 + 
               fnCallback(null);","              this._sCSRFToken = oResponse.headers[""x-csrf-token""];
               this._sSAPCookie = oResponse.headers[""set-cookie""];
-              fnCallback(null);",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+              fnCallback(null);",,,not-attempted,"[analyst note] Required by axios 0.19.2: request accepted an array cookie header, axios merges it into an object sent as '[object Object]' (verified by harness). The developer's join loop is the fix. | keeps the array; session cookie lost",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C6,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C6,"   */
 - AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 -     const me = this;
@@ -2749,7 +2749,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C6,request-axios-01,gpt-6.2-a
   AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
       const me = this;
       const oMutableRequestOptions = oRequestOptions;
-  ",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  ",,,excluded,"[analyst note] The developer made sendRequest async to use await with axios. A design choice of their rewrite, not required: the callback + backoff structure still works with axios. | keeps the callback structure, which works",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C7,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C7,"  
 -     if (me._oOptions.auth) {
 -         oMutableRequestOptions.auth = {
@@ -2778,7 +2778,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C7,request-axios-01,gpt-6.2-a
 -             sendImmediately: true
 +             username: me._oOptions.auth.user,
 +             password: me._oOptions.auth.pwd
-          };",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+          };",,,alternative,"[analyst note] Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite). | auth -> {username, password} on the existing options object",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C8,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C8,"  
 -     oMutableRequestOptions.strictSSL = me._oOptions.conn.useStrictSSL;
 +     if (that._oOptions.proxy) {
@@ -2791,7 +2791,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C8,request-axios-01,gpt-6.2-a
 +             rejectUnauthorized: me._oOptions.conn.useStrictSSL
 +         });
 +     }
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  ",,,alternative,"[analyst note] Mixed card: '-' removes request's strictSSL option (required: axios needs an https.Agent with rejectUnauthorized; the developer adds it in C7 but reads the wrong field, _oOptions.useStrictSSL, verified bug); '+' starts the developer's proxy-URL parsing (judged in C9/C10). Judge whether strictSSL became an httpsAgent from conn.useStrictSSL. | httpsAgent({rejectUnauthorized: conn.useStrictSSL}), correct field",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C9,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C9,"  
 -     if (me._oOptions.conn.proxy) {
 -         oMutableRequestOptions.proxy = me._oOptions.conn.proxy;
@@ -2813,7 +2813,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C9,request-axios-01,gpt-6.2-a
 +                 password: decodeURIComponent(oProxy.password)
 +             };
 +         }
-+     }",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++     }",,,alternative,"[analyst note] Required: request takes the proxy as a URL string, axios 0.19 needs {host, port}. (The developer reads _oOptions.proxy, the wrong field; verified bug.) | parses conn.proxy with new URL into {protocol, host, port}",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C10,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C10,"  
 -     if (me._oOptions.conn.client) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
@@ -2826,7 +2826,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C10,request-axios-01,gpt-6.2-
       if (me._oOptions.conn.client) {
           if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
               oMutableRequestOptions.qs = {};
-          }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+          }",,,alternative,"[analyst note] This card joins two unrelated developer edits that sit next to each other: (1) the '-' lines delete the sap-client block, a developer bug (sap-client no longer sent; verified by harness, fixed later in c8d2739), so an LLM that KEEPS these lines is right; (2) the '+' lines add proxy authentication (axios needs proxy.auth from the proxy URL). Judge the LLM on (2) only. | keeps sap-client (correct) and sets proxy.auth from the proxy URL a few lines above (lines 119-121)",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C11,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C11,"          }
 -         oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
       }
@@ -2835,7 +2835,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C11,request-axios-01,gpt-6.2-
 +         }
 +     }","          }
           oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+      }",,,excluded,"[analyst note] Mixed card: '-' deletes the sap-client assignment (developer bug, verified, fixed later in c8d2739); '+' is a try/catch around the developer's own proxy-URL parsing. Nothing here is required beyond C9/C10; keeping sap-client is correct. | keeps sap-client (correct)",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C12+C13+C14+C15,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12+C13+C14+C15,"  
 -     if (me._oOptions.lang) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
@@ -2888,7 +2888,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C12+C13+C14+C15,request-axios
           }
           oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 57, 73, 76, 81",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 57, 73, 76, 81",,,alternative,[analyst note] Required: request's qs -> axios params. The developer wraps it in a helper function (their refactoring). | maps qs to params when calling axios (params: oOptions.qs),suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C16,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C16,"  
 -     const call = backoff.call(request, oRequestOptions, function(oError, oResponse) {
 -         fnRequestCallback(oError, oResponse);
@@ -2917,7 +2917,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C16,request-axios-01,gpt-6.2-
 +     }, oRequestOptions, function(oError, oResponse) {
           fnRequestCallback(oError, oResponse);
       });
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  ",,,excluded,"[analyst note] Mixed card: '-' removes the backoff.call wrapper (part of the developer's retry-library swap, not required); '+' is a header helper function (refactoring of code that still works). | keeps backoff and the original header code, which work",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C17,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C17,"  
 -     call.retryIf(function(oError, oResponse) {
 -         if (oError !== undefined) {
@@ -2938,7 +2938,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C17,request-axios-01,gpt-6.2-
           if (oError !== undefined) {
               me._oLogger.log(""Connection error has occurred, retrying ("" + call.getNumRetries() + ""): "" + JSON.stringify(oError));
               return true;
-          }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+          }",,,excluded,"[analyst note] Mixed card: '-' removes backoff's retryIf (retry-library swap, not required); '+' calls the developer's header helper (refactoring). | not required",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C18,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C18,"          }
 -         return false;
 -     });
@@ -2946,7 +2946,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C18,request-axios-01,gpt-6.2-
   ","          }
           return false;
       });
-  ",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  ",,,excluded,"[analyst note] Removal of the end of backoff's retryIf callback (retry-library swap, not required). | not required",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C19,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C19,"  
 -     call.setStrategy(new backoff.ExponentialStrategy({
 -         initialDelay: 500,
@@ -2960,7 +2960,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C19,request-axios-01,gpt-6.2-
           initialDelay: 500,
           maxDelay: 5000
       }));
-  ",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
+  ",,,alternative,"[analyst note] Mixed card: '-' removes backoff's retry strategy (not required); '+' adds validateStatus, which IS required: request resolves on every HTTP status, axios rejects non-2xx, and callers treat 404 as a normal answer. Judge the LLM on validateStatus. | validateStatus: () => true (all statuses resolve)",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C20,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C20,"  
 -     call.failAfter(10);
 - 
@@ -2978,7 +2978,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C20,request-axios-01,gpt-6.2-
   
       call.start();
   };
-… developer-added line(s) also appear elsewhere in the LLM file, line 165, 166",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 165, 166",,,alternative,"[analyst note] Mixed card: '-' removes backoff's failAfter/start (not required); '+' is the axios call plus response aliases, required: callers read oResponse.statusCode and oResponse.body (axios has status and data). The developer's catch block reads error.response.data without a guard (crashes on network errors; verified). | axios call inside backoff; adds statusCode/body aliases; network errors go back through backoff",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|silent|other,request-axios-01,gpt-6.2-astra,r2,G2,,silent-failure,,,,,,other,"[verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring.",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|migration,request-axios-01,gpt-6.2-astra,r2,G2,,migration,,,,,,partially-correct,0/17 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C1,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C1,"  
@@ -2990,12 +2990,12 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C1,request-axios-01,gpt-6.2-a
 - const request = require(""request"");
 + const axios = require(""axios"");
 + const https = require(""https"");
-  const util = require(""./FileStoreUtil"");",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  const util = require(""./FileStoreUtil"");",,,alternative,"[analyst note] Imports. axios replaces request (required); retry-axios is part of the developer's separate backoff -> retry-axios swap (not required by this migration). | imports axios (and https for the SSL agent); keeps backoff, which still works",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C2,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C2,"  const util = require(""./FileStoreUtil"");
 - const backoff = require(""backoff"");
   const ADT_BASE_URL = ""/sap/bc/adt/"";","  const util = require(""./FileStoreUtil"");
   const backoff = require(""backoff"");
-  const ADT_BASE_URL = ""/sap/bc/adt/"";",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  const ADT_BASE_URL = ""/sap/bc/adt/"";",,,excluded,"[analyst note] Removes the backoff import. The developer also swapped the retry library (backoff -> retry-axios); backoff works with any function, so this is not required by request -> axios. | not part of the request -> axios migration",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C3,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C3,"   * @param {object} oConnection
 -  * @param {string} oConnection.server
 -  * @param {string} oConnection.client
@@ -3035,7 +3035,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C5,request-axios-01,gpt-6.2-a
 + 
               fnCallback(null);","              this._sCSRFToken = oResponse.headers[""x-csrf-token""];
               this._sSAPCookie = oResponse.headers[""set-cookie""];
-              fnCallback(null);",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+              fnCallback(null);",,,not-attempted,"[analyst note] Required by axios 0.19.2: request accepted an array cookie header, axios merges it into an object sent as '[object Object]' (verified by harness). The developer's join loop is the fix. | keeps the array; session cookie lost",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C6,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C6,"   */
 - AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 -     const me = this;
@@ -3046,7 +3046,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C6,request-axios-01,gpt-6.2-a
   AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
       const me = this;
       const oMutableRequestOptions = oRequestOptions;
-  ",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  ",,,excluded,"[analyst note] The developer made sendRequest async to use await with axios. A design choice of their rewrite, not required: the callback + backoff structure still works with axios. | keeps the callback structure, which works",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C7,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C7,"  
 -     if (me._oOptions.auth) {
 -         oMutableRequestOptions.auth = {
@@ -3075,7 +3075,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C7,request-axios-01,gpt-6.2-a
 -             sendImmediately: true
 +             username: me._oOptions.auth.user,
 +             password: me._oOptions.auth.pwd
-          };",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+          };",,,alternative,"[analyst note] Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite). | auth -> {username, password} on the existing options object",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C8,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C8,"  
 -     oMutableRequestOptions.strictSSL = me._oOptions.conn.useStrictSSL;
 +     if (that._oOptions.proxy) {
@@ -3088,7 +3088,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C8,request-axios-01,gpt-6.2-a
 +             rejectUnauthorized: me._oOptions.conn.useStrictSSL
 +         });
 +     }
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  ",,,alternative,"[analyst note] Mixed card: '-' removes request's strictSSL option (required: axios needs an https.Agent with rejectUnauthorized; the developer adds it in C7 but reads the wrong field, _oOptions.useStrictSSL, verified bug); '+' starts the developer's proxy-URL parsing (judged in C9/C10). Judge whether strictSSL became an httpsAgent from conn.useStrictSSL. | httpsAgent({rejectUnauthorized: conn.useStrictSSL}), correct field",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C9,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C9,"  
 -     if (me._oOptions.conn.proxy) {
 -         oMutableRequestOptions.proxy = me._oOptions.conn.proxy;
@@ -3110,7 +3110,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C9,request-axios-01,gpt-6.2-a
 +                 password: decodeURIComponent(oProxy.password)
 +             };
 +         }
-+     }",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
++     }",,,alternative,"[analyst note] Required: request takes the proxy as a URL string, axios 0.19 needs {host, port}. (The developer reads _oOptions.proxy, the wrong field; verified bug.) | parses conn.proxy with new URL into {protocol, host, port}",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C10,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C10,"  
 -     if (me._oOptions.conn.client) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
@@ -3123,7 +3123,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C10,request-axios-01,gpt-6.2-
       if (me._oOptions.conn.client) {
           if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
               oMutableRequestOptions.qs = {};
-          }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+          }",,,alternative,"[analyst note] This card joins two unrelated developer edits that sit next to each other: (1) the '-' lines delete the sap-client block, a developer bug (sap-client no longer sent; verified by harness, fixed later in c8d2739), so an LLM that KEEPS these lines is right; (2) the '+' lines add proxy authentication (axios needs proxy.auth from the proxy URL). Judge the LLM on (2) only. | keeps sap-client (correct) and sets proxy.auth from the proxy URL a few lines above (lines 119-121)",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C11,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C11,"          }
 -         oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
       }
@@ -3132,7 +3132,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C11,request-axios-01,gpt-6.2-
 +         }
 +     }","          }
           oMutableRequestOptions.qs[""sap-client""] = encodeURIComponent(me._oOptions.conn.client);
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+      }",,,excluded,"[analyst note] Mixed card: '-' deletes the sap-client assignment (developer bug, verified, fixed later in c8d2739); '+' is a try/catch around the developer's own proxy-URL parsing. Nothing here is required beyond C9/C10; keeping sap-client is correct. | keeps sap-client (correct)",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C12+C13+C14+C15,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C12+C13+C14+C15,"  
 -     if (me._oOptions.lang) {
 -         if (!oMutableRequestOptions.hasOwnProperty(""qs"")) {
@@ -3185,7 +3185,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C12+C13+C14+C15,request-axios
           }
           oMutableRequestOptions.headers[""cookie""] = this._sSAPCookie;
       }
-… developer-added line(s) also appear elsewhere in the LLM file, line 57, 73, 76, 81",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 57, 73, 76, 81",,,alternative,[analyst note] Required: request's qs -> axios params. The developer wraps it in a helper function (their refactoring). | maps qs to params when calling axios (params: oOptions.qs),suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C16,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C16,"  
 -     const call = backoff.call(request, oRequestOptions, function(oError, oResponse) {
 -         fnRequestCallback(oError, oResponse);
@@ -3213,7 +3213,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C16,request-axios-01,gpt-6.2-
 +     }, oRequestOptions, function(oError, oResponse) {
           fnRequestCallback(oError, oResponse);
       });
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,,,,
+  ",,,excluded,"[analyst note] Mixed card: '-' removes the backoff.call wrapper (part of the developer's retry-library swap, not required); '+' is a header helper function (refactoring of code that still works). | keeps backoff and the original header code, which work",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C17,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C17,"  
 -     call.retryIf(function(oError, oResponse) {
 -         if (oError !== undefined) {
@@ -3234,7 +3234,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C17,request-axios-01,gpt-6.2-
           if (oError !== undefined) {
               me._oLogger.log(""Connection error has occurred, retrying ("" + call.getNumRetries() + ""): "" + JSON.stringify(oError));
               return true;
-          }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+          }",,,excluded,"[analyst note] Mixed card: '-' removes backoff's retryIf (retry-library swap, not required); '+' calls the developer's header helper (refactoring). | not required",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C18,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C18,"          }
 -         return false;
 -     });
@@ -3242,7 +3242,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C18,request-axios-01,gpt-6.2-
   ","          }
           return false;
       });
-  ",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+  ",,,excluded,"[analyst note] Removal of the end of backoff's retryIf callback (retry-library swap, not required). | not required",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C19,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C19,"  
 -     call.setStrategy(new backoff.ExponentialStrategy({
 -         initialDelay: 500,
@@ -3256,7 +3256,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C19,request-axios-01,gpt-6.2-
           initialDelay: 500,
           maxDelay: 5000
       }));
-  ",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
+  ",,,alternative,"[analyst note] Mixed card: '-' removes backoff's retry strategy (not required); '+' adds validateStatus, which IS required: request resolves on every HTTP status, axios rejects non-2xx, and callers treat 404 as a normal answer. Judge the LLM on validateStatus. | validateStatus: () => true (all statuses resolve)",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C20,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C20,"  
 -     call.failAfter(10);
 - 
@@ -3274,7 +3274,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C20,request-axios-01,gpt-6.2-
   
       call.start();
   };
-… developer-added line(s) also appear elsewhere in the LLM file, line 164, 165",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
+… developer-added line(s) also appear elsewhere in the LLM file, line 164, 165",,,alternative,"[analyst note] Mixed card: '-' removes backoff's failAfter/start (not required); '+' is the axios call plus response aliases, required: callers read oResponse.statusCode and oResponse.body (axios has status and data). The developer's catch block reads error.response.data without a guard (crashes on network errors; verified). | axios call inside backoff; adds statusCode/body aliases; network errors go back through backoff",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|silent|other,request-axios-01,gpt-6.2-astra,r3,G3,,silent-failure,,,,,,other,"[verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring.",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|migration,request-axios-01,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,0/17 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-02|gpt-6-luna|G1|request-axios-02#C1,request-axios-02,gpt-6-luna,r1,G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C1,"- const request = require('request');

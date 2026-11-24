@@ -93,7 +93,9 @@ Each silent failure gets one or more types:
 **Verified findings.** Some silent failures can only be found by running code or reading the repository's later
 history (e.g. axios 0.19.2 sending an array cookie header as `[object Object]`). These are listed with their
 evidence in `results/analyst_findings.json`; score.py adds each as a silent-failure row marked `[verified]`,
-still for the reviewer to confirm.
+still for the reviewer to confirm. The same file can hold **per-card notes** (`change_notes`) for developer changes
+that the line diff split or mixed (e.g. a deleted block paired with unrelated added code in a rewritten function);
+the card shows the note and a per-model suggested label.
 
 The same check is applied to the **developer** versions and reported separately ("developer silent
 failures"), since the MMKV ground truth already contains version drift.

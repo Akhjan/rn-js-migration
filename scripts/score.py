@@ -25,6 +25,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 RES = os.path.join(ROOT, "results")
 _FP = os.path.join(ROOT, "results", "analyst_findings.json")
 FINDINGS = json.load(open(_FP))["findings"] if os.path.exists(_FP) else []  # verified by running code / repo history
+CHANGE_NOTES = json.load(open(_FP)).get("change_notes", {}) if os.path.exists(_FP) else {}  # per-card notes
 SRC_USE = {
     "asyncstorage-mmkv": re.compile(r"AsyncStorage|async-storage"),
     "moment-dayjs": re.compile(r"""require\(['"]moment['"]\)|from ['"]moment['"]|\bmoment\(|\bmoment\."""),
@@ -482,6 +483,11 @@ def main():
                     md.append(f"\n## File `{f['path']}`  (parses: {grp['parse'][f['path']]['ok']})\n")
                     for h in [h for h in hunks if h["before_file"] == f["before_file"]]:
                         lab, status, why, snip = match_hunk(h, bl, ll, ops, pair)
+                        cn = CHANGE_NOTES.get(h["change_id"])
+                        if cn and status != "auto":
+                            if model in cn.get("suggest", {}):
+                                lab, why = cn["suggest"][model]
+                            why = "[analyst note] " + cn["note"] + " | " + why
                         if h["committed"] and status != "auto":
                             llm_window = "\n".join(ll[max(0, mapped_region(ops, h["i1"], h["i2"])[0] - 1):mapped_region(ops, h["i1"], h["i2"])[1] + 1])
                             if V3_ONLY.search(llm_window):

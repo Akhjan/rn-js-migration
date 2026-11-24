@@ -290,3 +290,11 @@ PI: developer and LLMs went in completely different directions; how to review th
   `[verified]` silent-failure rows. 9 findings (4 developer, 1 Astra ×3 groups, 4 Luna). All 133 existing labels
   still match.
 - Comment-only developer changes (only JSDoc or // comment lines) are now suggested `excluded` (PI question on request-axios-01 C3/C4: JSDoc @param descriptions added by the developer).
+- request-axios-01 C10 (PI screenshot): the line diff paired the developer's deletion of the sap-client block (their
+  bug) with unrelated added proxy-auth lines. Because the developer rewrote the whole function, most cards in this
+  migration mix "removed old request/backoff code" with "unrelated new axios code". Added per-card analyst notes
+  (`change_notes` in results/analyst_findings.json; score.py prefixes the reason with "[analyst note]" and applies
+  a per-model suggestion) for 15 developer changes, based on the harness and code reading: backoff -> retry-axios swap,
+  async signature, header helpers and the sap-client deletion -> excluded; auth, strictSSL agent, proxy object, qs ->
+  params, validateStatus, statusCode/body aliases -> judged per model (Luna wrong-api on proxy, validateStatus,
+  aliases); cookie join -> not-attempted for both.

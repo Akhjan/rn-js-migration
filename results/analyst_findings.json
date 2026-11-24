@@ -1,23 +1,261 @@
 {
  "_note": "Silent-failure candidates verified by running code or by the repository's own history, which the heuristics in score.py cannot detect. score.py adds each as a silent-failure review row (still a suggestion for the reviewer). model 'DEVELOPER' = the developer's committed version; groups 'all' = every output group of that model.",
  "findings": [
-  {"migration": "request-axios-01", "model": "DEVELOPER", "type": "other",
-   "evidence": "sap-client query parameter dropped: server received only 'sap-language=EN' (scripts/run_adt_harness.sh); the original sent 'sap-client=100&sap-language=EN'. Developer fixed it later (c8d2739 '[fix] client not considered')."},
-  {"migration": "request-axios-01", "model": "DEVELOPER", "type": "other",
-   "evidence": "useStrictSSL read from this._oOptions.useStrictSSL, which does not exist (it is _oOptions.conn.useStrictSSL), so useStrictSSL=false is ignored and TLS is always verified. Developer fixed it later (3387683 'fix #37: useStrictSSL usage')."},
-  {"migration": "request-axios-01", "model": "DEVELOPER", "type": "other",
-   "evidence": "proxy read from this._oOptions.proxy, which does not exist (it is _oOptions.conn.proxy), so a configured proxy is ignored. Developer fixed it later (496629b)."},
-  {"migration": "request-axios-01", "model": "DEVELOPER", "type": "error-handling",
-   "evidence": "Network error: the catch block reads oRequestError.response.data, response is undefined, a TypeError is thrown inside the async function (unhandled rejection) and the callback is never called, so the caller hangs (harness). Retries also dropped from 10 to 1 (raised to 5 later in 61c9732)."},
-  {"migration": "request-axios-01", "model": "gpt-6.2-astra", "groups": "all", "type": "other",
-   "evidence": "Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring."},
-  {"migration": "request-axios-01", "model": "gpt-6-luna", "groups": "all", "type": "other",
-   "evidence": "Session cookie lost: same as Astra, the server receives 'cookie: [object Object]' (harness, axios 0.19.2)."},
-  {"migration": "request-axios-01", "model": "gpt-6-luna", "groups": "all", "type": "other",
-   "evidence": "Request bodies dropped: `body` is never mapped to axios `data`, so PUT/POST arrive empty (harness: uploaded file body was '' and the server answered 200). TransportManager and FileStore send bodies."},
-  {"migration": "request-axios-01", "model": "gpt-6-luna", "groups": "all", "type": "error-handling",
-   "evidence": "No validateStatus: a 404 now rejects and backoff retries it (4 requests within 4 s, callback not called yet; up to 10 attempts), then it reaches callers as an error. FileStore treats 404 as 'BSP container does not exist, create it', so first deployments fail. Also no statusCode/body aliases: callers read oResponse.statusCode (undefined) and report every operation as failed."},
-  {"migration": "request-axios-01", "model": "gpt-6-luna", "groups": "all", "type": "other",
-   "evidence": "Proxy passed as a string (request style); axios 0.19 expects {host, port}. From code reading; not exercised by the harness."}
- ]
+  {
+   "migration": "request-axios-01",
+   "model": "DEVELOPER",
+   "type": "other",
+   "evidence": "sap-client query parameter dropped: server received only 'sap-language=EN' (scripts/run_adt_harness.sh); the original sent 'sap-client=100&sap-language=EN'. Developer fixed it later (c8d2739 '[fix] client not considered')."
+  },
+  {
+   "migration": "request-axios-01",
+   "model": "DEVELOPER",
+   "type": "other",
+   "evidence": "useStrictSSL read from this._oOptions.useStrictSSL, which does not exist (it is _oOptions.conn.useStrictSSL), so useStrictSSL=false is ignored and TLS is always verified. Developer fixed it later (3387683 'fix #37: useStrictSSL usage')."
+  },
+  {
+   "migration": "request-axios-01",
+   "model": "DEVELOPER",
+   "type": "other",
+   "evidence": "proxy read from this._oOptions.proxy, which does not exist (it is _oOptions.conn.proxy), so a configured proxy is ignored. Developer fixed it later (496629b)."
+  },
+  {
+   "migration": "request-axios-01",
+   "model": "DEVELOPER",
+   "type": "error-handling",
+   "evidence": "Network error: the catch block reads oRequestError.response.data, response is undefined, a TypeError is thrown inside the async function (unhandled rejection) and the callback is never called, so the caller hangs (harness). Retries also dropped from 10 to 1 (raised to 5 later in 61c9732)."
+  },
+  {
+   "migration": "request-axios-01",
+   "model": "gpt-6.2-astra",
+   "groups": "all",
+   "type": "other",
+   "evidence": "Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring."
+  },
+  {
+   "migration": "request-axios-01",
+   "model": "gpt-6-luna",
+   "groups": "all",
+   "type": "other",
+   "evidence": "Session cookie lost: same as Astra, the server receives 'cookie: [object Object]' (harness, axios 0.19.2)."
+  },
+  {
+   "migration": "request-axios-01",
+   "model": "gpt-6-luna",
+   "groups": "all",
+   "type": "other",
+   "evidence": "Request bodies dropped: `body` is never mapped to axios `data`, so PUT/POST arrive empty (harness: uploaded file body was '' and the server answered 200). TransportManager and FileStore send bodies."
+  },
+  {
+   "migration": "request-axios-01",
+   "model": "gpt-6-luna",
+   "groups": "all",
+   "type": "error-handling",
+   "evidence": "No validateStatus: a 404 now rejects and backoff retries it (4 requests within 4 s, callback not called yet; up to 10 attempts), then it reaches callers as an error. FileStore treats 404 as 'BSP container does not exist, create it', so first deployments fail. Also no statusCode/body aliases: callers read oResponse.statusCode (undefined) and report every operation as failed."
+  },
+  {
+   "migration": "request-axios-01",
+   "model": "gpt-6-luna",
+   "groups": "all",
+   "type": "other",
+   "evidence": "Proxy passed as a string (request style); axios 0.19 expects {host, port}. From code reading; not exercised by the harness."
+  }
+ ],
+ "change_notes": {
+  "request-axios-01#C10": {
+   "note": "This card joins two unrelated developer edits that sit next to each other: (1) the '-' lines delete the sap-client block, a developer bug (sap-client no longer sent; verified by harness, fixed later in c8d2739), so an LLM that KEEPS these lines is right; (2) the '+' lines add proxy authentication (axios needs proxy.auth from the proxy URL). Judge the LLM on (2) only.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "keeps sap-client (correct) and sets proxy.auth from the proxy URL a few lines above (lines 119-121)"
+    ],
+    "gpt-6-luna": [
+     "wrong-api",
+     "keeps sap-client (correct) but passes the proxy as a string and never sets proxy.auth"
+    ]
+   }
+  },
+  "request-axios-01#C1": {
+   "note": "Imports. axios replaces request (required); retry-axios is part of the developer's separate backoff -> retry-axios swap (not required by this migration).",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "imports axios (and https for the SSL agent); keeps backoff, which still works"
+    ],
+    "gpt-6-luna": [
+     "alternative",
+     "imports axios; keeps backoff, which still works"
+    ]
+   }
+  },
+  "request-axios-01#C2": {
+   "note": "Removes the backoff import. The developer also swapped the retry library (backoff -> retry-axios); backoff works with any function, so this is not required by request -> axios.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "excluded",
+     "not part of the request -> axios migration"
+    ],
+    "gpt-6-luna": [
+     "excluded",
+     "not part of the request -> axios migration"
+    ]
+   }
+  },
+  "request-axios-01#C5": {
+   "note": "Required by axios 0.19.2: request accepted an array cookie header, axios merges it into an object sent as '[object Object]' (verified by harness). The developer's join loop is the fix.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "not-attempted",
+     "keeps the array; session cookie lost"
+    ],
+    "gpt-6-luna": [
+     "not-attempted",
+     "keeps the array; session cookie lost"
+    ]
+   }
+  },
+  "request-axios-01#C6": {
+   "note": "The developer made sendRequest async to use await with axios. A design choice of their rewrite, not required: the callback + backoff structure still works with axios.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "excluded",
+     "keeps the callback structure, which works"
+    ],
+    "gpt-6-luna": [
+     "excluded",
+     "keeps the callback structure, which works"
+    ]
+   }
+  },
+  "request-axios-01#C7": {
+   "note": "Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite).",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "auth -> {username, password} on the existing options object"
+    ],
+    "gpt-6-luna": [
+     "alternative",
+     "auth -> {username, password} on the existing options object"
+    ]
+   }
+  },
+  "request-axios-01#C8": {
+   "note": "Mixed card: '-' removes request's strictSSL option (required: axios needs an https.Agent with rejectUnauthorized; the developer adds it in C7 but reads the wrong field, _oOptions.useStrictSSL, verified bug); '+' starts the developer's proxy-URL parsing (judged in C9/C10). Judge whether strictSSL became an httpsAgent from conn.useStrictSSL.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "httpsAgent({rejectUnauthorized: conn.useStrictSSL}), correct field"
+    ],
+    "gpt-6-luna": [
+     "alternative",
+     "httpsAgent({rejectUnauthorized: conn.useStrictSSL}), correct field"
+    ]
+   }
+  },
+  "request-axios-01#C9": {
+   "note": "Required: request takes the proxy as a URL string, axios 0.19 needs {host, port}. (The developer reads _oOptions.proxy, the wrong field; verified bug.)",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "parses conn.proxy with new URL into {protocol, host, port}"
+    ],
+    "gpt-6-luna": [
+     "wrong-api",
+     "passes the proxy URL string; axios ignores/misreads it"
+    ]
+   }
+  },
+  "request-axios-01#C11": {
+   "note": "Mixed card: '-' deletes the sap-client assignment (developer bug, verified, fixed later in c8d2739); '+' is a try/catch around the developer's own proxy-URL parsing. Nothing here is required beyond C9/C10; keeping sap-client is correct.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "excluded",
+     "keeps sap-client (correct)"
+    ],
+    "gpt-6-luna": [
+     "excluded",
+     "keeps sap-client (correct)"
+    ]
+   }
+  },
+  "request-axios-01#C12+C13+C14+C15": {
+   "note": "Required: request's qs -> axios params. The developer wraps it in a helper function (their refactoring).",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "maps qs to params when calling axios (params: oOptions.qs)"
+    ],
+    "gpt-6-luna": [
+     "alternative",
+     "writes sap-client/sap-language into params directly"
+    ]
+   }
+  },
+  "request-axios-01#C16": {
+   "note": "Mixed card: '-' removes the backoff.call wrapper (part of the developer's retry-library swap, not required); '+' is a header helper function (refactoring of code that still works).",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "excluded",
+     "keeps backoff and the original header code, which work"
+    ],
+    "gpt-6-luna": [
+     "excluded",
+     "keeps backoff and the original header code, which work"
+    ]
+   }
+  },
+  "request-axios-01#C17": {
+   "note": "Mixed card: '-' removes backoff's retryIf (retry-library swap, not required); '+' calls the developer's header helper (refactoring).",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "excluded",
+     "not required"
+    ],
+    "gpt-6-luna": [
+     "excluded",
+     "not required"
+    ]
+   }
+  },
+  "request-axios-01#C18": {
+   "note": "Removal of the end of backoff's retryIf callback (retry-library swap, not required).",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "excluded",
+     "not required"
+    ],
+    "gpt-6-luna": [
+     "excluded",
+     "not required"
+    ]
+   }
+  },
+  "request-axios-01#C19": {
+   "note": "Mixed card: '-' removes backoff's retry strategy (not required); '+' adds validateStatus, which IS required: request resolves on every HTTP status, axios rejects non-2xx, and callers treat 404 as a normal answer. Judge the LLM on validateStatus.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "validateStatus: () => true (all statuses resolve)"
+    ],
+    "gpt-6-luna": [
+     "wrong-api",
+     "no validateStatus: 404 rejects and is retried (verified by harness)"
+    ]
+   }
+  },
+  "request-axios-01#C20": {
+   "note": "Mixed card: '-' removes backoff's failAfter/start (not required); '+' is the axios call plus response aliases, required: callers read oResponse.statusCode and oResponse.body (axios has status and data). The developer's catch block reads error.response.data without a guard (crashes on network errors; verified).",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "axios call inside backoff; adds statusCode/body aliases; network errors go back through backoff"
+    ],
+    "gpt-6-luna": [
+     "wrong-api",
+     "axios call without statusCode/body aliases; callers see undefined status"
+    ]
+   }
+  }
+ }
 }
