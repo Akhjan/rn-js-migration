@@ -43,7 +43,7 @@ _27 silent-failure rows are heuristic **candidates** not yet confirmed by the re
 |---|---|---|---|
 | asyncstorage-mmkv | 0 | version-drift ×3 | version-drift ×3 |
 | moment-dayjs | 0 | missing-plugin/config ×1 | 0 |
-| request-axios | other ×1 | other ×1, error-handling ×2 | other ×1, error-handling ×1 |
+| request-axios | other ×1 | error-handling ×2, other ×1 | error-handling ×1, other ×1 |
 
 **Per migration** (✓ = silent-failure candidate in that output; runs in brackets):
 

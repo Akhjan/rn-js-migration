@@ -128,15 +128,15 @@
    }
   },
   "request-axios-01#C7": {
-   "note": "Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite).",
+   "note": "Option translation, required. This card contains more than auth: url/method/headers, data = oRequestOptions.body (request's body -> axios data), the SSL agent, and auth {user, pass} -> {username, password}. Judge all of it.",
    "suggest": {
     "gpt-6.2-astra": [
      "alternative",
-     "auth -> {username, password} on the existing options object"
+     "auth -> {username, password}; maps body -> data when calling axios; SSL agent from conn.useStrictSSL"
     ],
     "gpt-6-luna": [
-     "alternative",
-     "auth -> {username, password} on the existing options object"
+     "wrong-api",
+     "auth and SSL agent correct, but body is never mapped to data: PUT/POST arrive empty (verified by harness)"
     ]
    }
   },
@@ -253,9 +253,15 @@
     ],
     "gpt-6-luna": [
      "wrong-api",
-     "axios call without statusCode/body aliases; callers see undefined status"
+     "no statusCode/body aliases. Luna instead changed the one caller in this file (determineCSRFToken) to read status/data, but the 8 callers in FileStore.js and TransportManager.js, which it never saw (one file per prompt), still read statusCode/body"
     ]
    }
   }
+ },
+ "extra_notes": {
+  "request-axios-01|gpt-6-luna|G1|before.js|E1": [
+   "migration-equivalent",
+   "[analyst note] Luna adapted the caller in this file to axios's response shape (status/data) instead of adding statusCode/body aliases like the developer. It works in this file; callers in other files are covered by C20."
+  ]
  }
 }

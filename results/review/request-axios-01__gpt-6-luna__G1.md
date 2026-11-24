@@ -191,7 +191,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C7: alternative (suggestion): [analyst note] Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite). | auth -> {username, password} on the existing options object
+### request-axios-01#C7: wrong-api (suggestion): [analyst note] Option translation, required. This card contains more than auth: url/method/headers, data = oRequestOptions.body (request's body -> axios data), the SSL agent, and auth {user, pass} -> {username, password}. Judge all of it. | auth and SSL agent correct, but body is never mapped to data: PUT/POST arrive empty (verified by harness)
 
 **Before**
 ```
@@ -595,7 +595,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C20: wrong-api (suggestion): [analyst note] Mixed card: '-' removes backoff's failAfter/start (not required); '+' is the axios call plus response aliases, required: callers read oResponse.statusCode and oResponse.body (axios has status and data). The developer's catch block reads error.response.data without a guard (crashes on network errors; verified). | axios call without statusCode/body aliases; callers see undefined status
+### request-axios-01#C20: wrong-api (suggestion): [analyst note] Mixed card: '-' removes backoff's failAfter/start (not required); '+' is the axios call plus response aliases, required: callers read oResponse.statusCode and oResponse.body (axios has status and data). The developer's catch block reads error.response.data without a guard (crashes on network errors; verified). | no statusCode/body aliases. Luna instead changed the one caller in this file (determineCSRFToken) to read status/data, but the 8 callers in FileStore.js and TransportManager.js, which it never saw (one file per prompt), still read statusCode/body
 
 **Before**
 ```
@@ -631,7 +631,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### Extra LLM change E1: non-refactoring: LLM changed code the developer did not touch; check if needed for migration
+### Extra LLM change E1: migration-equivalent: [analyst note] Luna adapted the caller in this file to axios's response shape (status/data) instead of adding statusCode/body aliases like the developer. It works in this file; callers in other files are covered by C20.
 
 ```diff
 -         } else if (oResponse.statusCode !== util.HTTPSTAT.ok) {

@@ -192,7 +192,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 ```
 
 
-### request-axios-01#C7: alternative (suggestion): [analyst note] Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite). | auth -> {username, password} on the existing options object
+### request-axios-01#C7: alternative (suggestion): [analyst note] Option translation, required. This card contains more than auth: url/method/headers, data = oRequestOptions.body (request's body -> axios data), the SSL agent, and auth {user, pass} -> {username, password}. Judge all of it. | auth -> {username, password}; maps body -> data when calling axios; SSL agent from conn.useStrictSSL
 
 **Before**
 ```

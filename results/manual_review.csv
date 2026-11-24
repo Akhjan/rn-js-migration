@@ -2192,7 +2192,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C7,request-axios-01,gpt-6-luna,r
 -             sendImmediately: true
 +             username: me._oOptions.auth.user,
 +             password: me._oOptions.auth.pwd
-          };",,,alternative,"[analyst note] Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite). | auth -> {username, password} on the existing options object",suggestion,,,,
+          };",,,wrong-api,"[analyst note] Option translation, required. This card contains more than auth: url/method/headers, data = oRequestOptions.body (request's body -> axios data), the SSL agent, and auth {user, pass} -> {username, password}. Judge all of it. | auth and SSL agent correct, but body is never mapped to data: PUT/POST arrive empty (verified by harness)",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C8,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C8,"  
 -     oMutableRequestOptions.strictSSL = me._oOptions.conn.useStrictSSL;
 +     if (that._oOptions.proxy) {
@@ -2375,13 +2375,13 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C20,request-axios-01,gpt-6-luna,
       call.failAfter(10);
   
       call.start();
-  };",,,wrong-api,"[analyst note] Mixed card: '-' removes backoff's failAfter/start (not required); '+' is the axios call plus response aliases, required: callers read oResponse.statusCode and oResponse.body (axios has status and data). The developer's catch block reads error.response.data without a guard (crashes on network errors; verified). | axios call without statusCode/body aliases; callers see undefined status",suggestion,,,,
+  };",,,wrong-api,"[analyst note] Mixed card: '-' removes backoff's failAfter/start (not required); '+' is the axios call plus response aliases, required: callers read oResponse.statusCode and oResponse.body (axios has status and data). The developer's catch block reads error.response.data without a guard (crashes on network errors; verified). | no statusCode/body aliases. Luna instead changed the one caller in this file (determineCSRFToken) to read status/data, but the 8 callers in FileStore.js and TransportManager.js, which it never saw (one file per prompt), still read statusCode/body",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|before.js|E1,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,extra-change,,"  (developer left these lines unchanged)
           } else if (oResponse.statusCode !== util.HTTPSTAT.ok) {
               fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.statusCode}, response body '${oResponse.body}'`));","-         } else if (oResponse.statusCode !== util.HTTPSTAT.ok) {
 -             fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.statusCode}, response body '${oResponse.body}'`));
 +         } else if (oResponse.status !== util.HTTPSTAT.ok) {
-+             fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.status}, response body '${oResponse.data}'`));",,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
++             fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.status}, response body '${oResponse.data}'`));",,,migration-equivalent,[analyst note] Luna adapted the caller in this file to axios's response shape (status/data) instead of adding statusCode/body aliases like the developer. It works in this file; callers in other files are covered by C20.,suggestion,,,,
 request-axios-01|gpt-6-luna|G1|silent|other|1,request-axios-01,gpt-6-luna,r1,G1,,silent-failure,,,,,,other,"[verified] Session cookie lost: same as Astra, the server receives 'cookie: [object Object]' (harness, axios 0.19.2).",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|silent|other|2,request-axios-01,gpt-6-luna,r1,G1,,silent-failure,,,,,,other,"[verified] Request bodies dropped: `body` is never mapped to axios `data`, so PUT/POST arrive empty (harness: uploaded file body was '' and the server answered 200). TransportManager and FileStore send bodies.",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|silent|error-handling,request-axios-01,gpt-6-luna,r1,G1,,silent-failure,,,,,,error-handling,"[verified] No validateStatus: a 404 now rejects and backoff retries it (4 requests within 4 s, callback not called yet; up to 10 attempts), then it reaches callers as an error. FileStore treats 404 as 'BSP container does not exist, create it', so first deployments fail. Also no statusCode/body aliases: callers read oResponse.statusCode (undefined) and report every operation as failed.",suggestion,,,,
@@ -2481,7 +2481,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C7,request-axios-01,gpt-6.2-a
 -             sendImmediately: true
 +             username: me._oOptions.auth.user,
 +             password: me._oOptions.auth.pwd
-          };",,,alternative,"[analyst note] Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite). | auth -> {username, password} on the existing options object",suggestion,,,,
+          };",,,alternative,"[analyst note] Option translation, required. This card contains more than auth: url/method/headers, data = oRequestOptions.body (request's body -> axios data), the SSL agent, and auth {user, pass} -> {username, password}. Judge all of it. | auth -> {username, password}; maps body -> data when calling axios; SSL agent from conn.useStrictSSL",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C8,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C8,"  
 -     oMutableRequestOptions.strictSSL = me._oOptions.conn.useStrictSSL;
 +     if (that._oOptions.proxy) {
@@ -2778,7 +2778,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C7,request-axios-01,gpt-6.2-a
 -             sendImmediately: true
 +             username: me._oOptions.auth.user,
 +             password: me._oOptions.auth.pwd
-          };",,,alternative,"[analyst note] Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite). | auth -> {username, password} on the existing options object",suggestion,,,,
+          };",,,alternative,"[analyst note] Option translation, required. This card contains more than auth: url/method/headers, data = oRequestOptions.body (request's body -> axios data), the SSL agent, and auth {user, pass} -> {username, password}. Judge all of it. | auth -> {username, password}; maps body -> data when calling axios; SSL agent from conn.useStrictSSL",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C8,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C8,"  
 -     oMutableRequestOptions.strictSSL = me._oOptions.conn.useStrictSSL;
 +     if (that._oOptions.proxy) {
@@ -3075,7 +3075,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C7,request-axios-01,gpt-6.2-a
 -             sendImmediately: true
 +             username: me._oOptions.auth.user,
 +             password: me._oOptions.auth.pwd
-          };",,,alternative,"[analyst note] Option translation, required: request auth {user, pass, sendImmediately} -> axios auth {username, password}. The developer also starts building a new options object (their rewrite). | auth -> {username, password} on the existing options object",suggestion,,,,
+          };",,,alternative,"[analyst note] Option translation, required. This card contains more than auth: url/method/headers, data = oRequestOptions.body (request's body -> axios data), the SSL agent, and auth {user, pass} -> {username, password}. Judge all of it. | auth -> {username, password}; maps body -> data when calling axios; SSL agent from conn.useStrictSSL",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C8,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C8,"  
 -     oMutableRequestOptions.strictSSL = me._oOptions.conn.useStrictSSL;
 +     if (that._oOptions.proxy) {

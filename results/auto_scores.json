@@ -1601,7 +1601,7 @@
         },
         {
          "change_id": "request-axios-01#C7",
-         "label": "alternative",
+         "label": "wrong-api",
          "status": "suggestion"
         },
         {
@@ -1665,8 +1665,8 @@
           "        } else if (oResponse.status !== util.HTTPSTAT.ok) {",
           "            fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.status}, response body '${oResponse.data}'`));"
          ],
-         "label": "non-refactoring",
-         "reason": "LLM changed code the developer did not touch; check if needed for migration"
+         "label": "migration-equivalent",
+         "reason": "[analyst note] Luna adapted the caller in this file to axios's response shape (status/data) instead of adding statusCode/body aliases like the developer. It works in this file; callers in other files are covered by C20."
         }
        ],
        "silent": [

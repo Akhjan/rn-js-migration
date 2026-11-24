@@ -298,3 +298,10 @@ PI: developer and LLMs went in completely different directions; how to review th
   async signature, header helpers and the sap-client deletion -> excluded; auth, strictSSL agent, proxy object, qs ->
   params, validateStatus, statusCode/body aliases -> judged per model (Luna wrong-api on proxy, validateStatus,
   aliases); cookie join -> not-attempted for both.
+- Re-check of Luna on request-axios-01 (PI request): C7 corrected to wrong-api for Luna (the card also holds
+  `data = oRequestOptions.body`; Luna never maps body -> data, verified empty PUT bodies), earlier table said
+  alternative. Luna changed the in-file caller (determineCSRFToken) to read status/data instead of adding
+  statusCode/body aliases: works in this file, but the 8 callers in FileStore.js/TransportManager.js (not shown to
+  the model, one file per prompt) still read statusCode/body; C20 stays wrong-api with that caveat; the caller edit
+  is suggested migration-equivalent (new `extra_notes` in analyst_findings.json). By the agreed rule Luna's status
+  is partially-correct (3 required changes correct, 6 not), not incorrect as I said earlier.

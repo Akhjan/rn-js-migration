@@ -26,6 +26,7 @@ RES = os.path.join(ROOT, "results")
 _FP = os.path.join(ROOT, "results", "analyst_findings.json")
 FINDINGS = json.load(open(_FP))["findings"] if os.path.exists(_FP) else []  # verified by running code / repo history
 CHANGE_NOTES = json.load(open(_FP)).get("change_notes", {}) if os.path.exists(_FP) else {}  # per-card notes
+EXTRA_NOTES = json.load(open(_FP)).get("extra_notes", {}) if os.path.exists(_FP) else {}  # per extra-change card
 SRC_USE = {
     "asyncstorage-mmkv": re.compile(r"AsyncStorage|async-storage"),
     "moment-dayjs": re.compile(r"""require\(['"]moment['"]\)|from ['"]moment['"]|\bmoment\(|\bmoment\."""),
@@ -529,6 +530,9 @@ def main():
                                "**LLM** (- before, + LLM)\n```diff\n" + llm_diff + "\n```\n"]
                     for x, ex in enumerate(extra_changes(bl, ll, ops, hunks, f["before_file"]), 1):
                         grp["extras"].append(ex)
+                        en = EXTRA_NOTES.get(f"{mid}|{model}|{gid}|{f['before_file']}|E{x}")
+                        if en:
+                            ex["label"], ex["reason"] = en
                         review.append({**base, "item_id": f"{mid}|{model}|{gid}|{f['before_file']}|E{x}", "file": f["path"],
                                        "item_type": "extra-change", "change_id": "",
                                        "developer_code": "  (developer left these lines unchanged)\n" + "\n".join("  " + x for x in ex["removed"]),
