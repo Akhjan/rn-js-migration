@@ -318,3 +318,19 @@ PI: developer and LLMs went in completely different directions; how to review th
   .catch). Fixed suggestions: Astra C9/C11 not-attempted -> alternative; C12/C13 (try/catch removal) -> excluded.
   New `silent_notes`: checked heuristic candidates; Luna's error-handling candidate marked "not a failure" (the page
   now suggests "no" for such cards).
+
+## 2026-11-24: Manual review imported
+- 236 labels exported from the review page (results/labels_export.json) and imported: 230/230 suggestion rows
+  labelled (+6 auto rows spot-checked). summary.md regenerated without the PRELIMINARY banner.
+- Consistency check (reviewer's migration status vs the agreed rule applied to their own card labels): 18/27 agree.
+  The 9 differences, to be resolved with the PI (no labels changed by me):
+  - moment-dayjs-04 Astra C5–C8 labelled not-attempted (kept .clone()/plural units; shown equivalent) while status
+    is correct; asyncstorage-mmkv-04 Astra C6/C8 ×3 runs labelled not-attempted (developer removed a harmless
+    try/catch) while status is correct.
+  - moment-dayjs-02 Luna C1/C2 labelled alternative although Luna registers no plugins (the 3 silent failures are
+    confirmed yes and the status is partially-correct).
+  - moment-dayjs-04 Luna status partially-correct with all cards correct; new finding: Luna imports
+    `dayjs/plugin/diff`, which does not exist in dayjs 1.11.20 (MODULE_NOT_FOUND), so app.js fails to build. My
+    extra-change heuristic suggested `migration-equivalent` for it (it names dayjs), which was wrong.
+  - asyncstorage-mmkv-01 Astra and asyncstorage-mmkv-02 Astra G2/G3: status correct-with-extra-changes with no
+    extra change labelled (rule gives correct).

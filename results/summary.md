@@ -1,7 +1,5 @@
 # Results: silent failures in LLM library migrations (JS/TS, React Native)
 
-> **PRELIMINARY: 230 of 230 items still carry automatic suggestions, not human labels.** Numbers below will change after manual review of `results/manual_review.csv`. Only `exact` matches (identical normalised code) are automatic; every other label is a suggestion.
-
 Models: `gpt-6.2-astra` (frontier, effort medium, temperature not supported), `gpt-6-luna` (small, effort none, temperature 0)
   
 Run dates: 2026-11-22 to 2026-11-22. Migrations: 10 (10 main). Counting unit: one LLM run = one migration attempt.
@@ -14,15 +12,15 @@ For MMKV -01/-03/-04 the reference is version-corrected (the developer's v3 call
 
 | model | correct (confirmed) | incorrect (confirmed) | pending review | migrations fully correct (confirmed)* | correct, excluding version-corrected changes |
 |---|---|---|---|---|---|
-| `gpt-6.2-astra` | 42% (96/228) | 0% (0/228) | 58% (132/228) | 0% (0/30) | 42% (87/207) |
-| `gpt-6-luna` | 46% (35/76) | 0% (0/76) | 54% (41/76) | 0% (0/10) | 49% (34/69) |
+| `gpt-6.2-astra` | 91% (219/240) | 9% (21/240) | 0% (0/240) | 90% (27/30) | 90% (198/219) |
+| `gpt-6-luna` | 80% (64/80) | 20% (16/80) | 0% (0/80) | 40% (4/10) | 85% (62/73) |
 
 **Version-corrected changes** (where the developer's committed code would not run on the installed library):
 
 | model | confirmed correct vs the corrected (v4) reference | LLM wrote a v3-only call | other / pending |
 |---|---|---|---|
-| `gpt-6.2-astra` | 9 | 0 | 12 |
-| `gpt-6-luna` | 1 | 5 | 1 |
+| `gpt-6.2-astra` | 21 | 0 | 0 |
+| `gpt-6-luna` | 2 | 5 | 0 |
 
 \* `correct` or `correct-with-extra-changes`. Paper reference (GPT-4o, Python, 2024 models): ~94% of code changes and ~57% of migrations correct.
 
@@ -30,12 +28,10 @@ For MMKV -01/-03/-04 the reference is version-corrected (the developer's v3 call
 
 An output is a silent failure if it parses (type check not run in project context, so these are *parse-silent*), yet is wrong for the project's pinned library versions. See SCORING.md.
 
-_27 silent-failure rows are heuristic **candidates** not yet confirmed by the reviewer; they are counted below until marked `no`._
-
 | model | runs with ≥1 silent failure | silent failures (migration × type) | by type |
 |---|---|---|---|
 | `gpt-6.2-astra` | 10% (3/30) | 1 | other: 1 |
-| `gpt-6-luna` | 60% (6/10) | 7 | version-drift: 3, error-handling: 2, missing-plugin/config: 1, other: 1 |
+| `gpt-6-luna` | 50% (5/10) | 6 | version-drift: 3, missing-plugin/config: 1, other: 1, error-handling: 1 |
 
 **By pair** (migration × type, counted once per model):
 
@@ -43,7 +39,7 @@ _27 silent-failure rows are heuristic **candidates** not yet confirmed by the re
 |---|---|---|---|
 | asyncstorage-mmkv | 0 | version-drift ×3 | version-drift ×3 |
 | moment-dayjs | 0 | missing-plugin/config ×1 | 0 |
-| request-axios | other ×1 | error-handling ×2, other ×1 | error-handling ×1, other ×1 |
+| request-axios | other ×1 | error-handling ×1, other ×1 | error-handling ×1, other ×1 |
 
 **Per migration** (✓ = silent-failure candidate in that output; runs in brackets):
 
@@ -58,7 +54,7 @@ _27 silent-failure rows are heuristic **candidates** not yet confirmed by the re
 | moment-dayjs-03 | – | – | – |
 | moment-dayjs-04 | – | – | – |
 | request-axios-01 | other [r1]<br>other [r2]<br>other [r3] | error-handling [r1]<br>other [r1] | error-handling, other |
-| request-axios-02 | – | error-handling [r1] | – |
+| request-axios-02 | – | – | – |
 
 ## (c) Silent-failure examples
 
@@ -159,95 +155,52 @@ duration() needs dayjs plugin `duration` (not imported+extended in migrated file
        }
 ```
 
-### request-axios-02 · `gpt-6-luna` · error-handling (runs r1)
+### request-axios-01 · `gpt-6.2-astra` · other (runs r1)
 
-[checked: not a failure] Heuristic fired because axios rejects non-2xx by default, but Luna's .catch logs the same 'Server responded with code' message (swag-logger) and the same error text (version-checker); verified with a 500, a 404 and a network error (scripts/swag_harness.cjs, scripts/version_checker_harness.cjs). | heuristic said: original code handled non-2xx responses in the success path; axios rejects them by default (no validateStatus) - check where they now go
+[verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring.
 
-`app/plugins/swag-logger.js`: developer vs LLM
+`packages/ui5-nwabap-deployer-core/lib/AdtClient.js`: developer vs LLM
 ```diff
 --- developer
-+++ gpt-6-luna
-@@ -24,14 +24,27 @@
-     const { command } = req;
--    const options = {
--      validateStatus: (status) => status === 200,
--      maxRedirects: 0,
--    };
++++ gpt-6.2-astra
+@@ -3,6 +3,7 @@
+ const axios = require("axios");
+-const rax = require("retry-axios");
+ const https = require("https");
+ const util = require("./FileStoreUtil");
++const backoff = require("backoff");
+ const ADT_BASE_URL = "/sap/bc/adt/";
++
  
--    axios
--      .post(this.log_url, resp, options)
--      .then(() => {
--        proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
-+    axios.post(this.log_url, resp)
-+      .then((response) => {
-+        if (response.status === 200) {
-+          proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `${command} logged successfully` });
-+        } else {
-+          proxy.log({
-+            type: 'error',
-+            source: 'plugin',
-+            name: this.pluginName,
-+            message: `Request failed: Server responded with code: ${response.status}`,
-+          });
-+        }
-       })
-       .catch((error) => {
--        proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
-+        if (error.response) {
-+          proxy.log({
-+            type: 'error',
-+            source: 'plugin',
-+            name: this.pluginName,
-+            message: `Request failed: Server responded with code: ${error.response.status}`,
-+          });
-+        } else {
-+          proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: `Error: ${error.message}` });
-+        }
-       });
-```
-
-`app/plugins/version-checker.js`: developer vs LLM
-```diff
---- developer
-+++ gpt-6-luna
-@@ -13,3 +13,5 @@
-       this.proxy = proxy;
--      const options = {
-+      let options = {
-+        method: 'get',
-+        url: `${RELEASES_URL}`,
-         headers: {
-@@ -17,3 +19,2 @@
-         },
--        validateStatus: (status) => status === 200,
-       };
-@@ -26,29 +27,38 @@
-       let errorMessage = `Unable to check for the latest version automatically.  You can manually check by going to ${LATEST_DOWNLOAD_URL} and checking against your version number.`;
--      axios
--        .get(RELEASES_URL, options)
--        .then(({ data: json_body }) => {
--          let message;
--          if (json_body.tag_name.substring(1) === global.appVersion) {
--            message = 'You have the latest version!';
--          } else {
--            message = `You have ${global.appVersion} and ${json_body.tag_name} is the latest version.  Go to ${LATEST_DOWNLOAD_URL} to download the latest version of the app.`;
--          }
--          proxy.log({
--            type: 'success',
--            source: 'plugin',
--            name: this.pluginName,
--            message: `${message}`,
-+      try {
-+        axios(options)
-+          .then((response) => {
-+            let json_body = response.data;
-+            let message;
-+            if (json_body.tag_name.substring(1) === global.appVersion) {
-+              message = 'You have the latest version!';
-+            } else {
-+              message = `You have ${global.appVersion} and ${json_body.tag_name} is the latest version.  Go to ${LATEST_DOWNLOAD_URL} to download the latest version of the app.`;
-+            }
-+            proxy.log({
+@@ -11,11 +12,11 @@
+  * @param {object} oConnection
+- * @param {string} oConnection.server NW server
+- * @param {string} oConnection.client NW Client
+- * @param {boolean} oConnection.useStrictSSL use strict SSL connection
+- * @param {string} oConnection.proxy proxy
++ * @param {string} oConnection.server
++ * @param {string} oConnection.client
++ * @param {boolean} oConnection.useStrictSSL
++ * @param {string} oConnection.proxy
+  * @param {object} oAuth
+- * @param {string} oAuth.user user
+- * @param {string} oAuth.pwd password
+- * @param {string} sLanguage language
+- * @param {Logger} oLogger logger
++ * @param {string} oAuth.user
++ * @param {string} oAuth.pwd
++ * @param {string} [sLanguage]
++ * @param {Logger} [oLogger]
+  * @constructor
+@@ -77,7 +78,3 @@
+             this._sCSRFToken = oResponse.headers["x-csrf-token"];
+-            this._sSAPCookie = "";
+-            for (let i = 0; i < oResponse.headers["set-cookie"].length; i++) {
+-                this._sSAPCookie += oResponse.headers["set-cookie"][i] + ";";
+-            }
+-
++            this._sSAPCookie = oResponse.headers["set-cookie"];
+             fnCallback(null);
 …
 ```
 
@@ -255,16 +208,16 @@ duration() needs dayjs plugin `duration` (not imported+extended in migrated file
 
 | model | correct | correct-with-extra-changes | partially-correct | incorrect | syntax-error | response-failure | pending |
 |---|---|---|---|---|---|---|---|
-| `gpt-6.2-astra` | 0 | 0 | 0 | 0 | 0 | 0 | 30 |
-| `gpt-6-luna` | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| `gpt-6.2-astra` | 18 | 9 | 3 | 0 | 0 | 0 | 0 |
+| `gpt-6-luna` | 4 | 0 | 6 | 0 | 0 | 0 | 0 |
 
 ## Code changes correct by pair (confirmed only)
 
 | pair | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|
-| asyncstorage-mmkv | 47% (27/57), 30 pending | 16% (3/19), 16 pending |
-| moment-dayjs | 51% (63/123), 60 pending | 73% (30/41), 11 pending |
-| request-axios | 12% (6/48), 42 pending | 12% (2/16), 14 pending |
+| asyncstorage-mmkv | 89% (51/57), 0 pending | 53% (10/19), 0 pending |
+| moment-dayjs | 91% (123/135), 0 pending | 100% (45/45), 0 pending |
+| request-axios | 94% (45/48), 0 pending | 56% (9/16), 0 pending |
 
 ## Code changes correct by PyMigTax-style category (suggested tags; confirmed-correct only)
 
@@ -273,22 +226,22 @@ duration() needs dayjs plugin `duration` (not imported+extended in migrated file
 
 | program element | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
-| function call | 61 | 38% (60/156) | 42% (22/52) |
-| attribute/other | 12 | 17% (3/18) | 17% (1/6) |
-| import | 11 | 80% (24/30) | 80% (8/10) |
-| config/plugin registration | 4 | 75% (9/12) | 75% (3/4) |
-| JSX expression | 2 | 0% (0/6) | 0% (0/2) |
-| constructor call | 2 | 0% (0/6) | 50% (1/2) |
+| function call | 61 | 93% (156/168) | 84% (47/56) |
+| attribute/other | 12 | 50% (9/18) | 17% (1/6) |
+| import | 11 | 100% (30/30) | 100% (10/10) |
+| config/plugin registration | 4 | 100% (12/12) | 100% (4/4) |
+| JSX expression | 2 | 100% (6/6) | 50% (1/2) |
+| constructor call | 2 | 100% (6/6) | 50% (1/2) |
 
 **cardinality**
 
 | cardinality | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
-| 1:1 | 44 | 62% (72/117) | 67% (26/39) |
-| n:m | 24 | 11% (6/54) | 17% (3/18) |
-| 1:n | 11 | 20% (6/30) | 20% (2/10) |
-| 1:0 | 10 | 33% (6/18) | 33% (2/6) |
-| 0:1 | 3 | 67% (6/9) | 67% (2/3) |
+| 1:1 | 44 | 91% (117/129) | 98% (42/43) |
+| n:m | 24 | 100% (54/54) | 56% (10/18) |
+| 1:n | 11 | 90% (27/30) | 60% (6/10) |
+| 1:0 | 10 | 67% (12/18) | 50% (3/6) |
+| 0:1 | 3 | 100% (9/9) | 100% (3/3) |
 
 ## Run-to-run consistency
 
@@ -299,8 +252,8 @@ duration() needs dayjs plugin `duration` (not imported+extended in migrated file
 
 | model | cutoff | confirmed-correct code changes, commits before cutoff | after cutoff |
 |---|---|---|---|
-| `gpt-6.2-astra` | 2026-05-18 | 40% (63/156) | 46% (33/72) |
-| `gpt-6-luna` | 2026-05-18 | 46% (24/52) | 46% (11/24) |
+| `gpt-6.2-astra` | 2026-05-18 | 90% (141/156) | 93% (78/84) |
+| `gpt-6-luna` | 2026-05-18 | 79% (41/52) | 82% (23/28) |
 
 ## API usage and cost
 
