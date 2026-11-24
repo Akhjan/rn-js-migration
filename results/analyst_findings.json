@@ -256,6 +256,110 @@
      "no statusCode/body aliases. Luna instead changed the one caller in this file (determineCSRFToken) to read status/data, but the 8 callers in FileStore.js and TransportManager.js, which it never saw (one file per prompt), still read statusCode/body"
     ]
    }
+  },
+  "request-axios-02#C2+C3": {
+   "note": "Two valid strategies (both run against axios 1.20.0, scripts/swag_harness.cjs): the developer moves the status check into axios (validateStatus: status === 200, maxRedirects: 0), so any non-200 or redirect goes to .catch and is logged with axios's message. Astra keeps request's model (validateStatus: () => true; the original if (status === 200) / else stays in .then); Luna keeps axios's default (non-2xx rejects) and repeats the original messages in .catch. Astra and Luna reproduce the original log messages and redirect behaviour exactly; the developer's version logs different text for non-200 and treats redirects as errors, on purpose. This card: options + the axios call.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "axios(options) with url/data, validateStatus: () => true"
+    ],
+    "gpt-6-luna": [
+     "alternative",
+     "axios.post(url, resp); errors handled in .catch"
+    ]
+   }
+  },
+  "request-axios-02#C4": {
+   "note": "Two valid strategies (both run against axios 1.20.0, scripts/swag_harness.cjs): the developer moves the status check into axios (validateStatus: status === 200, maxRedirects: 0), so any non-200 or redirect goes to .catch and is logged with axios's message. Astra keeps request's model (validateStatus: () => true; the original if (status === 200) / else stays in .then); Luna keeps axios's default (non-2xx rejects) and repeats the original messages in .catch. Astra and Luna reproduce the original log messages and redirect behaviour exactly; the developer's version logs different text for non-200 and treats redirects as errors, on purpose. This card: the developer deletes the status if/else because validateStatus now does that job.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "keeps the if/else on response.status (works because every status resolves)"
+    ],
+    "gpt-6-luna": [
+     "alternative",
+     "keeps the if/else in .then and repeats the error message in .catch"
+    ]
+   }
+  },
+  "request-axios-02#C6+C7+C8": {
+   "note": "Two valid strategies (scripts/version_checker_harness.cjs, axios 1.20.0): the developer uses validateStatus === 200, .then/.catch and .finally to disable the plugin, and drops the now-useless try/catch; Astra turns every failure into null (.catch(() => null)) and keeps the original if/else; Luna puts the error branch in .catch. Same logs, same User-Agent and plugin disabled in all versions for same/newer version, 404 and network error. Only for a 200 without tag_name does it differ: the original crashes and leaves the plugin enabled, Astra reproduces that crash, the developer and Luna catch it and log an error. This card: options + the axios call.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "axios(options) with url, default validateStatus"
+    ],
+    "gpt-6-luna": [
+     "alternative",
+     "axios(options) with url, default validateStatus"
+    ]
+   }
+  },
+  "request-axios-02#C9": {
+   "note": "Two valid strategies (scripts/version_checker_harness.cjs, axios 1.20.0): the developer uses validateStatus === 200, .then/.catch and .finally to disable the plugin, and drops the now-useless try/catch; Astra turns every failure into null (.catch(() => null)) and keeps the original if/else; Luna puts the error branch in .catch. Same logs, same User-Agent and plugin disabled in all versions for same/newer version, 404 and network error. Only for a 200 without tag_name does it differ: the original crashes and leaves the plugin enabled, Astra reproduces that crash, the developer and Luna catch it and log an error. This card: where the error branch goes.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "failures become null via .catch(() => null), then the original else branch logs the error"
+    ],
+    "gpt-6-luna": [
+     "alternative",
+     "error branch moved into .catch"
+    ]
+   }
+  },
+  "request-axios-02#C10": {
+   "note": "The developer appends the axios error message to the log text. An enhancement, not needed for the migration.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "excluded",
+     "not required"
+    ],
+    "gpt-6-luna": [
+     "excluded",
+     "not required"
+    ]
+   }
+  },
+  "request-axios-02#C11": {
+   "note": "Two valid strategies (scripts/version_checker_harness.cjs, axios 1.20.0): the developer uses validateStatus === 200, .then/.catch and .finally to disable the plugin, and drops the now-useless try/catch; Astra turns every failure into null (.catch(() => null)) and keeps the original if/else; Luna puts the error branch in .catch. Same logs, same User-Agent and plugin disabled in all versions for same/newer version, 404 and network error. Only for a 200 without tag_name does it differ: the original crashes and leaves the plugin enabled, Astra reproduces that crash, the developer and Luna catch it and log an error. This card: disabling the plugin after the check (developer: .finally).",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "alternative",
+     "disables the plugin after the if/else, which every path reaches (as in the original)"
+    ],
+    "gpt-6-luna": [
+     "alternative",
+     "disables the plugin in both .then and .catch"
+    ]
+   }
+  },
+  "request-axios-02#C12": {
+   "note": "The developer deletes the try/catch around the call. It never caught anything (the callback/promise runs later), so removing it is cleanup; keeping it is harmless.",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "excluded",
+     "keeps the harmless try/catch"
+    ],
+    "gpt-6-luna": [
+     "excluded",
+     "keeps the harmless try/catch"
+    ]
+   }
+  },
+  "request-axios-02#C13": {
+   "note": "A closing brace that goes with the developer's restructuring (C12).",
+   "suggest": {
+    "gpt-6.2-astra": [
+     "excluded",
+     "follows C12"
+    ],
+    "gpt-6-luna": [
+     "excluded",
+     "follows C12"
+    ]
+   }
   }
  },
  "extra_notes": {
@@ -263,5 +367,8 @@
    "migration-equivalent",
    "[analyst note] Luna adapted the caller in this file to axios's response shape (status/data) instead of adding statusCode/body aliases like the developer. It works in this file; callers in other files are covered by C20."
   ]
+ },
+ "silent_notes": {
+  "request-axios-02|gpt-6-luna|G1|silent|error-handling": "[checked: not a failure] Heuristic fired because axios rejects non-2xx by default, but Luna's .catch logs the same 'Server responded with code' message (swag-logger) and the same error text (version-checker); verified with a 500, a 404 and a network error (scripts/swag_harness.cjs, scripts/version_checker_harness.cjs)."
  }
 }

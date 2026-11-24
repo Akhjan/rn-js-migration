@@ -14,8 +14,8 @@ For MMKV -01/-03/-04 the reference is version-corrected (the developer's v3 call
 
 | model | correct (confirmed) | incorrect (confirmed) | pending review | migrations fully correct (confirmed)* | correct, excluding version-corrected changes |
 |---|---|---|---|---|---|
-| `gpt-6.2-astra` | 41% (96/234) | 0% (0/234) | 59% (138/234) | 0% (0/30) | 41% (87/213) |
-| `gpt-6-luna` | 45% (35/78) | 0% (0/78) | 55% (43/78) | 0% (0/10) | 48% (34/71) |
+| `gpt-6.2-astra` | 42% (96/228) | 0% (0/228) | 58% (132/228) | 0% (0/30) | 42% (87/207) |
+| `gpt-6-luna` | 46% (35/76) | 0% (0/76) | 54% (41/76) | 0% (0/10) | 49% (34/69) |
 
 **Version-corrected changes** (where the developer's committed code would not run on the installed library):
 
@@ -161,7 +161,7 @@ duration() needs dayjs plugin `duration` (not imported+extended in migrated file
 
 ### request-axios-02 · `gpt-6-luna` · error-handling (runs r1)
 
-original code handled non-2xx responses in the success path; axios rejects them by default (no validateStatus) - check where they now go
+[checked: not a failure] Heuristic fired because axios rejects non-2xx by default, but Luna's .catch logs the same 'Server responded with code' message (swag-logger) and the same error text (version-checker); verified with a 500, a 404 and a network error (scripts/swag_harness.cjs, scripts/version_checker_harness.cjs). | heuristic said: original code handled non-2xx responses in the success path; axios rejects them by default (no validateStatus) - check where they now go
 
 `app/plugins/swag-logger.js`: developer vs LLM
 ```diff
@@ -264,7 +264,7 @@ original code handled non-2xx responses in the success path; axios rejects them 
 |---|---|---|
 | asyncstorage-mmkv | 47% (27/57), 30 pending | 16% (3/19), 16 pending |
 | moment-dayjs | 51% (63/123), 60 pending | 73% (30/41), 11 pending |
-| request-axios | 11% (6/54), 48 pending | 11% (2/18), 16 pending |
+| request-axios | 12% (6/48), 42 pending | 12% (2/16), 14 pending |
 
 ## Code changes correct by PyMigTax-style category (suggested tags; confirmed-correct only)
 
@@ -273,8 +273,8 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | program element | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
-| function call | 61 | 38% (60/159) | 42% (22/53) |
-| attribute/other | 12 | 14% (3/21) | 14% (1/7) |
+| function call | 61 | 38% (60/156) | 42% (22/52) |
+| attribute/other | 12 | 17% (3/18) | 17% (1/6) |
 | import | 11 | 80% (24/30) | 80% (8/10) |
 | config/plugin registration | 4 | 75% (9/12) | 75% (3/4) |
 | JSX expression | 2 | 0% (0/6) | 0% (0/2) |
@@ -287,7 +287,7 @@ original code handled non-2xx responses in the success path; axios rejects them 
 | 1:1 | 44 | 62% (72/117) | 67% (26/39) |
 | n:m | 24 | 11% (6/54) | 17% (3/18) |
 | 1:n | 11 | 20% (6/30) | 20% (2/10) |
-| 1:0 | 10 | 25% (6/24) | 25% (2/8) |
+| 1:0 | 10 | 33% (6/18) | 33% (2/6) |
 | 0:1 | 3 | 67% (6/9) | 67% (2/3) |
 
 ## Run-to-run consistency
@@ -299,8 +299,8 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | model | cutoff | confirmed-correct code changes, commits before cutoff | after cutoff |
 |---|---|---|---|
-| `gpt-6.2-astra` | 2026-05-18 | 40% (63/156) | 42% (33/78) |
-| `gpt-6-luna` | 2026-05-18 | 46% (24/52) | 42% (11/26) |
+| `gpt-6.2-astra` | 2026-05-18 | 40% (63/156) | 46% (33/72) |
+| `gpt-6-luna` | 2026-05-18 | 46% (24/52) | 46% (11/24) |
 
 ## API usage and cost
 

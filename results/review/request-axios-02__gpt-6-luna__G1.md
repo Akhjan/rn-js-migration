@@ -33,7 +33,7 @@ const request = require('request');
 ```
 
 
-### request-axios-02#C2+C3: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-02#C2+C3: alternative (suggestion): [analyst note] Two valid strategies (both run against axios 1.20.0, scripts/swag_harness.cjs): the developer moves the status check into axios (validateStatus: status === 200, maxRedirects: 0), so any non-200 or redirect goes to .catch and is logged with axios's message. Astra keeps request's model (validateStatus: () => true; the original if (status === 200) / else stays in .then); Luna keeps axios's default (non-2xx rejects) and repeats the original messages in .catch. Astra and Luna reproduce the original log messages and redirect behaviour exactly; the developer's version logs different text for non-200 and treats redirects as errors, on purpose. This card: options + the axios call. | axios.post(url, resp); errors handled in .catch
 
 **Before**
 ```
@@ -94,7 +94,7 @@ const request = require('request');
 ```
 
 
-### request-axios-02#C4: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-02#C4: alternative (suggestion): [analyst note] Two valid strategies (both run against axios 1.20.0, scripts/swag_harness.cjs): the developer moves the status check into axios (validateStatus: status === 200, maxRedirects: 0), so any non-200 or redirect goes to .catch and is logged with axios's message. Astra keeps request's model (validateStatus: () => true; the original if (status === 200) / else stays in .then); Luna keeps axios's default (non-2xx rejects) and repeats the original messages in .catch. Astra and Luna reproduce the original log messages and redirect behaviour exactly; the developer's version logs different text for non-200 and treats redirects as errors, on purpose. This card: the developer deletes the status if/else because validateStatus now does that job. | keeps the if/else in .then and repeats the error message in .catch
 
 **Before**
 ```
@@ -244,7 +244,7 @@ const request = require('request');
 ```
 
 
-### request-axios-02#C6+C7+C8: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-02#C6+C7+C8: alternative (suggestion): [analyst note] Two valid strategies (scripts/version_checker_harness.cjs, axios 1.20.0): the developer uses validateStatus === 200, .then/.catch and .finally to disable the plugin, and drops the now-useless try/catch; Astra turns every failure into null (.catch(() => null)) and keeps the original if/else; Luna puts the error branch in .catch. Same logs, same User-Agent and plugin disabled in all versions for same/newer version, 404 and network error. Only for a 200 without tag_name does it differ: the original crashes and leaves the plugin enabled, Astra reproduces that crash, the developer and Luna catch it and log an error. This card: options + the axios call. | axios(options) with url, default validateStatus
 
 **Before**
 ```
@@ -316,7 +316,7 @@ const request = require('request');
 ```
 
 
-### request-axios-02#C9: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-02#C9: alternative (suggestion): [analyst note] Two valid strategies (scripts/version_checker_harness.cjs, axios 1.20.0): the developer uses validateStatus === 200, .then/.catch and .finally to disable the plugin, and drops the now-useless try/catch; Astra turns every failure into null (.catch(() => null)) and keeps the original if/else; Luna puts the error branch in .catch. Same logs, same User-Agent and plugin disabled in all versions for same/newer version, 404 and network error. Only for a 200 without tag_name does it differ: the original crashes and leaves the plugin enabled, Astra reproduces that crash, the developer and Luna catch it and log an error. This card: where the error branch goes. | error branch moved into .catch
 
 **Before**
 ```
@@ -344,7 +344,7 @@ const request = require('request');
 ```
 
 
-### request-axios-02#C10: excluded (suggestion): developer only renamed an identifier or changed a string literal, unrelated to either library; probably not part of the migration
+### request-axios-02#C10: excluded (suggestion): [analyst note] The developer appends the axios error message to the log text. An enhancement, not needed for the migration. | not required
 
 **Before**
 ```
@@ -368,7 +368,7 @@ const request = require('request');
 ```
 
 
-### request-axios-02#C11: alternative (suggestion): LLM changed these lines differently from the reference; check whether it is equivalent
+### request-axios-02#C11: alternative (suggestion): [analyst note] Two valid strategies (scripts/version_checker_harness.cjs, axios 1.20.0): the developer uses validateStatus === 200, .then/.catch and .finally to disable the plugin, and drops the now-useless try/catch; Astra turns every failure into null (.catch(() => null)) and keeps the original if/else; Luna puts the error branch in .catch. Same logs, same User-Agent and plugin disabled in all versions for same/newer version, 404 and network error. Only for a 200 without tag_name does it differ: the original crashes and leaves the plugin enabled, Astra reproduces that crash, the developer and Luna catch it and log an error. This card: disabling the plugin after the check (developer: .finally). | disables the plugin in both .then and .catch
 
 **Before**
 ```
@@ -393,7 +393,7 @@ const request = require('request');
 ```
 
 
-### request-axios-02#C12: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-02#C12: excluded (suggestion): [analyst note] The developer deletes the try/catch around the call. It never caught anything (the callback/promise runs later), so removing it is cleanup; keeping it is harmless. | keeps the harmless try/catch
 
 **Before**
 ```
@@ -437,7 +437,7 @@ const request = require('request');
 ```
 
 
-### request-axios-02#C13: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-02#C13: excluded (suggestion): [analyst note] A closing brace that goes with the developer's restructuring (C12). | follows C12
 
 **Before**
 ```

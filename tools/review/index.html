@@ -239,9 +239,9 @@ details.diff pre.code { max-height: 520px; border-top: 1px solid var(--line) }
 
   function cardHTML(it, idx) {
     const k = kind(it); const opts = LABELS[k] || []; const l = lab(it);
-    const sugg = isSilent(it) ? "yes" : it.suggested_label;
+    const sugg = silentSugg(it) || it.suggested_label;
     const head = `<div class="card-head"><b>${esc(TYPE_TITLES[it.item_type] || it.item_type)}</b>${it.change_id ? `<span class="chip">${esc(it.change_id.split("#")[1])}</span>` : ""}${it.file ? `<span class="file">${esc(it.file)}</span>` : ""}<span class="tag${it.label_status === "auto" ? " auto" : ""}">${it.label_status === "auto" ? "auto-matched" : "suggestion"}</span></div>`;
-    const why = `<div class="sugg">${isSilent(it) ? `Heuristic: <strong>${esc(it.suggested_label)}</strong>. ` : `Suggested: <strong>${esc(it.suggested_label)}</strong>. `}${esc(it.suggested_reason)}</div>`;
+    const why = `<div class="sugg">${isSilent(it) ? `${silentSugg(it) === "no" ? "Suggested: <strong>not a silent failure</strong>. " : ""}Heuristic: <strong>${esc(it.suggested_label)}</strong>. ` : `Suggested: <strong>${esc(it.suggested_label)}</strong>. `}${esc(it.suggested_reason)}</div>`;
     let panes = "";
     if (it.item_type === "dev-change") {
       if (it.version_corrected === "yes") panes = `<div class="vc-note">The developer's commit used the react-native-mmkv v3 API, but v4 was installed. The middle pane is our v4 correction; label the LLM against it.</div>
@@ -322,7 +322,8 @@ details.diff pre.code { max-height: 520px; border-top: 1px solid var(--line) }
     else l.final_label = v;
     labels[it.item_id] = l; save(it); repaint();
   }
-  function accept(it) { setLabel(it, isSilent(it) ? "yes" : it.suggested_label); }
+  function silentSugg(it) { return isSilent(it) ? (it.suggested_reason.startsWith("[checked: not a failure]") ? "no" : "yes") : ""; }
+  function accept(it) { setLabel(it, silentSugg(it) || it.suggested_label); }
   function go(key, idx = 0) { current = key; focusIdx = idx; try { localStorage.setItem(STORE_KEY + ":view", key); } catch (e) {} renderAll(); scrollToFocus(false); }
   function scrollToFocus(smooth = true) {
     const card = document.querySelector(`.card[data-idx="${focusIdx}"]`);
@@ -378,7 +379,7 @@ details.diff pre.code { max-height: 520px; border-top: 1px solid var(--line) }
     if (!todo.length) { $("saveState").textContent = "Nothing left to accept in this view."; return; }
     for (const it of todo) {
       const l = { ...lab(it) };
-      if (isSilent(it)) { l.final_silent_failure = "yes"; l.final_silent_type = l.final_silent_type || it.suggested_label; } else l.final_label = it.suggested_label;
+      if (isSilent(it)) { l.final_silent_failure = silentSugg(it); l.final_silent_type = l.final_silent_type || it.suggested_label; } else l.final_label = it.suggested_label;
       labels[it.item_id] = l; await save(it);
     }
     repaint(); $("saveState").textContent = `Accepted ${todo.length} suggestion${todo.length > 1 ? "s" : ""}.`;

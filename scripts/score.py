@@ -27,6 +27,7 @@ _FP = os.path.join(ROOT, "results", "analyst_findings.json")
 FINDINGS = json.load(open(_FP))["findings"] if os.path.exists(_FP) else []  # verified by running code / repo history
 CHANGE_NOTES = json.load(open(_FP)).get("change_notes", {}) if os.path.exists(_FP) else {}  # per-card notes
 EXTRA_NOTES = json.load(open(_FP)).get("extra_notes", {}) if os.path.exists(_FP) else {}  # per extra-change card
+SILENT_NOTES = json.load(open(_FP)).get("silent_notes", {}) if os.path.exists(_FP) else {}  # checked candidates
 SRC_USE = {
     "asyncstorage-mmkv": re.compile(r"AsyncStorage|async-storage"),
     "moment-dayjs": re.compile(r"""require\(['"]moment['"]\)|from ['"]moment['"]|\bmoment\(|\bmoment\."""),
@@ -570,6 +571,10 @@ def main():
                 open(os.path.join(RES, "review", f"{mid}__{model}__{gid}.md"), "w").write("\n".join(md))
                 auto["migrations"][mid]["models"][model]["groups"].append(grp)
 
+    for r in review:  # analyst checks of heuristic silent-failure candidates
+        sn = SILENT_NOTES.get(r["item_id"])
+        if sn and r["item_type"].startswith("silent"):
+            r["suggested_reason"] = sn + " | heuristic said: " + r["suggested_reason"]
     cols = ["item_id", "migration", "model", "runs", "output_group", "file", "item_type", "change_id",
             "developer_code", "llm_code", "developer_committed", "version_corrected", "suggested_label",
             "suggested_reason", "label_status", "final_label", "final_silent_failure", "final_silent_type", "reviewer_notes"]

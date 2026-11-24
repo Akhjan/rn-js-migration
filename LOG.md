@@ -310,3 +310,11 @@ PI: developer and LLMs went in completely different directions; how to review th
   original's log messages and redirect behaviour (validateStatus: () => true, status check kept in .then); the
   developer moved the check into validateStatus === 200 and added maxRedirects: 0, so 500 logs axios's message and a
   302 logs an error. Both are valid translations; the developer's version changes behaviour on purpose. Label: alternative.
+- request-axios-02 full review (PI request). Ran version-checker too (scripts/version_checker_harness.cjs): same logs,
+  User-Agent and plugin disabling in all versions for same/newer version, 404, network error; for a 200 without
+  tag_name the original crashes (uncaught, plugin stays enabled), Astra reproduces that, developer and Luna log an
+  error. Per-card notes explain the strategies (developer: validateStatus === 200 + .catch/.finally; Astra: request's
+  model, every status resolves / failures become null, original if/else kept; Luna: axios default, error branch in
+  .catch). Fixed suggestions: Astra C9/C11 not-attempted -> alternative; C12/C13 (try/catch removal) -> excluded.
+  New `silent_notes`: checked heuristic candidates; Luna's error-handling candidate marked "not a failure" (the page
+  now suggests "no" for such cards).
