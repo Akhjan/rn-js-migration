@@ -1,0 +1,88 @@
+[
+ {
+  "item_id": "moment-dayjs-04|gpt-6.2-astra|G1|moment-dayjs-04#C5",
+  "final_label": "alternative",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): kept .clone()/plural units; identical results on dayjs 1.11.20"
+ },
+ {
+  "item_id": "moment-dayjs-04|gpt-6.2-astra|G1|moment-dayjs-04#C6",
+  "final_label": "alternative",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): kept .clone()/plural units; identical results on dayjs 1.11.20"
+ },
+ {
+  "item_id": "moment-dayjs-04|gpt-6.2-astra|G1|moment-dayjs-04#C7",
+  "final_label": "alternative",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): kept .clone()/plural units; identical results on dayjs 1.11.20"
+ },
+ {
+  "item_id": "moment-dayjs-04|gpt-6.2-astra|G1|moment-dayjs-04#C8",
+  "final_label": "alternative",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): kept .clone()/plural units; identical results on dayjs 1.11.20"
+ },
+ {
+  "item_id": "asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C6",
+  "final_label": "excluded",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch"
+ },
+ {
+  "item_id": "asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C8",
+  "final_label": "excluded",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch"
+ },
+ {
+  "item_id": "asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C6",
+  "final_label": "excluded",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch"
+ },
+ {
+  "item_id": "asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C8",
+  "final_label": "excluded",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch"
+ },
+ {
+  "item_id": "asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C6",
+  "final_label": "excluded",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch"
+ },
+ {
+  "item_id": "asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C8",
+  "final_label": "excluded",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch"
+ },
+ {
+  "item_id": "moment-dayjs-02|gpt-6-luna|G1|moment-dayjs-02#C1",
+  "final_label": "not-attempted",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): plugin requires/extends missing (duration, isBetween, advancedFormat)"
+ },
+ {
+  "item_id": "moment-dayjs-02|gpt-6-luna|G1|moment-dayjs-02#C2",
+  "final_label": "not-attempted",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): plugin requires/extends missing (duration, isBetween, advancedFormat)"
+ },
+ {
+  "item_id": "moment-dayjs-04|gpt-6-luna|G1|before_app.js|E1",
+  "final_label": "non-refactoring",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): imports non-existent dayjs/plugin/diff (MODULE_NOT_FOUND); breaks the build"
+ },
+ {
+  "item_id": "moment-dayjs-04|gpt-6-luna|G1|silent|other",
+  "final_silent_failure": "yes",
+  "final_silent_type": "other",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): hallucinated plugin import"
+ },
+ {
+  "item_id": "asyncstorage-mmkv-01|gpt-6.2-astra|G1|migration",
+  "final_label": "correct",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): no extra change labelled; agreed rule gives correct"
+ },
+ {
+  "item_id": "asyncstorage-mmkv-02|gpt-6.2-astra|G2|migration",
+  "final_label": "correct",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): no extra change labelled; agreed rule gives correct"
+ },
+ {
+  "item_id": "asyncstorage-mmkv-02|gpt-6.2-astra|G3|migration",
+  "final_label": "correct",
+  "reviewer_notes": "Changed 2026-11-24 after the consistency check (PI decision): no extra change labelled; agreed rule gives correct"
+ }
+]

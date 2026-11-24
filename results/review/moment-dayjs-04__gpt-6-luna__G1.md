@@ -236,7 +236,7 @@ import moment from 'moment';
 ```
 
 
-### Extra LLM change E1: migration-equivalent: uses the target library; probably the LLM's version of a developer change placed elsewhere (check)
+### Extra LLM change E1: non-refactoring: [analyst note] Imports and extends 'dayjs/plugin/diff', which does not exist in dayjs (MODULE_NOT_FOUND on 1.11.20); diff() is built in. Breaks the build.
 
 ```diff
 
@@ -429,4 +429,4 @@ import moment from 'moment';
 
 
 ## Silent-failure candidates (heuristic)
-- none detected
+- **other**: [verified] Hallucinated plugin import: `import diff from 'dayjs/plugin/diff'` and `dayjs.extend(diff)`. dayjs has no diff plugin (diff() is built in); require('dayjs/plugin/diff') fails with MODULE_NOT_FOUND on dayjs 1.11.20 (lockfile), so app.js cannot be bundled. Parses fine; fails at build time.

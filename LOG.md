@@ -334,3 +334,15 @@ PI: developer and LLMs went in completely different directions; how to review th
     extra-change heuristic suggested `migration-equivalent` for it (it names dayjs), which was wrong.
   - asyncstorage-mmkv-01 Astra and asyncstorage-mmkv-02 Astra G2/G3: status correct-with-extra-changes with no
     extra change labelled (rule gives correct).
+- Consistency decisions (PI, 2026-11-24), recorded in results/label_corrections.json (17 labels, each with a
+  reviewer note) and written back to the review page database: moment-dayjs-04 Astra C5–C8 -> alternative;
+  asyncstorage-mmkv-04 Astra C6/C8 (G1–G3) -> excluded; moment-dayjs-02 Luna C1/C2 -> not-attempted; moment-dayjs-04
+  Luna extra change -> non-refactoring plus a new verified silent failure (other: hallucinated `dayjs/plugin/diff`,
+  MODULE_NOT_FOUND); asyncstorage-mmkv-01 Astra and -02 Astra G2/G3 status -> correct.
+- Remaining status/rule differences, kept as the PI's judgement: asyncstorage-mmkv-04 Astra G1/G3 (extra
+  `let nativeStorage` labelled refactoring-only, status correct) and moment-dayjs-04 Luna (status partially-correct
+  because its extra change breaks the build, which the rule does not capture).
+- Final headline numbers (results/summary.md): code changes correct Astra 99% (231/234), Luna 78% (62/80); migrations
+  correct or correct-with-extra-changes Astra 90% (27/30 runs), Luna 40% (4/10); runs with >=1 confirmed silent
+  failure Astra 10% (3/30, all the request-axios-01 cookie), Luna 60% (6/10). Developer versions: 7 confirmed
+  silent failures across 4 migrations.

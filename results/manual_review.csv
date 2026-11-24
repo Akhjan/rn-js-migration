@@ -186,7 +186,7 @@ asyncstorage-mmkv-01|gpt-6.2-astra|G1|asyncstorage-mmkv-01#C8,asyncstorage-mmkv-
 +     mmkv.delete(KEYS.USER);
 +     mmkv.delete(KEYS.REMEMBER_ME);
     },",yes,exact,all developer-added lines present; removed lines gone,auto,exact,,,
-asyncstorage-mmkv-01|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-01,gpt-6.2-astra,"r1,r2,r3",G1,,migration,,,,,,partially-correct,6/8 developer changes auto-matched; rest needs review (may still be correct),suggestion,correct-with-extra-changes,,,
+asyncstorage-mmkv-01|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-01,gpt-6.2-astra,"r1,r2,r3",G1,,migration,,,,,,partially-correct,6/8 developer changes auto-matched; rest needs review (may still be correct),suggestion,correct,,,Changed 2026-11-24 after the consistency check (PI decision): no extra change labelled; agreed rule gives correct
 asyncstorage-mmkv-02|gpt-6-luna|G1|asyncstorage-mmkv-02#C1,asyncstorage-mmkv-02,gpt-6-luna,r1,G1,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C1,"  import { createClient } from '@supabase/supabase-js';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
   import Constants from 'expo-constants';","  import { createClient } from '@supabase/supabase-js';
@@ -350,7 +350,7 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G2|asyncstorage-mmkv-02#C3+C4,asyncstorage-mm
 +       },
 +     },
       autoRefreshToken: true,",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,alternative,,,
-asyncstorage-mmkv-02|gpt-6.2-astra|G2|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r2,G2,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,correct-with-extra-changes,,,
+asyncstorage-mmkv-02|gpt-6.2-astra|G2|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r2,G2,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,correct,,,Changed 2026-11-24 after the consistency check (PI decision): no extra change labelled; agreed rule gives correct
 asyncstorage-mmkv-02|gpt-6.2-astra|G3|asyncstorage-mmkv-02#C1,asyncstorage-mmkv-02,gpt-6.2-astra,r3,G3,apps/mobile-app/lib/supabase.ts,dev-change,asyncstorage-mmkv-02#C1,"  import { createClient } from '@supabase/supabase-js';
 - import AsyncStorage from '@react-native-async-storage/async-storage';
   import Constants from 'expo-constants';","  import { createClient } from '@supabase/supabase-js';
@@ -400,7 +400,7 @@ asyncstorage-mmkv-02|gpt-6.2-astra|G3|asyncstorage-mmkv-02#C3+C4,asyncstorage-mm
 +       },
 +     },
       autoRefreshToken: true,",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,alternative,,,
-asyncstorage-mmkv-02|gpt-6.2-astra|G3|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,correct-with-extra-changes,,,
+asyncstorage-mmkv-02|gpt-6.2-astra|G3|migration,asyncstorage-mmkv-02,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,2/3 developer changes auto-matched; rest needs review (may still be correct),suggestion,correct,,,Changed 2026-11-24 after the consistency check (PI decision): no extra change labelled; agreed rule gives correct
 asyncstorage-mmkv-03|developer|silent|1,asyncstorage-mmkv-03,DEVELOPER,,,,silent-failure (developer),,,,,,version-drift,"`new MMKV()` (v3 API) but react-native-mmkv ^4.3.1 pinned; v4 exports MMKV only as a type, use createMMKV()",suggestion,,yes,version-drift,
 asyncstorage-mmkv-03|developer|silent|2,asyncstorage-mmkv-03,DEVELOPER,,,,silent-failure (developer),,,,,,version-drift,"`.delete()` (v3 name) but react-native-mmkv ^4.3.1 pinned; v4 instance has remove(), no delete()",suggestion,,yes,version-drift,
 asyncstorage-mmkv-03|gpt-6-luna|G1|asyncstorage-mmkv-03#C1,asyncstorage-mmkv-03,gpt-6-luna,r1,G1,store/settings-store.ts,dev-change,asyncstorage-mmkv-03#C1,"  import { persist, createJSONStorage } from 'zustand/middleware';
@@ -1049,7 +1049,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C6,asyncstorage-mmkv-
 -       } catch {}
       }","          return;
         } catch {}
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,not-attempted,,,
+      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,excluded,,,Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch
 asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C7,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C7,"      }
 -     const native = getNativeStorage();
 -     if (native) {
@@ -1077,7 +1077,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G1|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-
 -       } catch {}
       }","          return;
         } catch {}
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,not-attempted,,,
+      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,excluded,,,Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch
 asyncstorage-mmkv-04|gpt-6.2-astra|G1|before.ts|E1,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,web/muzix/store/storage.ts,extra-change,,"  (developer left these lines unchanged)
 ",+ let nativeStorage: ReturnType<typeof import('react-native-mmkv').createMMKV> | null = null;,,,migration-equivalent,uses the target library; probably the LLM's version of a developer change placed elsewhere (check),suggestion,refactoring-only,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G1|migration,asyncstorage-mmkv-04,gpt-6.2-astra,r1,G1,,migration,,,,,,partially-correct,0/7 developer changes auto-matched; rest needs review (may still be correct),suggestion,correct,,,
@@ -1180,7 +1180,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C6,asyncstorage-mmkv-
 -       } catch {}
       }","          return;
         } catch {}
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,not-attempted,,,
+      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,excluded,,,Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch
 asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C7,asyncstorage-mmkv-04,gpt-6.2-astra,r2,G2,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C7,"      }
 -     const native = getNativeStorage();
 -     if (native) {
@@ -1208,7 +1208,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G2|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-
 -       } catch {}
       }","          return;
         } catch {}
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,not-attempted,,,
+      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,excluded,,,Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch
 asyncstorage-mmkv-04|gpt-6.2-astra|G2|migration,asyncstorage-mmkv-04,gpt-6.2-astra,r2,G2,,migration,,,,,,partially-correct,0/7 developer changes auto-matched; rest needs review (may still be correct),suggestion,correct,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C1+C2,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C1+C2,"  
 - function getNativeStorage(): {
@@ -1308,7 +1308,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C6,asyncstorage-mmkv-
 -       } catch {}
       }","          return;
         } catch {}
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,not-attempted,,,
+      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,excluded,,,Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch
 asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C7,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,web/muzix/store/storage.ts,dev-change,asyncstorage-mmkv-04#C7,"      }
 -     const native = getNativeStorage();
 -     if (native) {
@@ -1336,7 +1336,7 @@ asyncstorage-mmkv-04|gpt-6.2-astra|G3|asyncstorage-mmkv-04#C8,asyncstorage-mmkv-
 -       } catch {}
       }","          return;
         } catch {}
-      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,not-attempted,,,
+      }",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,excluded,,,Changed 2026-11-24 after the consistency check (PI decision): developer only deleted a harmless try/catch
 asyncstorage-mmkv-04|gpt-6.2-astra|G3|before.ts|E1,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,web/muzix/store/storage.ts,extra-change,,"  (developer left these lines unchanged)
 ",+ let nativeStorage: import('react-native-mmkv').MMKV | null = null;,,,migration-equivalent,uses the target library; probably the LLM's version of a developer change placed elsewhere (check),suggestion,refactoring-only,,,
 asyncstorage-mmkv-04|gpt-6.2-astra|G3|migration,asyncstorage-mmkv-04,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,0/7 developer changes auto-matched; rest needs review (may still be correct),suggestion,correct,,,
@@ -1412,7 +1412,7 @@ moment-dayjs-02|gpt-6-luna|G1|moment-dayjs-02#C1,moment-dayjs-02,gpt-6-luna,r1,G
     const xmlDom = require('xmldom');","    const dav = require('dav-request');
 -   const moment = require('moment');
 +   const dayjs = require('dayjs');
-    const xmlDom = require('xmldom');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,alternative,,,
+    const xmlDom = require('xmldom');",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,not-attempted,,,"Changed 2026-11-24 after the consistency check (PI decision): plugin requires/extends missing (duration, isBetween, advancedFormat)"
 moment-dayjs-02|gpt-6-luna|G1|moment-dayjs-02#C2,moment-dayjs-02,gpt-6-luna,r1,G1,server/services/caldav/index.js,dev-change,moment-dayjs-02#C2,"  
 -   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom);
 +   dayjs.extend(objectSupport);
@@ -1424,7 +1424,7 @@ moment-dayjs-02|gpt-6-luna|G1|moment-dayjs-02#C2,moment-dayjs-02,gpt-6-luna,r1,G
 + ","  
 -   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, moment, xmlDom);
 +   const calDavHandler = new CalDAVHandler(gladys, serviceId, ical, dav, dayjs, xmlDom);
-  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,alternative,,,
+  ",,,alternative,LLM changed these lines differently from the reference; check whether it is equivalent,suggestion,not-attempted,,,"Changed 2026-11-24 after the consistency check (PI decision): plugin requires/extends missing (duration, isBetween, advancedFormat)"
 moment-dayjs-02|gpt-6-luna|G1|moment-dayjs-02#C3,moment-dayjs-02,gpt-6-luna,r1,G1,server/services/caldav/lib/calendar/calendar.formaters.js,dev-change,moment-dayjs-02#C3,"  function formatRecurringEvents(event, gladysCalendar) {
 -   let startDate = this.moment(event.start);
 +   let startDate = this.dayjs(event.start);
@@ -1956,7 +1956,7 @@ moment-dayjs-04|gpt-6-luna|G1|moment-dayjs-04#C9,moment-dayjs-04,gpt-6-luna,r1,G
         }",,,exact,all developer-added lines present; removed lines gone,auto,,,,
 moment-dayjs-04|gpt-6-luna|G1|before_app.js|E1,moment-dayjs-04,gpt-6-luna,r1,G1,src/components/app.js,extra-change,,"  (developer left these lines unchanged)
 ","+ dayjs.extend(diff);
-+ ",,,migration-equivalent,uses the target library; probably the LLM's version of a developer change placed elsewhere (check),suggestion,migration-equivalent,,,
++ ",,,non-refactoring,"[analyst note] Imports and extends 'dayjs/plugin/diff', which does not exist in dayjs (MODULE_NOT_FOUND on 1.11.20); diff() is built in. Breaks the build.",suggestion,non-refactoring,,,Changed 2026-11-24 after the consistency check (PI decision): imports non-existent dayjs/plugin/diff (MODULE_NOT_FOUND); breaks the build
 moment-dayjs-04|gpt-6-luna|G1|moment-dayjs-04#C10,moment-dayjs-04,gpt-6-luna,r1,G1,src/components/date.js,dev-change,moment-dayjs-04#C10,"  import '../assets/scss/date.css';
 - import moment from 'moment';
 + import dayjs from 'dayjs';
@@ -1995,6 +1995,7 @@ moment-dayjs-04|gpt-6-luna|G1|moment-dayjs-04#C13,moment-dayjs-04,gpt-6-luna,r1,
 -   cacheDate: moment(),
 +   cacheDate: dayjs(),
   };",,,exact,all developer-added lines present; removed lines gone,auto,,,,
+moment-dayjs-04|gpt-6-luna|G1|silent|other,moment-dayjs-04,gpt-6-luna,r1,G1,,silent-failure,,,,,,other,"[verified] Hallucinated plugin import: `import diff from 'dayjs/plugin/diff'` and `dayjs.extend(diff)`. dayjs has no diff plugin (diff() is built in); require('dayjs/plugin/diff') fails with MODULE_NOT_FOUND on dayjs 1.11.20 (lockfile), so app.js cannot be bundled. Parses fine; fails at build time.",suggestion,,yes,other,Changed 2026-11-24 after the consistency check (PI decision): hallucinated plugin import
 moment-dayjs-04|gpt-6-luna|G1|migration,moment-dayjs-04,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,8/13 developer changes auto-matched; rest needs review (may still be correct),suggestion,partially-correct,,,
 moment-dayjs-04|gpt-6.2-astra|G1|moment-dayjs-04#C1,moment-dayjs-04,gpt-6.2-astra,"r1,r2,r3",G1,src/components/app.js,dev-change,moment-dayjs-04#C1,"  import ErrorBoundary from './errorBoundary';
 - import moment from 'moment';
@@ -2029,25 +2030,25 @@ moment-dayjs-04|gpt-6.2-astra|G1|moment-dayjs-04#C5,moment-dayjs-04,gpt-6.2-astr
 +           return to.subtract(1, 'day');
           case PERIOD.WEEKLY:","          case PERIOD.DAILY:
             return to.clone().subtract(1, 'days');
-          case PERIOD.WEEKLY:",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,not-attempted,,,
+          case PERIOD.WEEKLY:",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,alternative,,,Changed 2026-11-24 after the consistency check (PI decision): kept .clone()/plural units; identical results on dayjs 1.11.20
 moment-dayjs-04|gpt-6.2-astra|G1|moment-dayjs-04#C6,moment-dayjs-04,gpt-6.2-astra,"r1,r2,r3",G1,src/components/app.js,dev-change,moment-dayjs-04#C6,"          case PERIOD.WEEKLY:
 -           return to.clone().subtract(1, 'weeks');
 +           return to.subtract(1, 'week');
           case PERIOD.MONTHLY:","          case PERIOD.WEEKLY:
             return to.clone().subtract(1, 'weeks');
-          case PERIOD.MONTHLY:",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,not-attempted,,,
+          case PERIOD.MONTHLY:",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,alternative,,,Changed 2026-11-24 after the consistency check (PI decision): kept .clone()/plural units; identical results on dayjs 1.11.20
 moment-dayjs-04|gpt-6.2-astra|G1|moment-dayjs-04#C7,moment-dayjs-04,gpt-6.2-astra,"r1,r2,r3",G1,src/components/app.js,dev-change,moment-dayjs-04#C7,"          case PERIOD.MONTHLY:
 -           return to.clone().subtract(1, 'months');
 +           return to.subtract(1, 'month');
           case PERIOD.YEARLY:","          case PERIOD.MONTHLY:
             return to.clone().subtract(1, 'months');
-          case PERIOD.YEARLY:",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,not-attempted,,,
+          case PERIOD.YEARLY:",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,alternative,,,Changed 2026-11-24 after the consistency check (PI decision): kept .clone()/plural units; identical results on dayjs 1.11.20
 moment-dayjs-04|gpt-6.2-astra|G1|moment-dayjs-04#C8,moment-dayjs-04,gpt-6.2-astra,"r1,r2,r3",G1,src/components/app.js,dev-change,moment-dayjs-04#C8,"          case PERIOD.YEARLY:
 -           return to.clone().subtract(1, 'years');
 +           return to.subtract(1, 'year');
           default:","          case PERIOD.YEARLY:
             return to.clone().subtract(1, 'years');
-          default:",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,not-attempted,,,
+          default:",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,alternative,,,Changed 2026-11-24 after the consistency check (PI decision): kept .clone()/plural units; identical results on dayjs 1.11.20
 moment-dayjs-04|gpt-6.2-astra|G1|moment-dayjs-04#C9,moment-dayjs-04,gpt-6.2-astra,"r1,r2,r3",G1,src/components/app.js,dev-change,moment-dayjs-04#C9,"          default:
 -           return moment();
 +           return dayjs();

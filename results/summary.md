@@ -12,8 +12,8 @@ For MMKV -01/-03/-04 the reference is version-corrected (the developer's v3 call
 
 | model | correct (confirmed) | incorrect (confirmed) | pending review | migrations fully correct (confirmed)* | correct, excluding version-corrected changes |
 |---|---|---|---|---|---|
-| `gpt-6.2-astra` | 91% (219/240) | 9% (21/240) | 0% (0/240) | 90% (27/30) | 90% (198/219) |
-| `gpt-6-luna` | 80% (64/80) | 20% (16/80) | 0% (0/80) | 40% (4/10) | 85% (62/73) |
+| `gpt-6.2-astra` | 99% (231/234) | 1% (3/234) | 0% (0/234) | 90% (27/30) | 99% (210/213) |
+| `gpt-6-luna` | 78% (62/80) | 22% (18/80) | 0% (0/80) | 40% (4/10) | 82% (60/73) |
 
 **Version-corrected changes** (where the developer's committed code would not run on the installed library):
 
@@ -31,14 +31,14 @@ An output is a silent failure if it parses (type check not run in project contex
 | model | runs with ≥1 silent failure | silent failures (migration × type) | by type |
 |---|---|---|---|
 | `gpt-6.2-astra` | 10% (3/30) | 1 | other: 1 |
-| `gpt-6-luna` | 50% (5/10) | 6 | version-drift: 3, missing-plugin/config: 1, other: 1, error-handling: 1 |
+| `gpt-6-luna` | 60% (6/10) | 7 | version-drift: 3, other: 2, missing-plugin/config: 1, error-handling: 1 |
 
 **By pair** (migration × type, counted once per model):
 
 | pair | `gpt-6.2-astra` | `gpt-6-luna` | developer |
 |---|---|---|---|
 | asyncstorage-mmkv | 0 | version-drift ×3 | version-drift ×3 |
-| moment-dayjs | 0 | missing-plugin/config ×1 | 0 |
+| moment-dayjs | 0 | missing-plugin/config ×1, other ×1 | 0 |
 | request-axios | other ×1 | error-handling ×1, other ×1 | error-handling ×1, other ×1 |
 
 **Per migration** (✓ = silent-failure candidate in that output; runs in brackets):
@@ -52,7 +52,7 @@ An output is a silent failure if it parses (type check not run in project contex
 | moment-dayjs-01 | – | – | – |
 | moment-dayjs-02 | – | missing-plugin/config [r1] | – |
 | moment-dayjs-03 | – | – | – |
-| moment-dayjs-04 | – | – | – |
+| moment-dayjs-04 | – | other [r1] | – |
 | request-axios-01 | other [r1]<br>other [r2]<br>other [r3] | error-handling [r1]<br>other [r1] | error-handling, other |
 | request-axios-02 | – | – | – |
 
@@ -155,68 +155,57 @@ duration() needs dayjs plugin `duration` (not imported+extended in migrated file
        }
 ```
 
-### request-axios-01 · `gpt-6.2-astra` · other (runs r1)
+### moment-dayjs-04 · `gpt-6-luna` · other (runs r1)
 
-[verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring.
+[verified] Hallucinated plugin import: `import diff from 'dayjs/plugin/diff'` and `dayjs.extend(diff)`. dayjs has no diff plugin (diff() is built in); require('dayjs/plugin/diff') fails with MODULE_NOT_FOUND on dayjs 1.11.20 (lockfile), so app.js cannot be bundled. Parses fine; fails at build time.
 
-`packages/ui5-nwabap-deployer-core/lib/AdtClient.js`: developer vs LLM
+`src/components/app.js`: developer vs LLM
 ```diff
 --- developer
-+++ gpt-6.2-astra
-@@ -3,6 +3,7 @@
- const axios = require("axios");
--const rax = require("retry-axios");
- const https = require("https");
- const util = require("./FileStoreUtil");
-+const backoff = require("backoff");
- const ADT_BASE_URL = "/sap/bc/adt/";
-+
++++ gpt-6-luna
+@@ -7,2 +7,3 @@
+ import dayjs from 'dayjs';
++import diff from 'dayjs/plugin/diff';
+ import { Helmet, HelmetProvider } from 'react-helmet-async';
+@@ -19,2 +20,4 @@
  
-@@ -11,11 +12,11 @@
-  * @param {object} oConnection
-- * @param {string} oConnection.server NW server
-- * @param {string} oConnection.client NW Client
-- * @param {boolean} oConnection.useStrictSSL use strict SSL connection
-- * @param {string} oConnection.proxy proxy
-+ * @param {string} oConnection.server
-+ * @param {string} oConnection.client
-+ * @param {boolean} oConnection.useStrictSSL
-+ * @param {string} oConnection.proxy
-  * @param {object} oAuth
-- * @param {string} oAuth.user user
-- * @param {string} oAuth.pwd password
-- * @param {string} sLanguage language
-- * @param {Logger} oLogger logger
-+ * @param {string} oAuth.user
-+ * @param {string} oAuth.pwd
-+ * @param {string} [sLanguage]
-+ * @param {Logger} [oLogger]
-  * @constructor
-@@ -77,7 +78,3 @@
-             this._sCSRFToken = oResponse.headers["x-csrf-token"];
--            this._sSAPCookie = "";
--            for (let i = 0; i < oResponse.headers["set-cookie"].length; i++) {
--                this._sSAPCookie += oResponse.headers["set-cookie"][i] + ";";
--            }
--
-+            this._sSAPCookie = oResponse.headers["set-cookie"];
-             fnCallback(null);
-…
++dayjs.extend(diff);
++
+ class App extends Component {
+@@ -23,3 +26,3 @@
+ 
+-    if (dayjs(props.repos.cacheDate).diff(dayjs(), 'hour') < -12) {
++    if (dayjs(props.repos.cacheDate).diff(dayjs(), 'hours') < -12) {
+       props.setRepos([]);
+@@ -36,9 +39,9 @@
+         case PERIOD.DAILY:
+-          return to.subtract(1, 'day');
++          return to.subtract(1, 'days');
+         case PERIOD.WEEKLY:
+-          return to.subtract(1, 'week');
++          return to.subtract(1, 'weeks');
+         case PERIOD.MONTHLY:
+-          return to.subtract(1, 'month');
++          return to.subtract(1, 'months');
+         case PERIOD.YEARLY:
+-          return to.subtract(1, 'year');
++          return to.subtract(1, 'years');
+         default:
 ```
 
 ## Migration-level status
 
 | model | correct | correct-with-extra-changes | partially-correct | incorrect | syntax-error | response-failure | pending |
 |---|---|---|---|---|---|---|---|
-| `gpt-6.2-astra` | 18 | 9 | 3 | 0 | 0 | 0 | 0 |
+| `gpt-6.2-astra` | 23 | 4 | 3 | 0 | 0 | 0 | 0 |
 | `gpt-6-luna` | 4 | 0 | 6 | 0 | 0 | 0 | 0 |
 
 ## Code changes correct by pair (confirmed only)
 
 | pair | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|
-| asyncstorage-mmkv | 89% (51/57), 0 pending | 53% (10/19), 0 pending |
-| moment-dayjs | 91% (123/135), 0 pending | 100% (45/45), 0 pending |
+| asyncstorage-mmkv | 100% (51/51), 0 pending | 53% (10/19), 0 pending |
+| moment-dayjs | 100% (135/135), 0 pending | 96% (43/45), 0 pending |
 | request-axios | 94% (45/48), 0 pending | 56% (9/16), 0 pending |
 
 ## Code changes correct by PyMigTax-style category (suggested tags; confirmed-correct only)
@@ -226,10 +215,10 @@ duration() needs dayjs plugin `duration` (not imported+extended in migrated file
 
 | program element | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
-| function call | 61 | 93% (156/168) | 84% (47/56) |
-| attribute/other | 12 | 50% (9/18) | 17% (1/6) |
-| import | 11 | 100% (30/30) | 100% (10/10) |
-| config/plugin registration | 4 | 100% (12/12) | 100% (4/4) |
+| function call | 61 | 100% (168/168) | 84% (47/56) |
+| attribute/other | 12 | 75% (9/12) | 17% (1/6) |
+| import | 11 | 100% (30/30) | 90% (9/10) |
+| config/plugin registration | 4 | 100% (12/12) | 75% (3/4) |
 | JSX expression | 2 | 100% (6/6) | 50% (1/2) |
 | constructor call | 2 | 100% (6/6) | 50% (1/2) |
 
@@ -237,10 +226,10 @@ duration() needs dayjs plugin `duration` (not imported+extended in migrated file
 
 | cardinality | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
-| 1:1 | 44 | 91% (117/129) | 98% (42/43) |
+| 1:1 | 44 | 100% (129/129) | 98% (42/43) |
 | n:m | 24 | 100% (54/54) | 56% (10/18) |
-| 1:n | 11 | 90% (27/30) | 60% (6/10) |
-| 1:0 | 10 | 67% (12/18) | 50% (3/6) |
+| 1:n | 11 | 90% (27/30) | 40% (4/10) |
+| 1:0 | 10 | 100% (12/12) | 50% (3/6) |
 | 0:1 | 3 | 100% (9/9) | 100% (3/3) |
 
 ## Run-to-run consistency
@@ -252,8 +241,8 @@ duration() needs dayjs plugin `duration` (not imported+extended in migrated file
 
 | model | cutoff | confirmed-correct code changes, commits before cutoff | after cutoff |
 |---|---|---|---|
-| `gpt-6.2-astra` | 2026-05-18 | 90% (141/156) | 93% (78/84) |
-| `gpt-6-luna` | 2026-05-18 | 79% (41/52) | 82% (23/28) |
+| `gpt-6.2-astra` | 2026-05-18 | 98% (153/156) | 100% (78/78) |
+| `gpt-6-luna` | 2026-05-18 | 75% (39/52) | 82% (23/28) |
 
 ## API usage and cost
 
