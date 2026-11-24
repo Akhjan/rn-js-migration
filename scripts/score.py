@@ -267,6 +267,9 @@ def match_hunk(h, before_lines, llm_lines, ops, pair):
         return "not-attempted", "suggestion", "source-library line(s) still present in aligned LLM region", snippet
     if removed and j1 == j2:
         return "removed-incorrectly", "suggestion", "aligned LLM region is empty (code deleted?)", snippet
+    comment = re.compile(r"^\s*(//|/\*|\*|\*/)")
+    if all(comment.match(x) for x in h["removed"] + h["added"] if x.strip()):
+        return "excluded", "suggestion", "comment-only change (documentation); not part of the migration", snippet
     lib_lines = SRC_USE[pair].pattern + "|" + TGT_USE[pair]
     touches_lib = re.search(lib_lines, "\n".join(h["removed"] + h["added"]))
     if not touches_lib and pure_rename(h["removed"], h["added"]):

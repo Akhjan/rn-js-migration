@@ -289,3 +289,4 @@ PI: developer and LLMs went in completely different directions; how to review th
 - New mechanism: `results/analyst_findings.json` (verified findings with evidence) → score.py adds them as
   `[verified]` silent-failure rows. 9 findings (4 developer, 1 Astra ×3 groups, 4 Luna). All 133 existing labels
   still match.
+- Comment-only developer changes (JSDoc/ lines only) are now suggested `excluded` (PI question on request-axios-01 C3: JSDoc @param descriptions).

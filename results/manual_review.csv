@@ -2127,7 +2127,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C3,request-axios-01,gpt-6-luna,r
    * @param {string} oConnection.client
    * @param {boolean} oConnection.useStrictSSL
    * @param {string} oConnection.proxy
-   * @param {object} oAuth",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+   * @param {object} oAuth",,,excluded,comment-only change (documentation); not part of the migration,suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C4,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C4,"   * @param {object} oAuth
 -  * @param {string} oAuth.user
 -  * @param {string} oAuth.pwd
@@ -2142,7 +2142,7 @@ request-axios-01|gpt-6-luna|G1|request-axios-01#C4,request-axios-01,gpt-6-luna,r
    * @param {string} oAuth.pwd
    * @param {string} [sLanguage]
    * @param {Logger} [oLogger]
-   * @constructor",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+   * @constructor",,,excluded,comment-only change (documentation); not part of the migration,suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C5,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C5,"              this._sCSRFToken = oResponse.headers[""x-csrf-token""];
 -             this._sSAPCookie = oResponse.headers[""set-cookie""];
 +             this._sSAPCookie = """";
@@ -2416,7 +2416,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C3,request-axios-01,gpt-6.2-a
    * @param {string} oConnection.client
    * @param {boolean} oConnection.useStrictSSL
    * @param {string} oConnection.proxy
-   * @param {object} oAuth",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+   * @param {object} oAuth",,,excluded,comment-only change (documentation); not part of the migration,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C4,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C4,"   * @param {object} oAuth
 -  * @param {string} oAuth.user
 -  * @param {string} oAuth.pwd
@@ -2431,7 +2431,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C4,request-axios-01,gpt-6.2-a
    * @param {string} oAuth.pwd
    * @param {string} [sLanguage]
    * @param {Logger} [oLogger]
-   * @constructor",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+   * @constructor",,,excluded,comment-only change (documentation); not part of the migration,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C5,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C5,"              this._sCSRFToken = oResponse.headers[""x-csrf-token""];
 -             this._sSAPCookie = oResponse.headers[""set-cookie""];
 +             this._sSAPCookie = """";
@@ -2713,7 +2713,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C3,request-axios-01,gpt-6.2-a
    * @param {string} oConnection.client
    * @param {boolean} oConnection.useStrictSSL
    * @param {string} oConnection.proxy
-   * @param {object} oAuth",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+   * @param {object} oAuth",,,excluded,comment-only change (documentation); not part of the migration,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C4,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C4,"   * @param {object} oAuth
 -  * @param {string} oAuth.user
 -  * @param {string} oAuth.pwd
@@ -2728,7 +2728,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C4,request-axios-01,gpt-6.2-a
    * @param {string} oAuth.pwd
    * @param {string} [sLanguage]
    * @param {Logger} [oLogger]
-   * @constructor",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+   * @constructor",,,excluded,comment-only change (documentation); not part of the migration,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C5,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C5,"              this._sCSRFToken = oResponse.headers[""x-csrf-token""];
 -             this._sSAPCookie = oResponse.headers[""set-cookie""];
 +             this._sSAPCookie = """";
@@ -3010,7 +3010,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C3,request-axios-01,gpt-6.2-a
    * @param {string} oConnection.client
    * @param {boolean} oConnection.useStrictSSL
    * @param {string} oConnection.proxy
-   * @param {object} oAuth",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+   * @param {object} oAuth",,,excluded,comment-only change (documentation); not part of the migration,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C4,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C4,"   * @param {object} oAuth
 -  * @param {string} oAuth.user
 -  * @param {string} oAuth.pwd
@@ -3025,7 +3025,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C4,request-axios-01,gpt-6.2-a
    * @param {string} oAuth.pwd
    * @param {string} [sLanguage]
    * @param {Logger} [oLogger]
-   * @constructor",,,not-attempted,LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded),suggestion,,,,
+   * @constructor",,,excluded,comment-only change (documentation); not part of the migration,suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C5,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C5,"              this._sCSRFToken = oResponse.headers[""x-csrf-token""];
 -             this._sSAPCookie = oResponse.headers[""set-cookie""];
 +             this._sSAPCookie = """";

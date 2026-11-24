@@ -61,7 +61,7 @@ const backoff = require("backoff");
 ```
 
 
-### request-axios-01#C3: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-01#C3: excluded (suggestion): comment-only change (documentation); not part of the migration
 
 **Before**
 ```
@@ -97,7 +97,7 @@ const backoff = require("backoff");
 ```
 
 
-### request-axios-01#C4: not-attempted (suggestion): LLM left these lines exactly as in the original file; the developer change names neither library: decide whether it is part of the migration (e.g. an immutability fix) or not (excluded)
+### request-axios-01#C4: excluded (suggestion): comment-only change (documentation); not part of the migration
 
 **Before**
 ```

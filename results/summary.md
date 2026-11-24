@@ -14,8 +14,8 @@ For MMKV -01/-03/-04 the reference is version-corrected (the developer's v3 call
 
 | model | correct (confirmed) | incorrect (confirmed) | pending review | migrations fully correct (confirmed)* | correct, excluding version-corrected changes |
 |---|---|---|---|---|---|
-| `gpt-6.2-astra` | 37% (96/258) | 0% (0/258) | 63% (162/258) | 0% (0/30) | 37% (87/237) |
-| `gpt-6-luna` | 41% (35/86) | 0% (0/86) | 59% (51/86) | 0% (0/10) | 43% (34/79) |
+| `gpt-6.2-astra` | 38% (96/252) | 0% (0/252) | 62% (156/252) | 0% (0/30) | 38% (87/231) |
+| `gpt-6-luna` | 42% (35/84) | 0% (0/84) | 58% (49/84) | 0% (0/10) | 44% (34/77) |
 
 **Version-corrected changes** (where the developer's committed code would not run on the installed library):
 
@@ -43,7 +43,7 @@ _27 silent-failure rows are heuristic **candidates** not yet confirmed by the re
 |---|---|---|---|
 | asyncstorage-mmkv | 0 | version-drift ×3 | version-drift ×3 |
 | moment-dayjs | 0 | missing-plugin/config ×1 | 0 |
-| request-axios | other ×1 | error-handling ×2, other ×1 | error-handling ×1, other ×1 |
+| request-axios | other ×1 | other ×1, error-handling ×2 | other ×1, error-handling ×1 |
 
 **Per migration** (✓ = silent-failure candidate in that output; runs in brackets):
 
@@ -264,7 +264,7 @@ original code handled non-2xx responses in the success path; axios rejects them 
 |---|---|---|
 | asyncstorage-mmkv | 47% (27/57), 30 pending | 16% (3/19), 16 pending |
 | moment-dayjs | 51% (63/123), 60 pending | 73% (30/41), 11 pending |
-| request-axios | 8% (6/78), 72 pending | 8% (2/26), 24 pending |
+| request-axios | 8% (6/72), 66 pending | 8% (2/24), 22 pending |
 
 ## Code changes correct by PyMigTax-style category (suggested tags; confirmed-correct only)
 
@@ -274,7 +274,7 @@ original code handled non-2xx responses in the success path; axios rejects them 
 | program element | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
 | function call | 61 | 35% (60/171) | 39% (22/57) |
-| attribute/other | 12 | 10% (3/30) | 10% (1/10) |
+| attribute/other | 12 | 12% (3/24) | 12% (1/8) |
 | import | 11 | 73% (24/33) | 73% (8/11) |
 | config/plugin registration | 4 | 75% (9/12) | 75% (3/4) |
 | JSX expression | 2 | 0% (0/6) | 0% (0/2) |
@@ -285,7 +285,7 @@ original code handled non-2xx responses in the success path; axios rejects them 
 | cardinality | n changes | `gpt-6.2-astra` | `gpt-6-luna` |
 |---|---|---|---|
 | 1:1 | 44 | 62% (72/117) | 67% (26/39) |
-| n:m | 24 | 9% (6/69) | 13% (3/23) |
+| n:m | 24 | 10% (6/63) | 14% (3/21) |
 | 1:n | 11 | 18% (6/33) | 18% (2/11) |
 | 1:0 | 10 | 20% (6/30) | 20% (2/10) |
 | 0:1 | 3 | 67% (6/9) | 67% (2/3) |
@@ -299,8 +299,8 @@ original code handled non-2xx responses in the success path; axios rejects them 
 
 | model | cutoff | confirmed-correct code changes, commits before cutoff | after cutoff |
 |---|---|---|---|
-| `gpt-6.2-astra` | 2026-05-18 | 35% (63/180) | 42% (33/78) |
-| `gpt-6-luna` | 2026-05-18 | 40% (24/60) | 42% (11/26) |
+| `gpt-6.2-astra` | 2026-05-18 | 36% (63/174) | 42% (33/78) |
+| `gpt-6-luna` | 2026-05-18 | 41% (24/58) | 42% (11/26) |
 
 ## API usage and cost
 
