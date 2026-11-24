@@ -269,3 +269,23 @@ PI questions: why did the developer import and extend four plugins when the LLM 
   redundant but harmless. Astra kept it per the "do not refactor" instruction; the developer's commit message says it
   removed clone because "dayjs is immutable by default". Label: alternative. (The dangerous direction is the reverse:
   moment code that relied on mutation without reassignment, e.g. Gladys C13 `startDate.set(...)`.)
+
+## 2026-11-24: request-axios-01 (ui5-nwabap-deployer) — behaviour harness `scripts/run_adt_harness.sh`
+PI: developer and LLMs went in completely different directions; how to review them?
+- Developer: rewrote sendRequest around axios + retry-axios (replaced the `backoff` library, n:m), new option
+  translation (httpsAgent, proxy URL parsing, params, auth username/password), joined set-cookie into a string,
+  validateStatus `< 999`, statusCode/body aliases. Astra (3 runs, ≤4 lines apart) and Luna: minimal — kept `backoff`
+  and the request-style option object, swapped the call to axios.
+- Harness (local HTTP server; axios 0.19.2, retry-axios 2.1.2, backoff 2.5.0, request 2.88.2 = ^ranges at the
+  commit date, no lockfile): CSRF fetch, PUT with body, 404, network error. Results (results/adt_harness.txt):
+  - original: query `sap-client=100&sap-language=EN`, cookie joined, 404 returned normally, network errors retried.
+  - developer: **sap-client missing**; network error → TypeError in catch (`response.data` of undefined),
+    callback never called; only 1 retry. Code reading + repo history: useStrictSSL and proxy read from the wrong
+    object (ignored). All four fixed later by the developer (c8d2739, 3387683, 496629b, 61c9732).
+  - Astra: everything as original **except the session cookie, sent as `[object Object]`**: axios 0.19.2
+    mergeConfig turns an array header into an object. The developer's cookie-join loop was required by axios.
+  - Luna: same cookie bug; **PUT body empty** (`body` not mapped to `data`); 404 rejected and retried by backoff;
+    no statusCode/body aliases (callers see undefined status); proxy passed as string.
+- New mechanism: `results/analyst_findings.json` (verified findings with evidence) → score.py adds them as
+  `[verified]` silent-failure rows. 9 findings (4 developer, 1 Astra ×3 groups, 4 Luna). All 133 existing labels
+  still match.

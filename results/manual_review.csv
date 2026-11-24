@@ -2094,7 +2094,11 @@ moment-dayjs-04|gpt-6.2-astra|G1|moment-dayjs-04#C13,moment-dayjs-04,gpt-6.2-ast
 +   cacheDate: dayjs(),
   };",,,exact,all developer-added lines present; removed lines gone,auto,,,,
 moment-dayjs-04|gpt-6.2-astra|G1|migration,moment-dayjs-04,gpt-6.2-astra,"r1,r2,r3",G1,,migration,,,,,,partially-correct,8/13 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
-request-axios-01|developer|silent,request-axios-01,DEVELOPER,,,,silent-failure (developer),,,,,,error-handling,"`oRequestError.response.data` read without checking `oRequestError.response`; for network errors/timeouts axios sets no response, so the handler throws",suggestion,,,,
+request-axios-01|developer|silent|1,request-axios-01,DEVELOPER,,,,silent-failure (developer),,,,,,error-handling,"`oRequestError.response.data` read without checking `oRequestError.response`; for network errors/timeouts axios sets no response, so the handler throws",suggestion,,,,
+request-axios-01|developer|silent|2,request-axios-01,DEVELOPER,,,,silent-failure (developer),,,,,,other,[verified] sap-client query parameter dropped: server received only 'sap-language=EN' (scripts/run_adt_harness.sh); the original sent 'sap-client=100&sap-language=EN'. Developer fixed it later (c8d2739 '[fix] client not considered').,suggestion,,,,
+request-axios-01|developer|silent|3,request-axios-01,DEVELOPER,,,,silent-failure (developer),,,,,,other,"[verified] useStrictSSL read from this._oOptions.useStrictSSL, which does not exist (it is _oOptions.conn.useStrictSSL), so useStrictSSL=false is ignored and TLS is always verified. Developer fixed it later (3387683 'fix #37: useStrictSSL usage').",suggestion,,,,
+request-axios-01|developer|silent|4,request-axios-01,DEVELOPER,,,,silent-failure (developer),,,,,,other,"[verified] proxy read from this._oOptions.proxy, which does not exist (it is _oOptions.conn.proxy), so a configured proxy is ignored. Developer fixed it later (496629b).",suggestion,,,,
+request-axios-01|developer|silent|5,request-axios-01,DEVELOPER,,,,silent-failure (developer),,,,,,error-handling,"[verified] Network error: the catch block reads oRequestError.response.data, response is undefined, a TypeError is thrown inside the async function (unhandled rejection) and the callback is never called, so the caller hangs (harness). Retries also dropped from 10 to 1 (raised to 5 later in 61c9732).",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|request-axios-01#C1,request-axios-01,gpt-6-luna,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C1,"  
 - const request = require(""request"");
 + const axios = require(""axios"");
@@ -2378,6 +2382,10 @@ request-axios-01|gpt-6-luna|G1|before.js|E1,request-axios-01,gpt-6-luna,r1,G1,pa
 -             fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.statusCode}, response body '${oResponse.body}'`));
 +         } else if (oResponse.status !== util.HTTPSTAT.ok) {
 +             fnCallback(new Error(`Operation CSRF Token Determination: Expected status code ${util.HTTPSTAT.ok}, actual status code ${oResponse.status}, response body '${oResponse.data}'`));",,,non-refactoring,LLM changed code the developer did not touch; check if needed for migration,suggestion,,,,
+request-axios-01|gpt-6-luna|G1|silent|other|1,request-axios-01,gpt-6-luna,r1,G1,,silent-failure,,,,,,other,"[verified] Session cookie lost: same as Astra, the server receives 'cookie: [object Object]' (harness, axios 0.19.2).",suggestion,,,,
+request-axios-01|gpt-6-luna|G1|silent|other|2,request-axios-01,gpt-6-luna,r1,G1,,silent-failure,,,,,,other,"[verified] Request bodies dropped: `body` is never mapped to axios `data`, so PUT/POST arrive empty (harness: uploaded file body was '' and the server answered 200). TransportManager and FileStore send bodies.",suggestion,,,,
+request-axios-01|gpt-6-luna|G1|silent|error-handling,request-axios-01,gpt-6-luna,r1,G1,,silent-failure,,,,,,error-handling,"[verified] No validateStatus: a 404 now rejects and backoff retries it (4 requests within 4 s, callback not called yet; up to 10 attempts), then it reaches callers as an error. FileStore treats 404 as 'BSP container does not exist, create it', so first deployments fail. Also no statusCode/body aliases: callers read oResponse.statusCode (undefined) and report every operation as failed.",suggestion,,,,
+request-axios-01|gpt-6-luna|G1|silent|other|3,request-axios-01,gpt-6-luna,r1,G1,,silent-failure,,,,,,other,"[verified] Proxy passed as a string (request style); axios 0.19 expects {host, port}. From code reading; not exercised by the harness.",suggestion,,,,
 request-axios-01|gpt-6-luna|G1|migration,request-axios-01,gpt-6-luna,r1,G1,,migration,,,,,,partially-correct,0/17 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|request-axios-01#C1,request-axios-01,gpt-6.2-astra,r1,G1,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C1,"  
 - const request = require(""request"");
@@ -2674,6 +2682,7 @@ request-axios-01|gpt-6.2-astra|G1|request-axios-01#C20,request-axios-01,gpt-6.2-
       call.start();
   };
 … developer-added line(s) also appear elsewhere in the LLM file, line 165, 166",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
+request-axios-01|gpt-6.2-astra|G1|silent|other,request-axios-01,gpt-6.2-astra,r1,G1,,silent-failure,,,,,,other,"[verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring.",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G1|migration,request-axios-01,gpt-6.2-astra,r1,G1,,migration,,,,,,partially-correct,0/17 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|request-axios-01#C1,request-axios-01,gpt-6.2-astra,r2,G2,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C1,"  
 - const request = require(""request"");
@@ -2970,6 +2979,7 @@ request-axios-01|gpt-6.2-astra|G2|request-axios-01#C20,request-axios-01,gpt-6.2-
       call.start();
   };
 … developer-added line(s) also appear elsewhere in the LLM file, line 165, 166",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
+request-axios-01|gpt-6.2-astra|G2|silent|other,request-axios-01,gpt-6.2-astra,r2,G2,,silent-failure,,,,,,other,"[verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring.",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G2|migration,request-axios-01,gpt-6.2-astra,r2,G2,,migration,,,,,,partially-correct,0/17 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|request-axios-01#C1,request-axios-01,gpt-6.2-astra,r3,G3,packages/ui5-nwabap-deployer-core/lib/AdtClient.js,dev-change,request-axios-01#C1,"  
 - const request = require(""request"");
@@ -3265,6 +3275,7 @@ request-axios-01|gpt-6.2-astra|G3|request-axios-01#C20,request-axios-01,gpt-6.2-
       call.start();
   };
 … developer-added line(s) also appear elsewhere in the LLM file, line 164, 165",,,not-attempted,LLM left these lines exactly as in the original file,suggestion,,,,
+request-axios-01|gpt-6.2-astra|G3|silent|other,request-axios-01,gpt-6.2-astra,r3,G3,,silent-failure,,,,,,other,"[verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring.",suggestion,,,,
 request-axios-01|gpt-6.2-astra|G3|migration,request-axios-01,gpt-6.2-astra,r3,G3,,migration,,,,,,partially-correct,0/17 developer changes auto-matched; rest needs review (may still be correct),suggestion,,,,
 request-axios-02|gpt-6-luna|G1|request-axios-02#C1,request-axios-02,gpt-6-luna,r1,G1,app/plugins/swag-logger.js,dev-change,request-axios-02#C1,"- const request = require('request');
 + const axios = require('axios');

@@ -90,6 +90,11 @@ Each silent failure gets one or more types:
 | `missing-plugin/config` | target feature needs a plugin/config that was not added | dayjs `fromNow` (relativeTime), `utc`, `duration`, strict `customParseFormat`, `'ll'` (localizedFormat), `'x'`/`'Do'` (advancedFormat), `isBetween`, `objectSupport` |
 | `other` | describe | e.g. MMKV `getString()` returns `undefined` where AsyncStorage returned `null`, breaking `!== null` checks |
 
+**Verified findings.** Some silent failures can only be found by running code or reading the repository's later
+history (e.g. axios 0.19.2 sending an array cookie header as `[object Object]`). These are listed with their
+evidence in `results/analyst_findings.json`; score.py adds each as a silent-failure row marked `[verified]`,
+still for the reviewer to confirm.
+
 The same check is applied to the **developer** versions and reported separately ("developer silent
 failures"), since the MMKV ground truth already contains version drift.
 

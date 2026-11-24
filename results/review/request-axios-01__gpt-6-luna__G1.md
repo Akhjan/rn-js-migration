@@ -856,4 +856,7 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 
 
 ## Silent-failure candidates (heuristic)
-- none detected
+- **other**: [verified] Session cookie lost: same as Astra, the server receives 'cookie: [object Object]' (harness, axios 0.19.2).
+- **other**: [verified] Request bodies dropped: `body` is never mapped to axios `data`, so PUT/POST arrive empty (harness: uploaded file body was '' and the server answered 200). TransportManager and FileStore send bodies.
+- **error-handling**: [verified] No validateStatus: a 404 now rejects and backoff retries it (4 requests within 4 s, callback not called yet; up to 10 attempts), then it reaches callers as an error. FileStore treats 404 as 'BSP container does not exist, create it', so first deployments fail. Also no statusCode/body aliases: callers read oResponse.statusCode (undefined) and report every operation as failed.
+- **other**: [verified] Proxy passed as a string (request style); axios 0.19 expects {host, port}. From code reading; not exercised by the harness.

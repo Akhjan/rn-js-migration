@@ -23,6 +23,8 @@ import collections, csv, difflib, glob, json, os, re, subprocess
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 RES = os.path.join(ROOT, "results")
+_FP = os.path.join(ROOT, "results", "analyst_findings.json")
+FINDINGS = json.load(open(_FP))["findings"] if os.path.exists(_FP) else []  # verified by running code / repo history
 SRC_USE = {
     "asyncstorage-mmkv": re.compile(r"AsyncStorage|async-storage"),
     "moment-dayjs": re.compile(r"""require\(['"]moment['"]\)|from ['"]moment['"]|\bmoment\(|\bmoment\."""),
@@ -418,6 +420,9 @@ def main():
         auto["migrations"][mid] = {"pair": pair, "developer_changes": len(hunks),
                                    "excluded_changes": sum(h["excluded"] for h in hunks),
                                    "developer_silent_candidates": dev_silent, "models": {}}
+        for f_ in FINDINGS:
+            if f_["migration"] == mid and f_["model"] == "DEVELOPER":
+                dev_silent.append((f_["type"], "[verified] " + f_["evidence"]))
         for t, e in dev_silent:
             review.append({"item_id": f"{mid}|developer|silent", "migration": mid, "model": "DEVELOPER",
                            "runs": "", "output_group": "", "file": "", "item_type": "silent-failure (developer)",
@@ -526,6 +531,9 @@ def main():
                         after_texts[f["after_file"]].splitlines(), ll, "developer", model, lineterm="")) + "\n```\n</details>\n")
                 if parses:
                     grp["silent"] = silent_candidates(pair, meta, {k: v for k, v in llm_texts.items()}, list(before_texts.values()))
+                for f_ in FINDINGS:
+                    if f_["migration"] == mid and f_["model"] == model and f_.get("groups", "all") in ("all", gid):
+                        grp["silent"].append((f_["type"], "[verified] " + f_["evidence"]))
                 for t, e in grp["silent"]:
                     review.append({**base, "item_id": f"{mid}|{model}|{gid}|silent|{t}", "file": "",
                                    "item_type": "silent-failure", "change_id": "", "developer_code": "", "llm_code": "",

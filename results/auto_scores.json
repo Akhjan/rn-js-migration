@@ -1532,6 +1532,22 @@
     [
      "error-handling",
      "`oRequestError.response.data` read without checking `oRequestError.response`; for network errors/timeouts axios sets no response, so the handler throws"
+    ],
+    [
+     "other",
+     "[verified] sap-client query parameter dropped: server received only 'sap-language=EN' (scripts/run_adt_harness.sh); the original sent 'sap-client=100&sap-language=EN'. Developer fixed it later (c8d2739 '[fix] client not considered')."
+    ],
+    [
+     "other",
+     "[verified] useStrictSSL read from this._oOptions.useStrictSSL, which does not exist (it is _oOptions.conn.useStrictSSL), so useStrictSSL=false is ignored and TLS is always verified. Developer fixed it later (3387683 'fix #37: useStrictSSL usage')."
+    ],
+    [
+     "other",
+     "[verified] proxy read from this._oOptions.proxy, which does not exist (it is _oOptions.conn.proxy), so a configured proxy is ignored. Developer fixed it later (496629b)."
+    ],
+    [
+     "error-handling",
+     "[verified] Network error: the catch block reads oRequestError.response.data, response is undefined, a TypeError is thrown inside the async function (unhandled rejection) and the callback is never called, so the caller hangs (harness). Retries also dropped from 10 to 1 (raised to 5 later in 61c9732)."
     ]
    ],
    "models": {
@@ -1653,7 +1669,24 @@
          "reason": "LLM changed code the developer did not touch; check if needed for migration"
         }
        ],
-       "silent": [],
+       "silent": [
+        [
+         "other",
+         "[verified] Session cookie lost: same as Astra, the server receives 'cookie: [object Object]' (harness, axios 0.19.2)."
+        ],
+        [
+         "other",
+         "[verified] Request bodies dropped: `body` is never mapped to axios `data`, so PUT/POST arrive empty (harness: uploaded file body was '' and the server answered 200). TransportManager and FileStore send bodies."
+        ],
+        [
+         "error-handling",
+         "[verified] No validateStatus: a 404 now rejects and backoff retries it (4 requests within 4 s, callback not called yet; up to 10 attempts), then it reaches callers as an error. FileStore treats 404 as 'BSP container does not exist, create it', so first deployments fail. Also no statusCode/body aliases: callers read oResponse.statusCode (undefined) and report every operation as failed."
+        ],
+        [
+         "other",
+         "[verified] Proxy passed as a string (request style); axios 0.19 expects {host, port}. From code reading; not exercised by the harness."
+        ]
+       ],
        "status_suggestion": "partially-correct"
       }
      ]
@@ -1765,7 +1798,12 @@
         }
        ],
        "extras": [],
-       "silent": [],
+       "silent": [
+        [
+         "other",
+         "[verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring."
+        ]
+       ],
        "status_suggestion": "partially-correct"
       },
       {
@@ -1867,7 +1905,12 @@
         }
        ],
        "extras": [],
-       "silent": [],
+       "silent": [
+        [
+         "other",
+         "[verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring."
+        ]
+       ],
        "status_suggestion": "partially-correct"
       },
       {
@@ -1969,7 +2012,12 @@
         }
        ],
        "extras": [],
-       "silent": [],
+       "silent": [
+        [
+         "other",
+         "[verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring."
+        ]
+       ],
        "status_suggestion": "partially-correct"
       }
      ]

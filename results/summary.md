@@ -1,6 +1,6 @@
 # Results: silent failures in LLM library migrations (JS/TS, React Native)
 
-> **PRELIMINARY: 219 of 219 items still carry automatic suggestions, not human labels.** Numbers below will change after manual review of `results/manual_review.csv`. Only `exact` matches (identical normalised code) are automatic; every other label is a suggestion.
+> **PRELIMINARY: 230 of 230 items still carry automatic suggestions, not human labels.** Numbers below will change after manual review of `results/manual_review.csv`. Only `exact` matches (identical normalised code) are automatic; every other label is a suggestion.
 
 Models: `gpt-6.2-astra` (frontier, effort medium, temperature not supported), `gpt-6-luna` (small, effort none, temperature 0)
   
@@ -30,12 +30,12 @@ For MMKV -01/-03/-04 the reference is version-corrected (the developer's v3 call
 
 An output is a silent failure if it parses (type check not run in project context, so these are *parse-silent*), yet is wrong for the project's pinned library versions. See SCORING.md.
 
-_16 silent-failure rows are heuristic **candidates** not yet confirmed by the reviewer; they are counted below until marked `no`._
+_27 silent-failure rows are heuristic **candidates** not yet confirmed by the reviewer; they are counted below until marked `no`._
 
 | model | runs with ≥1 silent failure | silent failures (migration × type) | by type |
 |---|---|---|---|
-| `gpt-6.2-astra` | 0% (0/30) | 0 |  |
-| `gpt-6-luna` | 50% (5/10) | 5 | version-drift: 3, error-handling: 1, missing-plugin/config: 1 |
+| `gpt-6.2-astra` | 10% (3/30) | 1 | other: 1 |
+| `gpt-6-luna` | 60% (6/10) | 7 | version-drift: 3, error-handling: 2, missing-plugin/config: 1, other: 1 |
 
 **By pair** (migration × type, counted once per model):
 
@@ -43,7 +43,7 @@ _16 silent-failure rows are heuristic **candidates** not yet confirmed by the re
 |---|---|---|---|
 | asyncstorage-mmkv | 0 | version-drift ×3 | version-drift ×3 |
 | moment-dayjs | 0 | missing-plugin/config ×1 | 0 |
-| request-axios | 0 | error-handling ×1 | error-handling ×1 |
+| request-axios | other ×1 | error-handling ×2, other ×1 | error-handling ×1, other ×1 |
 
 **Per migration** (✓ = silent-failure candidate in that output; runs in brackets):
 
@@ -57,7 +57,7 @@ _16 silent-failure rows are heuristic **candidates** not yet confirmed by the re
 | moment-dayjs-02 | – | missing-plugin/config [r1] | – |
 | moment-dayjs-03 | – | – | – |
 | moment-dayjs-04 | – | – | – |
-| request-axios-01 | – | – | error-handling |
+| request-axios-01 | other [r1]<br>other [r2]<br>other [r3] | error-handling [r1]<br>other [r1] | error-handling, other |
 | request-axios-02 | – | error-handling [r1] | – |
 
 ## (c) Silent-failure examples

@@ -874,4 +874,4 @@ AdtClient.prototype.sendRequest = function(oRequestOptions, fnRequestCallback) {
 
 
 ## Silent-failure candidates (heuristic)
-- none detected
+- **other**: [verified] Session cookie lost: determineCSRFToken keeps this._sSAPCookie = headers['set-cookie'] (an array). request accepted an array header; axios 0.19.2 mergeConfig turns it into an object, sent as 'cookie: [object Object]' (harness). A real SAP backend then rejects CSRF-protected PUT/POST. The developer's join loop was required by axios, not a refactoring.
